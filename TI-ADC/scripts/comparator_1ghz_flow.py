@@ -72,7 +72,7 @@ def characterise(P, cell, tag, n_mc, quick, pvt=True):
     stamp(f"{tag}: 1 GHz transient")
     tr = C.tran_1g(P, cell, keep_waves=True)
     stamp(f"{tag}: systematic offset")
-    vos = float(C.offset_mc(P, cell, n_mc=1, span=0.01, n_steps=100 if not quick else 40, mismatch=False)[0])
+    vos = C.systematic_offset(P, cell)
     stamp(f"{tag}: delay vs dV (offset-corrected)")
     dv, td, tau, t0 = C.delay_vs_dv(P, cell, v_os=vos)
     stamp(f"{tag}: offset MC")
@@ -95,38 +95,44 @@ def main():
     n_mc = 60 if not args.quick else 16
 
     # ---------------------------------------------------------------- layouts
-    lays = {"v1": LC.CmpLayout(), "v2": LC.CmpLayoutSym()}
+    base = C.CmpSizing()
+    final = C.CmpSizing(w_tail=8, w_in=8, w_latch_n=4, w_latch_p=4, w_reset=2, nf_big=4)
+    lays = {"v1": (LC.CmpLayout(base), "single row, not symmetric, base sizing"),
+            "v2": (LC.CmpLayoutSym(base), "mirror-symmetric, base sizing"),
+            "v3": (LC.CmpLayoutSymFast(final), "symmetric + fast nets on low tracks, final sizing")}
     lay_info = {}
-    for k, lay in lays.items():
+    for k, (lay, desc) in lays.items():
         lay.write(os.path.join(out, f"cmp_{k}.gds"))
         d = LC.drc(lay)
         ok, log = LC.lvs(lay)
         px = LC.pex(lay)
         w, h = lay.size_um
         lay_info[k] = {"w": w, "h": h, "area": w * h, "drc": d, "drc_total": sum(d.values()), "lvs": ok,
-                       "lvs_log": log, "pex": px}
+                       "lvs_log": log, "pex": px, "desc": desc}
         render(lay, os.path.join(out, f"layout_{k}.png"),
-               f"comparator layout {k} ({'row, not symmetric' if k == 'v1' else 'mirror-symmetric'}) - "
-               f"{w:.1f} x {h:.1f} um, DRC {sum(d.values())} viol., LVS {'match' if ok else 'MISMATCH'}")
+               f"comparator layout {k} ({desc}) - {w:.1f} x {h:.1f} um, DRC {sum(d.values())} viol., "
+               f"LVS {'match' if ok else 'MISMATCH'}")
         stamp(f"layout {k}: {w:.1f}x{h:.1f} um, DRC {sum(d.values())}, LVS {ok}")
 
-    cells = {"schematic": C.subckt(P),
-             "post-layout v1": LC.pex_subckt(lay_info["v1"]["pex"], P),
-             "post-layout v2": LC.pex_subckt(lay_info["v2"]["pex"], P)}
+    cells = {"schematic (base)": (C.subckt(P, base), False),
+             "post-layout v1 (base)": (LC.pex_subckt(lay_info["v1"]["pex"], P), False),
+             "post-layout v2 (base)": (LC.pex_subckt(lay_info["v2"]["pex"], P), False),
+             "schematic (final)": (C.subckt(P, final), True),
+             "post-layout v3 (final)": (LC.pex_subckt(lay_info["v3"]["pex"], P), True)}
     res = {}
-    for k, cell in cells.items():
-        res[k] = characterise(P, cell, k, n_mc, args.quick, pvt=(k != "post-layout v1"))
+    for k, (cell, do_pvt) in cells.items():
+        res[k] = characterise(P, cell, k, n_mc, args.quick, pvt=do_pvt)
 
     # ---------------------------------------------------------------- figures
     fig, axs = plt.subplots(3, 1, figsize=(12, 7), sharex=True)
-    for k, ls in (("schematic", "-"), ("post-layout v2", "--")):
+    for k, ls in (("schematic (final)", "-"), ("post-layout v3 (final)", "--")):
         tr = res[k]["tran"]
         t = tr.t * 1e9
-        axs[0].plot(t, tr.waves["clk"], ls, color="k", lw=0.8, label=f"clk ({k})" if k == "schematic" else None)
+        axs[0].plot(t, tr.waves["clk"], ls, color="k", lw=0.8, label="clk" if ls == "-" else None)
         axs[1].plot(t, tr.waves["qp"], ls, color="tab:blue", lw=0.9, label=f"qp {k}")
         axs[1].plot(t, tr.waves["qn"], ls, color="tab:red", lw=0.9, label=f"qn {k}")
         axs[2].plot(t, (tr.waves["inp"] - 1.0) * 1e3, ls, lw=0.8, label=f"inp - Vcm {k}")
-    pat = res["schematic"]["tran"].pattern_mv
+    pat = res["schematic (final)"]["tran"].pattern_mv
     for i, v in enumerate(pat):
         axs[0].text(i + 0.75, 1.9, f"{v:g} mV", fontsize=7, ha="center")
     axs[0].set_ylabel("clk [V]")
@@ -136,13 +142,13 @@ def main():
     for ax in axs:
         ax.grid(alpha=0.3)
         ax.legend(fontsize=7, ncol=4)
-    fig.suptitle("StrongARM @ 1 GHz: input pattern per cycle, schematic vs post-layout (v2)")
+    fig.suptitle("StrongARM @ 1 GHz (final sizing): input per cycle, schematic (solid) vs post-layout v3 (dashed)")
     fig.tight_layout()
     fig.savefig(os.path.join(out, "waves.png"), dpi=110)
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(7, 4.5))
-    for k, m in zip(res, ("o-", "s--", "^-")):
+    for k, m in zip(res, ("o-", "s--", "^-", "D-", "v--")):
         r = res[k]
         ax.semilogx(r["dv"] * 1e3, r["td"] * 1e12, m, ms=4,
                     label=f"{k}: tau = {r['tau'] * 1e12:.1f} ps (offset-corrected by {r['vos'] * 1e3:.2f} mV)")
@@ -168,11 +174,11 @@ def main():
     fig.savefig(os.path.join(out, "offset_hist.png"), dpi=110)
     plt.close(fig)
 
-    if res["schematic"]["pvt"]:
+    if res["schematic (final)"]["pvt"]:
         fig, axs = plt.subplots(1, 2, figsize=(14, 4))
-        labs = [f"{r['corner']}/{r['temp']}C/{r['vdd']:.2f}V" for r in res["schematic"]["pvt"]]
+        labs = [f"{r['corner']}/{r['temp']}C/{r['vdd']:.2f}V" for r in res["schematic (final)"]["pvt"]]
         xx = np.arange(len(labs))
-        for j, k in enumerate(("schematic", "post-layout v2")):
+        for j, k in enumerate(("schematic (final)", "post-layout v3 (final)")):
             rows = res[k]["pvt"]
             d1 = [r["delay_1mV"] * 1e12 if math.isfinite(r["delay_1mV"]) and r["all_correct"] else 0 for r in rows]
             axs[0].bar(xx + (j - 0.5) * 0.4, d1, 0.4, label=k)
@@ -189,7 +195,7 @@ def main():
             ax.set_xticklabels(labs, rotation=60, fontsize=7)
             ax.grid(alpha=0.3, axis="y")
             ax.legend(fontsize=7)
-        fig.suptitle("PVT at 1 GHz: schematic vs post-layout v2")
+        fig.suptitle("PVT at 1 GHz (final sizing): schematic vs post-layout v3")
         fig.tight_layout()
         fig.savefig(os.path.join(out, "pvt.png"), dpi=110)
         plt.close(fig)
@@ -198,20 +204,23 @@ def main():
     L = []
     w = L.append
     w("# StrongARM comparator @ 1 GHz - schematic, layout, post-layout (SKY130)\n")
-    w("Cell: StrongARM latch + 2 output inverters (`src/ti_adc/circuits/comparator1g.py`), "
-      "1.8 V, L = 0.15 um, input pair 4 um (2 fingers), tail 4 um, latch 2 um, reset 1 um, "
-      "inverters 0.5/1 um. Test: 1 GHz clock (50 %, 20 ps edges), Vcm = 1.0 V, 200 ohm source "
-      "resistance per input, 5 fF on each output. ngspice + SKY130 models.\n")
+    w("Cell: StrongARM latch + 2 output inverters (`src/ti_adc/circuits/comparator1g.py`), 1.8 V, "
+      "L = 0.15 um. Base sizing: tail/input 4 um, latch 2 um, reset 1 um, inverters 0.5/1 um. Final "
+      "sizing: tail/input 8 um, latch 4 um, reset 2 um. Test: 1 GHz clock (50 %, 20 ps edges), "
+      "Vcm = 1.0 V, 200 ohm source resistance per input, 5 fF on each output. ngspice + SKY130.\n")
+    w("Note: the schematic netlist has zero source/drain junction area (SKY130 default AS/AD = 0), "
+      "so schematic results are optimistic; post-layout adds layout-exact junctions + wiring C.\n")
     w("## 1. Results\n")
-    w("| Metric (TT, 27 C, 1.8 V, 1 GHz) | schematic | post-layout v1 | post-layout v2 |")
-    w("|---|---|---|---|")
+    w("| Metric (TT, 27 C, 1.8 V, 1 GHz) | " + " | ".join(res) + " |")
+    w("|---|" + "---|" * len(res))
     keys = list(res)
 
     def row(name, f):
         w(f"| {name} | " + " | ".join(f(res[k]) for k in keys) + " |")
-    row("decisions correct (12-cycle pattern +-100..+-0.1 mV)",
+    row("decisions correct in time (12-cycle pattern +-100..+-0.1 mV)",
         lambda r: f"{int(r['tran'].correct.sum())}/{r['tran'].correct.size}")
-    row("reset complete every cycle", lambda r: "yes" if r["tran"].reset_ok.all() else "**no**")
+    row("reset complete every cycle (q low, x/y > 95 % VDD)",
+        lambda r: "yes" if r["tran"].reset_ok.all() else "**no**")
     row("power @ 1 GHz", lambda r: f"{r['tran'].power * 1e6:.1f} uW")
     row("energy / decision", lambda r: f"{r['tran'].energy * 1e15:.0f} fJ")
     row("delay clk->Q @ 10 mV (pattern)", lambda r: f"{r['tran'].delay[0] * 1e12:.0f} ps")
@@ -223,44 +232,42 @@ def main():
     row("offset MC mean", lambda r: f"{np.nanmean(r['mc']) * 1e3:.2f} mV")
     row("kickback (peak at input, 200 ohm source)", lambda r: f"{r['tran'].kickback_mv:.1f} mV")
     w("")
-    w("Systematic-offset resolution: 0.2 mV (staircase step). Delays are measured from the clock "
+    w("Systematic offset: coarse 0.2 mV staircase, then a 10 uV staircase around it. Delays are measured from the clock "
       "50 % point to the first output (qp or qn) crossing VDD/2. 'effective' = input minus the "
       "systematic offset of that netlist.\n")
-    w("## 2. Layout\n")
-    w("| | v1 (single row, not symmetric) | v2 (mirror-symmetric) |")
-    w("|---|---|---|")
-    w(f"| size | {lay_info['v1']['w']:.1f} x {lay_info['v1']['h']:.1f} um = {lay_info['v1']['area']:.0f} um^2 | "
-      f"{lay_info['v2']['w']:.1f} x {lay_info['v2']['h']:.1f} um = {lay_info['v2']['area']:.0f} um^2 |")
-    w(f"| DRC ({len(LC.RULES)}-rule subset) | {lay_info['v1']['drc_total']} violations | "
-      f"{lay_info['v2']['drc_total']} violations |")
-    w(f"| LVS (KLayout extraction vs schematic) | {'match' if lay_info['v1']['lvs'] else 'MISMATCH'} | "
-      f"{'match' if lay_info['v2']['lvs'] else 'MISMATCH'} |")
-    for k in ("outp", "outn", "x", "y", "qp", "qn", "clk", "tail"):
-        w(f"| C to ground: {k} | {lay_info['v1']['pex'].c_ground[k] * 1e15:.2f} fF | "
-          f"{lay_info['v2']['pex'].c_ground[k] * 1e15:.2f} fF |")
+    w("## 2. Layout iterations\n")
+    lk = list(lay_info)
+    w("| | " + " | ".join(f"{k}: {lay_info[k]['desc']}" for k in lk) + " |")
+    w("|---|" + "---|" * len(lk))
+    w("| size | " + " | ".join(f"{lay_info[k]['w']:.1f} x {lay_info[k]['h']:.1f} um = {lay_info[k]['area']:.0f} um^2"
+                             for k in lk) + " |")
+    w(f"| DRC ({len(LC.RULES)}-rule subset) | " + " | ".join(f"{lay_info[k]['drc_total']} violations" for k in lk) + " |")
+    w("| LVS (KLayout extraction vs schematic) | " + " | ".join("match" if lay_info[k]["lvs"] else "MISMATCH"
+                                                               for k in lk) + " |")
+    for net in ("outp", "outn", "x", "y", "qp", "qn", "clk", "tail"):
+        w(f"| C to ground: {net} | " + " | ".join(f"{lay_info[k]['pex'].c_ground[net] * 1e15:.2f} fF" for k in lk) + " |")
 
     def cc(px, a, b):
         return px.c_couple.get((a, b), px.c_couple.get((b, a), 0)) * 1e15
     for a, b, c, d in (("outp", "y", "outn", "x"), ("outn", "qp", "outp", "qn"), ("outp", "x", "outn", "y")):
-        w(f"| coupling {a}-{b} / {c}-{d} | {cc(lay_info['v1']['pex'], a, b):.2f} / "
-          f"{cc(lay_info['v1']['pex'], c, d):.2f} fF | {cc(lay_info['v2']['pex'], a, b):.2f} / "
-          f"{cc(lay_info['v2']['pex'], c, d):.2f} fF |")
-    w(f"| coupling outp-outn | {cc(lay_info['v1']['pex'], 'outp', 'outn'):.2f} fF | "
-      f"{cc(lay_info['v2']['pex'], 'outp', 'outn'):.2f} fF |")
+        w(f"| coupling {a}-{b} / {c}-{d} | " + " | ".join(
+            f"{cc(lay_info[k]['pex'], a, b):.2f} / {cc(lay_info[k]['pex'], c, d):.2f} fF" for k in lk) + " |")
+    w("| coupling outp-outn | " + " | ".join(f"{cc(lay_info[k]['pex'], 'outp', 'outn'):.2f} fF" for k in lk) + " |")
     w("")
     w("Layer stack used: nwell, diff, tap, n/psdm, poly, npc, licon, li1, mcon, met1 (+ via, met2 "
       "for the v2 crossover). GDS: `cmp_v1.gds`, `cmp_v2.gds` (SKY130 GDS layer numbers).\n")
-    if res["schematic"]["pvt"]:
+    if res["schematic (final)"]["pvt"]:
         w("## 3. PVT at 1 GHz (12 cases)\n")
         w("| corner | T | VDD | sch: delay@1mV | sch: power | sch: ok | post v2: delay@1mV | post v2: power | post v2: ok |")
         w("|---|---|---|---|---|---|---|---|---|")
-        for a, b in zip(res["schematic"]["pvt"], res["post-layout v2"]["pvt"]):
+        for a, b in zip(res["schematic (final)"]["pvt"], res["post-layout v3 (final)"]["pvt"]):
             fd = lambda r: f"{r['delay_1mV'] * 1e12:.0f} ps" if math.isfinite(r["delay_1mV"]) else "-"  # noqa: E731
             w(f"| {a['corner']} | {a['temp']} | {a['vdd']:.2f} | {fd(a)} | {a['power'] * 1e6:.0f} uW | "
               f"{'yes' if a['all_correct'] else '**FAIL**'} | {fd(b)} | {b['power'] * 1e6:.0f} uW | "
               f"{'yes' if b['all_correct'] else '**FAIL**'} |")
-        w("\n'ok' = every decision of the +-1 / +-0.1 / +-10 mV pattern correct within the 500 ps "
-          "evaluation phase. Post-layout 'delay@1mV' uses the raw (not offset-corrected) pattern.\n")
+        w("\n'ok' = every decision of the +-1 / +-3 / +-10 mV pattern made correctly within the 500 ps "
+          "evaluation phase (sub-mV inputs are far below the ~10 mV random offset and are covered by "
+          "the systematic-offset measurement instead).\n")
     w("## 4. Method limits\n")
     w("- DRC is a subset of the SKY130 rules (widths, spacings, enclosures; no density, antenna, "
       "latch-up or off-grid rules); the official Magic/KLayout decks were not available here.")

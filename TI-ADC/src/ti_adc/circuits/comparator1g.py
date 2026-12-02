@@ -139,10 +139,11 @@ def tran_1g(pdk: Pdk, cell: str, tb: Tb = Tb(), pattern_mv=None, corner="tt", te
             "xdut inp inn clk qp qn vddc 0 cmp",
             f"cqp qp 0 {tb.c_out}", f"cqn qn 0 {tb.c_out}")
     tstop = n * T
-    net.ctl(f"tran 1p {tstop:.4e}", "linearize v(clk) v(qp) v(qn) v(inp) v(ipd) i(vm)")
-    net.write("w.txt", ["v(clk)", "v(qp)", "v(qn)", "v(inp)", "v(ipd)", "i(vm)"])
+    net.ctl(f"tran 1p {tstop:.4e}",
+            "linearize v(clk) v(qp) v(qn) v(inp) v(ipd) i(vm) v(xdut.x) v(xdut.y)")
+    net.write("w.txt", ["v(clk)", "v(qp)", "v(qn)", "v(inp)", "v(ipd)", "i(vm)", "v(xdut.x)", "v(xdut.y)"])
     d = run(net)["w.txt"]
-    t, clk, qp, qn, inp, ipd, iv = (list(d.values())[i] for i in range(7))
+    t, clk, qp, qn, inp, ipd, iv, vx, vy = (list(d.values())[i] for i in range(9))
     half = vdd / 2
     delay, corr, rst = [], [], []
     for k in range(n):
@@ -150,14 +151,16 @@ def tran_1g(pdk: Pdk, cell: str, tb: Tb = Tb(), pattern_mv=None, corner="tt", te
         t_end = (k + 1) * T
         tp = _cross(t, qp, half, te, t_end, True)
         tn = _cross(t, qn, half, te, t_end, True)
+        decided = math.isfinite(tp) or math.isfinite(tn)
         win_p = (tp if math.isfinite(tp) else 1) < (tn if math.isfinite(tn) else 1)
-        delay.append(min(x for x in (tp, tn, math.inf) if math.isfinite(x)) - te
-                     if (math.isfinite(tp) or math.isfinite(tn)) else math.nan)
-        corr.append(bool(win_p == (pattern_mv[k] > 0)))
-        # reset: both q low (latch outputs high) shortly before next eval edge
+        delay.append(min(x for x in (tp, tn, math.inf) if math.isfinite(x)) - te if decided else math.nan)
+        # a decision must happen inside the evaluation phase AND be right (timeout = error)
+        corr.append(bool(decided and win_p == (pattern_mv[k] > 0)))
+        # reset: q low and internal x/y precharged (> 95 % VDD) just before the next eval edge
         tr = t_end + T / 2 - 0.05 * T
         i = min(np.searchsorted(t, tr), t.size - 1)
-        rst.append(bool(qp[i] < 0.1 * vdd and qn[i] < 0.1 * vdd) if k < n - 1 else True)
+        rst.append(bool(qp[i] < 0.1 * vdd and qn[i] < 0.1 * vdd and min(vx[i], vy[i]) > 0.95 * vdd)
+                   if k < n - 1 else True)
     p = float(np.trapezoid(np.abs(iv), t) * vdd / t[-1])
     kick = float(np.max(np.abs(inp - ipd)) * 1e3)
     res = TranResult(pattern_mv, np.array(corr), np.array(delay), np.array(rst), p, p * T, kick)
@@ -194,7 +197,7 @@ def delay_vs_dv(pdk: Pdk, cell: str, tb: Tb = Tb(), dvs=None, corner="tt", temp=
     td = np.array([np.nanmin([_cross(t, cols[1 + i], vdd / 2, te, T, True),
                               _cross(t, cols[1 + nd + i], vdd / 2, te, T, True)]) - te
                    for i in range(nd)])
-    ok = np.isfinite(td) & (dvs <= 3e-3)
+    ok = np.isfinite(td) & (dvs <= 3e-3) & (dvs >= 3e-5)
     slope, icpt = np.polyfit(np.log(1 / dvs[ok]), td[ok], 1)
     return dvs, td, float(slope), float(icpt)
 
@@ -234,17 +237,43 @@ def offset_mc(pdk: Pdk, cell: str, tb: Tb = Tb(), n_mc: int = 60, span: float = 
     return np.array(offs)
 
 
+def systematic_offset(pdk: Pdk, cell: str, tb: Tb = Tb()) -> float:
+    """Deterministic offset (no mismatch): coarse staircase, then a fine one around it."""
+    coarse = float(offset_mc(pdk, cell, tb, n_mc=1, span=0.01, n_steps=100, mismatch=False)[0])
+    # fine pass: +-0.3 mV around the coarse value, 10 uV steps
+    vdd = pdk.vdd
+    T = 1 / tb.f_clk
+    n_steps = 60
+    levels = coarse - 0.3e-3 + 1e-5 * np.arange(n_steps)
+    pw = [f"0 {levels[0]:.7f}"]
+    for k in range(1, n_steps):
+        t = k * T + 0.1 * T
+        pw += [f"{t:.4e} {levels[k - 1]:.7f}", f"{t + 10e-12:.4e} {levels[k]:.7f}"]
+    net = Netlist("cmp systematic offset fine")
+    net.add(pdk.header("tt"), cell, f"vsup vdd 0 {vdd}", _clock(vdd, tb, n_steps),
+            f"vd dif 0 pwl({' '.join(pw)})", "ep sp 0 dif 0 0.5", "en sn 0 dif 0 -0.5",
+            f"vc cm 0 {tb.vcm}", "ebp inp cm sp 0 1", "ebn inn cm sn 0 1",
+            "x0 inp inn clk qp qn vdd 0 cmp", f"cqp qp 0 {tb.c_out}", f"cqn qn 0 {tb.c_out}")
+    net.ctl(f"tran 1p {n_steps * T:.4e}", "linearize v(qp)")
+    net.write("f.txt", ["v(qp)"])
+    d = run(net)["f.txt"]
+    t, q = list(d.values())[0], list(d.values())[1]
+    idx = np.searchsorted(t, np.arange(n_steps) * T + 0.97 * T).clip(0, t.size - 1)
+    pos = np.nonzero(q[idx] > vdd / 2)[0]
+    return float(levels[pos[0]] - 5e-6) if pos.size else coarse
+
+
 def pvt_1g(pdk: Pdk, cell: str, tb: Tb = Tb()) -> list[dict]:
     cases = [("tt", 27, 1.0), ("ff", 27, 1.0), ("ss", 27, 1.0), ("fs", 27, 1.0), ("sf", 27, 1.0),
              ("tt", -40, 1.0), ("tt", 125, 1.0), ("tt", 27, 0.9), ("tt", 27, 1.1),
              ("ss", 125, 0.9), ("ss", -40, 0.9), ("ff", -40, 1.1)]
-    pat = np.array([1, -1, 0.1, -0.1, 10, -10])
+    pat = np.array([1, -1, 3, -3, 10, -10])
     from concurrent.futures import ThreadPoolExecutor
 
     def one(c):
         r = tran_1g(pdk, cell, tb, pat, corner=c[0], temp=c[1], vdd_scale=c[2])
         return {"corner": c[0], "temp": c[1], "vdd": pdk.vdd * c[2],
-                "delay_1mV": float(r.delay[0]), "delay_0p1mV": float(r.delay[2]),
+                "delay_1mV": float(np.nanmax(r.delay[:2])), "delay_10mV": float(np.nanmax(r.delay[4:6])),
                 "power": r.power, "all_correct": bool(r.correct.all()), "reset_ok": bool(r.reset_ok.all())}
     with ThreadPoolExecutor(4) as ex:
         return list(ex.map(one, cases))

@@ -243,6 +243,9 @@ class CmpLayoutSym(CmpLayout):
     outn/outp change rows at the centre (outn: met1 jog, outp: met2 bridge).
     """
 
+    ROWS = [("vss", "vss"), ("clk", "clk"), ("tail", "tail"), ("inp", "inn"), ("x", "y"),
+            ("outn", "outp"), ("outp", "outn"), ("qp", "qn"), ("vdd", "vdd")]
+
     def _build(self):
         devs = {d.name: d for d in devices(self.sz)}
         pl = ["mi1p", "m5", "m7", "m9"]          # PMOS left, outside -> inside
@@ -289,10 +292,12 @@ class CmpLayoutSym(CmpLayout):
         self.rect("nwell", pR1 - ew, -ew - 0.2, tnr.box[2] + ew, ymax + ew)
 
         # ---- tracks: (left_net, right_net); full-width nets have left == right
-        rows = [("vss", "vss"), ("clk", "clk"), ("tail", "tail"), ("inp", "inn"), ("x", "y"),
-                ("outn", "outp"), ("outp", "outn"), ("qp", "qn"), ("vdd", "vdd")]
+        rows = self.ROWS
         y0 = ymax + R["polylicon_diff_s"] + R["licon"] + 0.6
         ry = {i: y0 + i * self.TRACK_PITCH for i in range(len(rows))}
+        A = rows.index(("outn", "outp"))
+        B = rows.index(("outp", "outn"))
+        assert B == A + 1, "crossover rows must be adjacent"
         row_of = {}                          # (net, side) -> row index
         for i, (ln, rn) in enumerate(rows):
             row_of[(ln, "L")] = i
@@ -311,7 +316,6 @@ class CmpLayoutSym(CmpLayout):
                 key = (r_, sd) if rows[r_][0] != rows[r_][1] else (r_, "F")
                 lo, hi = pieces.get(key, [1e9, -1e9])[:2]
                 pieces[key] = [min(lo, xs - m), max(hi, xs + self.SD + m), net]
-        A, B = 5, 6
         jog = 0.145
         # outn: row A left piece -> met1 jog at the centre -> row B right piece
         pieces[(A, "L")][1] = max(pieces[(A, "L")][1], xc + jog)
@@ -340,6 +344,16 @@ class CmpLayoutSym(CmpLayout):
         self.tracks = {rows[i]: ry[i] for i in ry}
         bb = self.top.bbox()
         self.rect("sub", bb.left * DBU - 1, bb.bottom * DBU - 1, bb.right * DBU + 1, bb.top * DBU + 1)
+
+
+class CmpLayoutSymFast(CmpLayoutSym):
+    """Iteration 3: v2 + switching nets on the tracks closest to the devices (short li1
+    stubs for outp/outn, x/y, tail, qp/qn), static nets (vdd, vss, clk, inputs) on top,
+    and a tighter track pitch."""
+
+    ROWS = [("outn", "outp"), ("outp", "outn"), ("x", "y"), ("tail", "tail"), ("qp", "qn"),
+            ("inp", "inn"), ("clk", "clk"), ("vss", "vss"), ("vdd", "vdd")]
+    TRACK_PITCH = 0.44
 
 
 # ======================================================================= DRC
