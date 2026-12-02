@@ -96,7 +96,7 @@ def main():
 
     # ---------------------------------------------------------------- layouts
     base = C.CmpSizing()
-    final = C.CmpSizing(w_tail=8, w_in=8, w_latch_n=4, w_latch_p=4, w_reset=2, nf_big=4)
+    final = C.CmpSizing(w_tail=8, w_in=8, w_latch_n=4, w_latch_p=4, w_reset=4, nf_big=4)
     lays = {"v1": (LC.CmpLayout(base), "single row, not symmetric, base sizing"),
             "v2": (LC.CmpLayoutSym(base), "mirror-symmetric, base sizing"),
             "v3": (LC.CmpLayoutSymFast(final), "symmetric + fast nets on low tracks, final sizing")}
@@ -206,7 +206,7 @@ def main():
     w("# StrongARM comparator @ 1 GHz - schematic, layout, post-layout (SKY130)\n")
     w("Cell: StrongARM latch + 2 output inverters (`src/ti_adc/circuits/comparator1g.py`), 1.8 V, "
       "L = 0.15 um. Base sizing: tail/input 4 um, latch 2 um, reset 1 um, inverters 0.5/1 um. Final "
-      "sizing: tail/input 8 um, latch 4 um, reset 2 um. Test: 1 GHz clock (50 %, 20 ps edges), "
+      "sizing: tail/input 8 um, latch 4 um, reset 4 um. Test: 1 GHz clock (50 %, 20 ps edges), "
       "Vcm = 1.0 V, 200 ohm source resistance per input, 5 fF on each output. ngspice + SKY130.\n")
     w("Note: the schematic netlist has zero source/drain junction area (SKY130 default AS/AD = 0), "
       "so schematic results are optimistic; post-layout adds layout-exact junctions + wiring C.\n")
@@ -255,10 +255,10 @@ def main():
     w("| coupling outp-outn | " + " | ".join(f"{cc(lay_info[k]['pex'], 'outp', 'outn'):.2f} fF" for k in lk) + " |")
     w("")
     w("Layer stack used: nwell, diff, tap, n/psdm, poly, npc, licon, li1, mcon, met1 (+ via, met2 "
-      "for the v2 crossover). GDS: `cmp_v1.gds`, `cmp_v2.gds` (SKY130 GDS layer numbers).\n")
+      "for the v2 crossover). GDS: `cmp_v1.gds`, `cmp_v2.gds`, `cmp_v3.gds` (SKY130 GDS layer numbers).\n")
     if res["schematic (final)"]["pvt"]:
-        w("## 3. PVT at 1 GHz (12 cases)\n")
-        w("| corner | T | VDD | sch: delay@1mV | sch: power | sch: ok | post v2: delay@1mV | post v2: power | post v2: ok |")
+        w("## 3. PVT at 1 GHz, final sizing (12 cases)\n")
+        w("| corner | T | VDD | sch: delay@1mV | sch: power | sch: ok | post v3: delay@1mV | post v3: power | post v3: ok |")
         w("|---|---|---|---|---|---|---|---|---|")
         for a, b in zip(res["schematic (final)"]["pvt"], res["post-layout v3 (final)"]["pvt"]):
             fd = lambda r: f"{r['delay_1mV'] * 1e12:.0f} ps" if math.isfinite(r["delay_1mV"]) else "-"  # noqa: E731

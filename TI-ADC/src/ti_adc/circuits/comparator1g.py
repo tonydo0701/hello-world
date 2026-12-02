@@ -165,7 +165,7 @@ def tran_1g(pdk: Pdk, cell: str, tb: Tb = Tb(), pattern_mv=None, corner="tt", te
     kick = float(np.max(np.abs(inp - ipd)) * 1e3)
     res = TranResult(pattern_mv, np.array(corr), np.array(delay), np.array(rst), p, p * T, kick)
     if keep_waves:
-        res.t, res.waves = t, {"clk": clk, "qp": qp, "qn": qn, "inp": inp, "ipd": ipd}
+        res.t, res.waves = t, {"clk": clk, "qp": qp, "qn": qn, "inp": inp, "ipd": ipd, "x": vx, "y": vy}
     return res
 
 

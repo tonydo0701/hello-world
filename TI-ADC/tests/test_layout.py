@@ -6,7 +6,7 @@ klayout = pytest.importorskip("klayout.db")
 from ti_adc.circuits import comparator1g as C  # noqa: E402
 from ti_adc.circuits import layout_cmp as LC  # noqa: E402
 
-FINAL = C.CmpSizing(w_tail=8, w_in=8, w_latch_n=4, w_latch_p=4, w_reset=2, nf_big=4)
+FINAL = C.CmpSizing(w_tail=8, w_in=8, w_latch_n=4, w_latch_p=4, w_reset=4, nf_big=4)
 LAYOUTS = [(LC.CmpLayout, C.CmpSizing()), (LC.CmpLayoutSym, C.CmpSizing()), (LC.CmpLayoutSymFast, FINAL)]
 
 
