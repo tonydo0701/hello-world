@@ -1,0 +1,16 @@
+* cap corner rc_typ 125
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 125
+vac a 0 dc 0 ac 1
+vmcx a ncx 0
+xcx ncx 0 0 sky130_fd_pr__cap_vpp_02p4x04p6_m1m2_noshield
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+ac lin 1 100000000.0 100000000.0
+let kcx = imag(i(vmcx))/(2*pi*100000000.0)
+wrdata cap0.txt kcx
+.endc
+.end

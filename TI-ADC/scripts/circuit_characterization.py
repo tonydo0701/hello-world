@@ -126,9 +126,13 @@ def main():
         axs[0].plot(c.gm_id[m], c.ft[m] / 1e9, label=lab)
         axs[1].plot(c.gm_id[m], c.id[m] / c.w_um, label=lab)
         axs[2].plot(c.gm_id[m], c.intrinsic_gain[m], label=lab)
-        peak = int(np.argmax(np.where(m, c.gm_id, 0)))          # weak-inversion maximum
+        useful = m & (c.id / c.w_um >= 0.1e-6)                 # ignore leakage (< 0.1 uA/um)
+        peak = int(np.argmax(np.where(useful, c.gm_id, 0)))
         for target in (10.0, 15.0):
-            sel = np.nonzero(m & (c.gm_id <= target) & (np.arange(c.vgs.size) > peak))[0]
+            if c.gm_id[peak] < target:
+                gm_tab.append((c.kind, c.l_um, target, None, None, None, float(c.gm_id[peak])))
+                continue
+            sel = np.nonzero(useful & (c.gm_id <= target) & (np.arange(c.vgs.size) > peak))[0]
             if sel.size:
                 i = sel[0]
                 gm_tab.append((c.kind, c.l_um, target, c.ft[i], c.id[i] / c.w_um, c.intrinsic_gain[i],
@@ -299,6 +303,9 @@ def main():
     w("| Device | L [um] | gm/Id [1/V] | ft [GHz] | Id/W [uA/um] | gm/gds | Vgs [V] |")
     w("|---|---|---|---|---|---|---|")
     for k, l, g, ft, idw, a0, vgs in gm_tab:
+        if ft is None:
+            w(f"| {k}mos | {l:g} | {g:g} | not reachable (max gm/Id = {vgs:.1f} above 0.1 uA/um) | | | |")
+            continue
         w(f"| {k}mos | {l:g} | {g:g} | {ft / 1e9:.1f} | {idw * 1e6:.1f} | {a0:.1f} | {vgs:.3f} |")
     w("")
     w("### Noise (W = 4 um, L = Lmin, Vov = 0.15 V)\n")

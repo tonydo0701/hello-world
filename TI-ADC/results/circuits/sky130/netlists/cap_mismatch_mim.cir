@@ -1,0 +1,1516 @@
+* cap mismatch mim
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt_mm
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+.option seed=1
+vac a 0 dc 0 ac 1
+vmc0_0 a nc0_0 0
+xc0_0 nc0_0 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_1 a nc0_1 0
+xc0_1 nc0_1 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_2 a nc0_2 0
+xc0_2 nc0_2 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_3 a nc0_3 0
+xc0_3 nc0_3 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_4 a nc0_4 0
+xc0_4 nc0_4 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_5 a nc0_5 0
+xc0_5 nc0_5 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_6 a nc0_6 0
+xc0_6 nc0_6 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_7 a nc0_7 0
+xc0_7 nc0_7 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_8 a nc0_8 0
+xc0_8 nc0_8 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_9 a nc0_9 0
+xc0_9 nc0_9 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_10 a nc0_10 0
+xc0_10 nc0_10 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_11 a nc0_11 0
+xc0_11 nc0_11 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_12 a nc0_12 0
+xc0_12 nc0_12 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_13 a nc0_13 0
+xc0_13 nc0_13 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_14 a nc0_14 0
+xc0_14 nc0_14 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_15 a nc0_15 0
+xc0_15 nc0_15 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_16 a nc0_16 0
+xc0_16 nc0_16 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_17 a nc0_17 0
+xc0_17 nc0_17 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_18 a nc0_18 0
+xc0_18 nc0_18 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_19 a nc0_19 0
+xc0_19 nc0_19 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_20 a nc0_20 0
+xc0_20 nc0_20 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_21 a nc0_21 0
+xc0_21 nc0_21 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_22 a nc0_22 0
+xc0_22 nc0_22 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_23 a nc0_23 0
+xc0_23 nc0_23 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_24 a nc0_24 0
+xc0_24 nc0_24 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_25 a nc0_25 0
+xc0_25 nc0_25 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_26 a nc0_26 0
+xc0_26 nc0_26 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_27 a nc0_27 0
+xc0_27 nc0_27 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_28 a nc0_28 0
+xc0_28 nc0_28 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_29 a nc0_29 0
+xc0_29 nc0_29 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_30 a nc0_30 0
+xc0_30 nc0_30 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_31 a nc0_31 0
+xc0_31 nc0_31 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_32 a nc0_32 0
+xc0_32 nc0_32 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_33 a nc0_33 0
+xc0_33 nc0_33 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_34 a nc0_34 0
+xc0_34 nc0_34 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_35 a nc0_35 0
+xc0_35 nc0_35 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_36 a nc0_36 0
+xc0_36 nc0_36 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_37 a nc0_37 0
+xc0_37 nc0_37 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_38 a nc0_38 0
+xc0_38 nc0_38 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_39 a nc0_39 0
+xc0_39 nc0_39 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_40 a nc0_40 0
+xc0_40 nc0_40 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_41 a nc0_41 0
+xc0_41 nc0_41 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_42 a nc0_42 0
+xc0_42 nc0_42 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_43 a nc0_43 0
+xc0_43 nc0_43 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_44 a nc0_44 0
+xc0_44 nc0_44 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_45 a nc0_45 0
+xc0_45 nc0_45 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_46 a nc0_46 0
+xc0_46 nc0_46 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_47 a nc0_47 0
+xc0_47 nc0_47 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_48 a nc0_48 0
+xc0_48 nc0_48 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_49 a nc0_49 0
+xc0_49 nc0_49 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_50 a nc0_50 0
+xc0_50 nc0_50 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_51 a nc0_51 0
+xc0_51 nc0_51 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_52 a nc0_52 0
+xc0_52 nc0_52 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_53 a nc0_53 0
+xc0_53 nc0_53 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_54 a nc0_54 0
+xc0_54 nc0_54 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_55 a nc0_55 0
+xc0_55 nc0_55 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_56 a nc0_56 0
+xc0_56 nc0_56 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_57 a nc0_57 0
+xc0_57 nc0_57 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_58 a nc0_58 0
+xc0_58 nc0_58 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_59 a nc0_59 0
+xc0_59 nc0_59 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_60 a nc0_60 0
+xc0_60 nc0_60 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_61 a nc0_61 0
+xc0_61 nc0_61 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_62 a nc0_62 0
+xc0_62 nc0_62 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_63 a nc0_63 0
+xc0_63 nc0_63 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_64 a nc0_64 0
+xc0_64 nc0_64 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_65 a nc0_65 0
+xc0_65 nc0_65 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_66 a nc0_66 0
+xc0_66 nc0_66 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_67 a nc0_67 0
+xc0_67 nc0_67 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_68 a nc0_68 0
+xc0_68 nc0_68 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_69 a nc0_69 0
+xc0_69 nc0_69 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_70 a nc0_70 0
+xc0_70 nc0_70 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_71 a nc0_71 0
+xc0_71 nc0_71 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_72 a nc0_72 0
+xc0_72 nc0_72 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_73 a nc0_73 0
+xc0_73 nc0_73 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_74 a nc0_74 0
+xc0_74 nc0_74 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_75 a nc0_75 0
+xc0_75 nc0_75 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_76 a nc0_76 0
+xc0_76 nc0_76 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_77 a nc0_77 0
+xc0_77 nc0_77 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_78 a nc0_78 0
+xc0_78 nc0_78 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_79 a nc0_79 0
+xc0_79 nc0_79 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_80 a nc0_80 0
+xc0_80 nc0_80 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_81 a nc0_81 0
+xc0_81 nc0_81 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_82 a nc0_82 0
+xc0_82 nc0_82 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_83 a nc0_83 0
+xc0_83 nc0_83 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_84 a nc0_84 0
+xc0_84 nc0_84 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_85 a nc0_85 0
+xc0_85 nc0_85 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_86 a nc0_86 0
+xc0_86 nc0_86 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_87 a nc0_87 0
+xc0_87 nc0_87 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_88 a nc0_88 0
+xc0_88 nc0_88 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_89 a nc0_89 0
+xc0_89 nc0_89 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_90 a nc0_90 0
+xc0_90 nc0_90 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_91 a nc0_91 0
+xc0_91 nc0_91 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_92 a nc0_92 0
+xc0_92 nc0_92 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_93 a nc0_93 0
+xc0_93 nc0_93 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_94 a nc0_94 0
+xc0_94 nc0_94 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_95 a nc0_95 0
+xc0_95 nc0_95 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_96 a nc0_96 0
+xc0_96 nc0_96 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_97 a nc0_97 0
+xc0_97 nc0_97 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_98 a nc0_98 0
+xc0_98 nc0_98 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc0_99 a nc0_99 0
+xc0_99 nc0_99 0 sky130_fd_pr__cap_mim_m3_1 w=2 l=2
+vmc1_0 a nc1_0 0
+xc1_0 nc1_0 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_1 a nc1_1 0
+xc1_1 nc1_1 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_2 a nc1_2 0
+xc1_2 nc1_2 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_3 a nc1_3 0
+xc1_3 nc1_3 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_4 a nc1_4 0
+xc1_4 nc1_4 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_5 a nc1_5 0
+xc1_5 nc1_5 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_6 a nc1_6 0
+xc1_6 nc1_6 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_7 a nc1_7 0
+xc1_7 nc1_7 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_8 a nc1_8 0
+xc1_8 nc1_8 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_9 a nc1_9 0
+xc1_9 nc1_9 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_10 a nc1_10 0
+xc1_10 nc1_10 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_11 a nc1_11 0
+xc1_11 nc1_11 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_12 a nc1_12 0
+xc1_12 nc1_12 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_13 a nc1_13 0
+xc1_13 nc1_13 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_14 a nc1_14 0
+xc1_14 nc1_14 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_15 a nc1_15 0
+xc1_15 nc1_15 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_16 a nc1_16 0
+xc1_16 nc1_16 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_17 a nc1_17 0
+xc1_17 nc1_17 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_18 a nc1_18 0
+xc1_18 nc1_18 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_19 a nc1_19 0
+xc1_19 nc1_19 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_20 a nc1_20 0
+xc1_20 nc1_20 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_21 a nc1_21 0
+xc1_21 nc1_21 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_22 a nc1_22 0
+xc1_22 nc1_22 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_23 a nc1_23 0
+xc1_23 nc1_23 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_24 a nc1_24 0
+xc1_24 nc1_24 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_25 a nc1_25 0
+xc1_25 nc1_25 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_26 a nc1_26 0
+xc1_26 nc1_26 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_27 a nc1_27 0
+xc1_27 nc1_27 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_28 a nc1_28 0
+xc1_28 nc1_28 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_29 a nc1_29 0
+xc1_29 nc1_29 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_30 a nc1_30 0
+xc1_30 nc1_30 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_31 a nc1_31 0
+xc1_31 nc1_31 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_32 a nc1_32 0
+xc1_32 nc1_32 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_33 a nc1_33 0
+xc1_33 nc1_33 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_34 a nc1_34 0
+xc1_34 nc1_34 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_35 a nc1_35 0
+xc1_35 nc1_35 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_36 a nc1_36 0
+xc1_36 nc1_36 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_37 a nc1_37 0
+xc1_37 nc1_37 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_38 a nc1_38 0
+xc1_38 nc1_38 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_39 a nc1_39 0
+xc1_39 nc1_39 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_40 a nc1_40 0
+xc1_40 nc1_40 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_41 a nc1_41 0
+xc1_41 nc1_41 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_42 a nc1_42 0
+xc1_42 nc1_42 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_43 a nc1_43 0
+xc1_43 nc1_43 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_44 a nc1_44 0
+xc1_44 nc1_44 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_45 a nc1_45 0
+xc1_45 nc1_45 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_46 a nc1_46 0
+xc1_46 nc1_46 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_47 a nc1_47 0
+xc1_47 nc1_47 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_48 a nc1_48 0
+xc1_48 nc1_48 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_49 a nc1_49 0
+xc1_49 nc1_49 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_50 a nc1_50 0
+xc1_50 nc1_50 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_51 a nc1_51 0
+xc1_51 nc1_51 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_52 a nc1_52 0
+xc1_52 nc1_52 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_53 a nc1_53 0
+xc1_53 nc1_53 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_54 a nc1_54 0
+xc1_54 nc1_54 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_55 a nc1_55 0
+xc1_55 nc1_55 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_56 a nc1_56 0
+xc1_56 nc1_56 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_57 a nc1_57 0
+xc1_57 nc1_57 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_58 a nc1_58 0
+xc1_58 nc1_58 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_59 a nc1_59 0
+xc1_59 nc1_59 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_60 a nc1_60 0
+xc1_60 nc1_60 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_61 a nc1_61 0
+xc1_61 nc1_61 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_62 a nc1_62 0
+xc1_62 nc1_62 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_63 a nc1_63 0
+xc1_63 nc1_63 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_64 a nc1_64 0
+xc1_64 nc1_64 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_65 a nc1_65 0
+xc1_65 nc1_65 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_66 a nc1_66 0
+xc1_66 nc1_66 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_67 a nc1_67 0
+xc1_67 nc1_67 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_68 a nc1_68 0
+xc1_68 nc1_68 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_69 a nc1_69 0
+xc1_69 nc1_69 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_70 a nc1_70 0
+xc1_70 nc1_70 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_71 a nc1_71 0
+xc1_71 nc1_71 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_72 a nc1_72 0
+xc1_72 nc1_72 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_73 a nc1_73 0
+xc1_73 nc1_73 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_74 a nc1_74 0
+xc1_74 nc1_74 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_75 a nc1_75 0
+xc1_75 nc1_75 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_76 a nc1_76 0
+xc1_76 nc1_76 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_77 a nc1_77 0
+xc1_77 nc1_77 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_78 a nc1_78 0
+xc1_78 nc1_78 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_79 a nc1_79 0
+xc1_79 nc1_79 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_80 a nc1_80 0
+xc1_80 nc1_80 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_81 a nc1_81 0
+xc1_81 nc1_81 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_82 a nc1_82 0
+xc1_82 nc1_82 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_83 a nc1_83 0
+xc1_83 nc1_83 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_84 a nc1_84 0
+xc1_84 nc1_84 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_85 a nc1_85 0
+xc1_85 nc1_85 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_86 a nc1_86 0
+xc1_86 nc1_86 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_87 a nc1_87 0
+xc1_87 nc1_87 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_88 a nc1_88 0
+xc1_88 nc1_88 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_89 a nc1_89 0
+xc1_89 nc1_89 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_90 a nc1_90 0
+xc1_90 nc1_90 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_91 a nc1_91 0
+xc1_91 nc1_91 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_92 a nc1_92 0
+xc1_92 nc1_92 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_93 a nc1_93 0
+xc1_93 nc1_93 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_94 a nc1_94 0
+xc1_94 nc1_94 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_95 a nc1_95 0
+xc1_95 nc1_95 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_96 a nc1_96 0
+xc1_96 nc1_96 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_97 a nc1_97 0
+xc1_97 nc1_97 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_98 a nc1_98 0
+xc1_98 nc1_98 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc1_99 a nc1_99 0
+xc1_99 nc1_99 0 sky130_fd_pr__cap_mim_m3_1 w=3 l=3
+vmc2_0 a nc2_0 0
+xc2_0 nc2_0 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_1 a nc2_1 0
+xc2_1 nc2_1 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_2 a nc2_2 0
+xc2_2 nc2_2 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_3 a nc2_3 0
+xc2_3 nc2_3 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_4 a nc2_4 0
+xc2_4 nc2_4 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_5 a nc2_5 0
+xc2_5 nc2_5 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_6 a nc2_6 0
+xc2_6 nc2_6 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_7 a nc2_7 0
+xc2_7 nc2_7 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_8 a nc2_8 0
+xc2_8 nc2_8 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_9 a nc2_9 0
+xc2_9 nc2_9 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_10 a nc2_10 0
+xc2_10 nc2_10 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_11 a nc2_11 0
+xc2_11 nc2_11 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_12 a nc2_12 0
+xc2_12 nc2_12 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_13 a nc2_13 0
+xc2_13 nc2_13 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_14 a nc2_14 0
+xc2_14 nc2_14 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_15 a nc2_15 0
+xc2_15 nc2_15 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_16 a nc2_16 0
+xc2_16 nc2_16 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_17 a nc2_17 0
+xc2_17 nc2_17 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_18 a nc2_18 0
+xc2_18 nc2_18 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_19 a nc2_19 0
+xc2_19 nc2_19 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_20 a nc2_20 0
+xc2_20 nc2_20 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_21 a nc2_21 0
+xc2_21 nc2_21 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_22 a nc2_22 0
+xc2_22 nc2_22 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_23 a nc2_23 0
+xc2_23 nc2_23 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_24 a nc2_24 0
+xc2_24 nc2_24 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_25 a nc2_25 0
+xc2_25 nc2_25 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_26 a nc2_26 0
+xc2_26 nc2_26 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_27 a nc2_27 0
+xc2_27 nc2_27 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_28 a nc2_28 0
+xc2_28 nc2_28 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_29 a nc2_29 0
+xc2_29 nc2_29 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_30 a nc2_30 0
+xc2_30 nc2_30 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_31 a nc2_31 0
+xc2_31 nc2_31 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_32 a nc2_32 0
+xc2_32 nc2_32 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_33 a nc2_33 0
+xc2_33 nc2_33 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_34 a nc2_34 0
+xc2_34 nc2_34 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_35 a nc2_35 0
+xc2_35 nc2_35 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_36 a nc2_36 0
+xc2_36 nc2_36 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_37 a nc2_37 0
+xc2_37 nc2_37 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_38 a nc2_38 0
+xc2_38 nc2_38 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_39 a nc2_39 0
+xc2_39 nc2_39 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_40 a nc2_40 0
+xc2_40 nc2_40 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_41 a nc2_41 0
+xc2_41 nc2_41 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_42 a nc2_42 0
+xc2_42 nc2_42 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_43 a nc2_43 0
+xc2_43 nc2_43 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_44 a nc2_44 0
+xc2_44 nc2_44 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_45 a nc2_45 0
+xc2_45 nc2_45 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_46 a nc2_46 0
+xc2_46 nc2_46 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_47 a nc2_47 0
+xc2_47 nc2_47 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_48 a nc2_48 0
+xc2_48 nc2_48 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_49 a nc2_49 0
+xc2_49 nc2_49 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_50 a nc2_50 0
+xc2_50 nc2_50 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_51 a nc2_51 0
+xc2_51 nc2_51 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_52 a nc2_52 0
+xc2_52 nc2_52 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_53 a nc2_53 0
+xc2_53 nc2_53 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_54 a nc2_54 0
+xc2_54 nc2_54 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_55 a nc2_55 0
+xc2_55 nc2_55 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_56 a nc2_56 0
+xc2_56 nc2_56 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_57 a nc2_57 0
+xc2_57 nc2_57 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_58 a nc2_58 0
+xc2_58 nc2_58 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_59 a nc2_59 0
+xc2_59 nc2_59 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_60 a nc2_60 0
+xc2_60 nc2_60 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_61 a nc2_61 0
+xc2_61 nc2_61 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_62 a nc2_62 0
+xc2_62 nc2_62 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_63 a nc2_63 0
+xc2_63 nc2_63 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_64 a nc2_64 0
+xc2_64 nc2_64 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_65 a nc2_65 0
+xc2_65 nc2_65 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_66 a nc2_66 0
+xc2_66 nc2_66 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_67 a nc2_67 0
+xc2_67 nc2_67 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_68 a nc2_68 0
+xc2_68 nc2_68 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_69 a nc2_69 0
+xc2_69 nc2_69 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_70 a nc2_70 0
+xc2_70 nc2_70 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_71 a nc2_71 0
+xc2_71 nc2_71 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_72 a nc2_72 0
+xc2_72 nc2_72 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_73 a nc2_73 0
+xc2_73 nc2_73 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_74 a nc2_74 0
+xc2_74 nc2_74 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_75 a nc2_75 0
+xc2_75 nc2_75 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_76 a nc2_76 0
+xc2_76 nc2_76 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_77 a nc2_77 0
+xc2_77 nc2_77 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_78 a nc2_78 0
+xc2_78 nc2_78 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_79 a nc2_79 0
+xc2_79 nc2_79 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_80 a nc2_80 0
+xc2_80 nc2_80 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_81 a nc2_81 0
+xc2_81 nc2_81 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_82 a nc2_82 0
+xc2_82 nc2_82 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_83 a nc2_83 0
+xc2_83 nc2_83 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_84 a nc2_84 0
+xc2_84 nc2_84 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_85 a nc2_85 0
+xc2_85 nc2_85 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_86 a nc2_86 0
+xc2_86 nc2_86 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_87 a nc2_87 0
+xc2_87 nc2_87 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_88 a nc2_88 0
+xc2_88 nc2_88 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_89 a nc2_89 0
+xc2_89 nc2_89 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_90 a nc2_90 0
+xc2_90 nc2_90 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_91 a nc2_91 0
+xc2_91 nc2_91 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_92 a nc2_92 0
+xc2_92 nc2_92 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_93 a nc2_93 0
+xc2_93 nc2_93 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_94 a nc2_94 0
+xc2_94 nc2_94 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_95 a nc2_95 0
+xc2_95 nc2_95 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_96 a nc2_96 0
+xc2_96 nc2_96 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_97 a nc2_97 0
+xc2_97 nc2_97 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_98 a nc2_98 0
+xc2_98 nc2_98 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc2_99 a nc2_99 0
+xc2_99 nc2_99 0 sky130_fd_pr__cap_mim_m3_1 w=4 l=4
+vmc3_0 a nc3_0 0
+xc3_0 nc3_0 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_1 a nc3_1 0
+xc3_1 nc3_1 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_2 a nc3_2 0
+xc3_2 nc3_2 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_3 a nc3_3 0
+xc3_3 nc3_3 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_4 a nc3_4 0
+xc3_4 nc3_4 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_5 a nc3_5 0
+xc3_5 nc3_5 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_6 a nc3_6 0
+xc3_6 nc3_6 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_7 a nc3_7 0
+xc3_7 nc3_7 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_8 a nc3_8 0
+xc3_8 nc3_8 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_9 a nc3_9 0
+xc3_9 nc3_9 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_10 a nc3_10 0
+xc3_10 nc3_10 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_11 a nc3_11 0
+xc3_11 nc3_11 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_12 a nc3_12 0
+xc3_12 nc3_12 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_13 a nc3_13 0
+xc3_13 nc3_13 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_14 a nc3_14 0
+xc3_14 nc3_14 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_15 a nc3_15 0
+xc3_15 nc3_15 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_16 a nc3_16 0
+xc3_16 nc3_16 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_17 a nc3_17 0
+xc3_17 nc3_17 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_18 a nc3_18 0
+xc3_18 nc3_18 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_19 a nc3_19 0
+xc3_19 nc3_19 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_20 a nc3_20 0
+xc3_20 nc3_20 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_21 a nc3_21 0
+xc3_21 nc3_21 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_22 a nc3_22 0
+xc3_22 nc3_22 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_23 a nc3_23 0
+xc3_23 nc3_23 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_24 a nc3_24 0
+xc3_24 nc3_24 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_25 a nc3_25 0
+xc3_25 nc3_25 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_26 a nc3_26 0
+xc3_26 nc3_26 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_27 a nc3_27 0
+xc3_27 nc3_27 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_28 a nc3_28 0
+xc3_28 nc3_28 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_29 a nc3_29 0
+xc3_29 nc3_29 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_30 a nc3_30 0
+xc3_30 nc3_30 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_31 a nc3_31 0
+xc3_31 nc3_31 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_32 a nc3_32 0
+xc3_32 nc3_32 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_33 a nc3_33 0
+xc3_33 nc3_33 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_34 a nc3_34 0
+xc3_34 nc3_34 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_35 a nc3_35 0
+xc3_35 nc3_35 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_36 a nc3_36 0
+xc3_36 nc3_36 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_37 a nc3_37 0
+xc3_37 nc3_37 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_38 a nc3_38 0
+xc3_38 nc3_38 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_39 a nc3_39 0
+xc3_39 nc3_39 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_40 a nc3_40 0
+xc3_40 nc3_40 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_41 a nc3_41 0
+xc3_41 nc3_41 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_42 a nc3_42 0
+xc3_42 nc3_42 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_43 a nc3_43 0
+xc3_43 nc3_43 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_44 a nc3_44 0
+xc3_44 nc3_44 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_45 a nc3_45 0
+xc3_45 nc3_45 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_46 a nc3_46 0
+xc3_46 nc3_46 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_47 a nc3_47 0
+xc3_47 nc3_47 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_48 a nc3_48 0
+xc3_48 nc3_48 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_49 a nc3_49 0
+xc3_49 nc3_49 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_50 a nc3_50 0
+xc3_50 nc3_50 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_51 a nc3_51 0
+xc3_51 nc3_51 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_52 a nc3_52 0
+xc3_52 nc3_52 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_53 a nc3_53 0
+xc3_53 nc3_53 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_54 a nc3_54 0
+xc3_54 nc3_54 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_55 a nc3_55 0
+xc3_55 nc3_55 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_56 a nc3_56 0
+xc3_56 nc3_56 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_57 a nc3_57 0
+xc3_57 nc3_57 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_58 a nc3_58 0
+xc3_58 nc3_58 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_59 a nc3_59 0
+xc3_59 nc3_59 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_60 a nc3_60 0
+xc3_60 nc3_60 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_61 a nc3_61 0
+xc3_61 nc3_61 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_62 a nc3_62 0
+xc3_62 nc3_62 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_63 a nc3_63 0
+xc3_63 nc3_63 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_64 a nc3_64 0
+xc3_64 nc3_64 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_65 a nc3_65 0
+xc3_65 nc3_65 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_66 a nc3_66 0
+xc3_66 nc3_66 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_67 a nc3_67 0
+xc3_67 nc3_67 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_68 a nc3_68 0
+xc3_68 nc3_68 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_69 a nc3_69 0
+xc3_69 nc3_69 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_70 a nc3_70 0
+xc3_70 nc3_70 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_71 a nc3_71 0
+xc3_71 nc3_71 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_72 a nc3_72 0
+xc3_72 nc3_72 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_73 a nc3_73 0
+xc3_73 nc3_73 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_74 a nc3_74 0
+xc3_74 nc3_74 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_75 a nc3_75 0
+xc3_75 nc3_75 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_76 a nc3_76 0
+xc3_76 nc3_76 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_77 a nc3_77 0
+xc3_77 nc3_77 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_78 a nc3_78 0
+xc3_78 nc3_78 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_79 a nc3_79 0
+xc3_79 nc3_79 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_80 a nc3_80 0
+xc3_80 nc3_80 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_81 a nc3_81 0
+xc3_81 nc3_81 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_82 a nc3_82 0
+xc3_82 nc3_82 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_83 a nc3_83 0
+xc3_83 nc3_83 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_84 a nc3_84 0
+xc3_84 nc3_84 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_85 a nc3_85 0
+xc3_85 nc3_85 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_86 a nc3_86 0
+xc3_86 nc3_86 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_87 a nc3_87 0
+xc3_87 nc3_87 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_88 a nc3_88 0
+xc3_88 nc3_88 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_89 a nc3_89 0
+xc3_89 nc3_89 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_90 a nc3_90 0
+xc3_90 nc3_90 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_91 a nc3_91 0
+xc3_91 nc3_91 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_92 a nc3_92 0
+xc3_92 nc3_92 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_93 a nc3_93 0
+xc3_93 nc3_93 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_94 a nc3_94 0
+xc3_94 nc3_94 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_95 a nc3_95 0
+xc3_95 nc3_95 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_96 a nc3_96 0
+xc3_96 nc3_96 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_97 a nc3_97 0
+xc3_97 nc3_97 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_98 a nc3_98 0
+xc3_98 nc3_98 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc3_99 a nc3_99 0
+xc3_99 nc3_99 0 sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+vmc4_0 a nc4_0 0
+xc4_0 nc4_0 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_1 a nc4_1 0
+xc4_1 nc4_1 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_2 a nc4_2 0
+xc4_2 nc4_2 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_3 a nc4_3 0
+xc4_3 nc4_3 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_4 a nc4_4 0
+xc4_4 nc4_4 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_5 a nc4_5 0
+xc4_5 nc4_5 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_6 a nc4_6 0
+xc4_6 nc4_6 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_7 a nc4_7 0
+xc4_7 nc4_7 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_8 a nc4_8 0
+xc4_8 nc4_8 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_9 a nc4_9 0
+xc4_9 nc4_9 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_10 a nc4_10 0
+xc4_10 nc4_10 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_11 a nc4_11 0
+xc4_11 nc4_11 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_12 a nc4_12 0
+xc4_12 nc4_12 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_13 a nc4_13 0
+xc4_13 nc4_13 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_14 a nc4_14 0
+xc4_14 nc4_14 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_15 a nc4_15 0
+xc4_15 nc4_15 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_16 a nc4_16 0
+xc4_16 nc4_16 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_17 a nc4_17 0
+xc4_17 nc4_17 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_18 a nc4_18 0
+xc4_18 nc4_18 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_19 a nc4_19 0
+xc4_19 nc4_19 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_20 a nc4_20 0
+xc4_20 nc4_20 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_21 a nc4_21 0
+xc4_21 nc4_21 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_22 a nc4_22 0
+xc4_22 nc4_22 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_23 a nc4_23 0
+xc4_23 nc4_23 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_24 a nc4_24 0
+xc4_24 nc4_24 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_25 a nc4_25 0
+xc4_25 nc4_25 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_26 a nc4_26 0
+xc4_26 nc4_26 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_27 a nc4_27 0
+xc4_27 nc4_27 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_28 a nc4_28 0
+xc4_28 nc4_28 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_29 a nc4_29 0
+xc4_29 nc4_29 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_30 a nc4_30 0
+xc4_30 nc4_30 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_31 a nc4_31 0
+xc4_31 nc4_31 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_32 a nc4_32 0
+xc4_32 nc4_32 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_33 a nc4_33 0
+xc4_33 nc4_33 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_34 a nc4_34 0
+xc4_34 nc4_34 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_35 a nc4_35 0
+xc4_35 nc4_35 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_36 a nc4_36 0
+xc4_36 nc4_36 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_37 a nc4_37 0
+xc4_37 nc4_37 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_38 a nc4_38 0
+xc4_38 nc4_38 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_39 a nc4_39 0
+xc4_39 nc4_39 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_40 a nc4_40 0
+xc4_40 nc4_40 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_41 a nc4_41 0
+xc4_41 nc4_41 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_42 a nc4_42 0
+xc4_42 nc4_42 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_43 a nc4_43 0
+xc4_43 nc4_43 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_44 a nc4_44 0
+xc4_44 nc4_44 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_45 a nc4_45 0
+xc4_45 nc4_45 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_46 a nc4_46 0
+xc4_46 nc4_46 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_47 a nc4_47 0
+xc4_47 nc4_47 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_48 a nc4_48 0
+xc4_48 nc4_48 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_49 a nc4_49 0
+xc4_49 nc4_49 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_50 a nc4_50 0
+xc4_50 nc4_50 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_51 a nc4_51 0
+xc4_51 nc4_51 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_52 a nc4_52 0
+xc4_52 nc4_52 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_53 a nc4_53 0
+xc4_53 nc4_53 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_54 a nc4_54 0
+xc4_54 nc4_54 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_55 a nc4_55 0
+xc4_55 nc4_55 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_56 a nc4_56 0
+xc4_56 nc4_56 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_57 a nc4_57 0
+xc4_57 nc4_57 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_58 a nc4_58 0
+xc4_58 nc4_58 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_59 a nc4_59 0
+xc4_59 nc4_59 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_60 a nc4_60 0
+xc4_60 nc4_60 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_61 a nc4_61 0
+xc4_61 nc4_61 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_62 a nc4_62 0
+xc4_62 nc4_62 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_63 a nc4_63 0
+xc4_63 nc4_63 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_64 a nc4_64 0
+xc4_64 nc4_64 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_65 a nc4_65 0
+xc4_65 nc4_65 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_66 a nc4_66 0
+xc4_66 nc4_66 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_67 a nc4_67 0
+xc4_67 nc4_67 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_68 a nc4_68 0
+xc4_68 nc4_68 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_69 a nc4_69 0
+xc4_69 nc4_69 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_70 a nc4_70 0
+xc4_70 nc4_70 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_71 a nc4_71 0
+xc4_71 nc4_71 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_72 a nc4_72 0
+xc4_72 nc4_72 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_73 a nc4_73 0
+xc4_73 nc4_73 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_74 a nc4_74 0
+xc4_74 nc4_74 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_75 a nc4_75 0
+xc4_75 nc4_75 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_76 a nc4_76 0
+xc4_76 nc4_76 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_77 a nc4_77 0
+xc4_77 nc4_77 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_78 a nc4_78 0
+xc4_78 nc4_78 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_79 a nc4_79 0
+xc4_79 nc4_79 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_80 a nc4_80 0
+xc4_80 nc4_80 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_81 a nc4_81 0
+xc4_81 nc4_81 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_82 a nc4_82 0
+xc4_82 nc4_82 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_83 a nc4_83 0
+xc4_83 nc4_83 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_84 a nc4_84 0
+xc4_84 nc4_84 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_85 a nc4_85 0
+xc4_85 nc4_85 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_86 a nc4_86 0
+xc4_86 nc4_86 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_87 a nc4_87 0
+xc4_87 nc4_87 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_88 a nc4_88 0
+xc4_88 nc4_88 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_89 a nc4_89 0
+xc4_89 nc4_89 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_90 a nc4_90 0
+xc4_90 nc4_90 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_91 a nc4_91 0
+xc4_91 nc4_91 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_92 a nc4_92 0
+xc4_92 nc4_92 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_93 a nc4_93 0
+xc4_93 nc4_93 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_94 a nc4_94 0
+xc4_94 nc4_94 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_95 a nc4_95 0
+xc4_95 nc4_95 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_96 a nc4_96 0
+xc4_96 nc4_96 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_97 a nc4_97 0
+xc4_97 nc4_97 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_98 a nc4_98 0
+xc4_98 nc4_98 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+vmc4_99 a nc4_99 0
+xc4_99 nc4_99 0 sky130_fd_pr__cap_mim_m3_1 w=8 l=8
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+ac lin 1 100000000.0 100000000.0
+let kc0_0 = imag(i(vmc0_0))/(2*pi*100000000.0)
+let kc0_1 = imag(i(vmc0_1))/(2*pi*100000000.0)
+let kc0_2 = imag(i(vmc0_2))/(2*pi*100000000.0)
+let kc0_3 = imag(i(vmc0_3))/(2*pi*100000000.0)
+let kc0_4 = imag(i(vmc0_4))/(2*pi*100000000.0)
+let kc0_5 = imag(i(vmc0_5))/(2*pi*100000000.0)
+let kc0_6 = imag(i(vmc0_6))/(2*pi*100000000.0)
+let kc0_7 = imag(i(vmc0_7))/(2*pi*100000000.0)
+let kc0_8 = imag(i(vmc0_8))/(2*pi*100000000.0)
+let kc0_9 = imag(i(vmc0_9))/(2*pi*100000000.0)
+let kc0_10 = imag(i(vmc0_10))/(2*pi*100000000.0)
+let kc0_11 = imag(i(vmc0_11))/(2*pi*100000000.0)
+let kc0_12 = imag(i(vmc0_12))/(2*pi*100000000.0)
+let kc0_13 = imag(i(vmc0_13))/(2*pi*100000000.0)
+let kc0_14 = imag(i(vmc0_14))/(2*pi*100000000.0)
+let kc0_15 = imag(i(vmc0_15))/(2*pi*100000000.0)
+let kc0_16 = imag(i(vmc0_16))/(2*pi*100000000.0)
+let kc0_17 = imag(i(vmc0_17))/(2*pi*100000000.0)
+let kc0_18 = imag(i(vmc0_18))/(2*pi*100000000.0)
+let kc0_19 = imag(i(vmc0_19))/(2*pi*100000000.0)
+let kc0_20 = imag(i(vmc0_20))/(2*pi*100000000.0)
+let kc0_21 = imag(i(vmc0_21))/(2*pi*100000000.0)
+let kc0_22 = imag(i(vmc0_22))/(2*pi*100000000.0)
+let kc0_23 = imag(i(vmc0_23))/(2*pi*100000000.0)
+let kc0_24 = imag(i(vmc0_24))/(2*pi*100000000.0)
+let kc0_25 = imag(i(vmc0_25))/(2*pi*100000000.0)
+let kc0_26 = imag(i(vmc0_26))/(2*pi*100000000.0)
+let kc0_27 = imag(i(vmc0_27))/(2*pi*100000000.0)
+let kc0_28 = imag(i(vmc0_28))/(2*pi*100000000.0)
+let kc0_29 = imag(i(vmc0_29))/(2*pi*100000000.0)
+let kc0_30 = imag(i(vmc0_30))/(2*pi*100000000.0)
+let kc0_31 = imag(i(vmc0_31))/(2*pi*100000000.0)
+let kc0_32 = imag(i(vmc0_32))/(2*pi*100000000.0)
+let kc0_33 = imag(i(vmc0_33))/(2*pi*100000000.0)
+let kc0_34 = imag(i(vmc0_34))/(2*pi*100000000.0)
+let kc0_35 = imag(i(vmc0_35))/(2*pi*100000000.0)
+let kc0_36 = imag(i(vmc0_36))/(2*pi*100000000.0)
+let kc0_37 = imag(i(vmc0_37))/(2*pi*100000000.0)
+let kc0_38 = imag(i(vmc0_38))/(2*pi*100000000.0)
+let kc0_39 = imag(i(vmc0_39))/(2*pi*100000000.0)
+let kc0_40 = imag(i(vmc0_40))/(2*pi*100000000.0)
+let kc0_41 = imag(i(vmc0_41))/(2*pi*100000000.0)
+let kc0_42 = imag(i(vmc0_42))/(2*pi*100000000.0)
+let kc0_43 = imag(i(vmc0_43))/(2*pi*100000000.0)
+let kc0_44 = imag(i(vmc0_44))/(2*pi*100000000.0)
+let kc0_45 = imag(i(vmc0_45))/(2*pi*100000000.0)
+let kc0_46 = imag(i(vmc0_46))/(2*pi*100000000.0)
+let kc0_47 = imag(i(vmc0_47))/(2*pi*100000000.0)
+let kc0_48 = imag(i(vmc0_48))/(2*pi*100000000.0)
+let kc0_49 = imag(i(vmc0_49))/(2*pi*100000000.0)
+let kc0_50 = imag(i(vmc0_50))/(2*pi*100000000.0)
+let kc0_51 = imag(i(vmc0_51))/(2*pi*100000000.0)
+let kc0_52 = imag(i(vmc0_52))/(2*pi*100000000.0)
+let kc0_53 = imag(i(vmc0_53))/(2*pi*100000000.0)
+let kc0_54 = imag(i(vmc0_54))/(2*pi*100000000.0)
+let kc0_55 = imag(i(vmc0_55))/(2*pi*100000000.0)
+let kc0_56 = imag(i(vmc0_56))/(2*pi*100000000.0)
+let kc0_57 = imag(i(vmc0_57))/(2*pi*100000000.0)
+let kc0_58 = imag(i(vmc0_58))/(2*pi*100000000.0)
+let kc0_59 = imag(i(vmc0_59))/(2*pi*100000000.0)
+let kc0_60 = imag(i(vmc0_60))/(2*pi*100000000.0)
+let kc0_61 = imag(i(vmc0_61))/(2*pi*100000000.0)
+let kc0_62 = imag(i(vmc0_62))/(2*pi*100000000.0)
+let kc0_63 = imag(i(vmc0_63))/(2*pi*100000000.0)
+let kc0_64 = imag(i(vmc0_64))/(2*pi*100000000.0)
+let kc0_65 = imag(i(vmc0_65))/(2*pi*100000000.0)
+let kc0_66 = imag(i(vmc0_66))/(2*pi*100000000.0)
+let kc0_67 = imag(i(vmc0_67))/(2*pi*100000000.0)
+let kc0_68 = imag(i(vmc0_68))/(2*pi*100000000.0)
+let kc0_69 = imag(i(vmc0_69))/(2*pi*100000000.0)
+let kc0_70 = imag(i(vmc0_70))/(2*pi*100000000.0)
+let kc0_71 = imag(i(vmc0_71))/(2*pi*100000000.0)
+let kc0_72 = imag(i(vmc0_72))/(2*pi*100000000.0)
+let kc0_73 = imag(i(vmc0_73))/(2*pi*100000000.0)
+let kc0_74 = imag(i(vmc0_74))/(2*pi*100000000.0)
+let kc0_75 = imag(i(vmc0_75))/(2*pi*100000000.0)
+let kc0_76 = imag(i(vmc0_76))/(2*pi*100000000.0)
+let kc0_77 = imag(i(vmc0_77))/(2*pi*100000000.0)
+let kc0_78 = imag(i(vmc0_78))/(2*pi*100000000.0)
+let kc0_79 = imag(i(vmc0_79))/(2*pi*100000000.0)
+let kc0_80 = imag(i(vmc0_80))/(2*pi*100000000.0)
+let kc0_81 = imag(i(vmc0_81))/(2*pi*100000000.0)
+let kc0_82 = imag(i(vmc0_82))/(2*pi*100000000.0)
+let kc0_83 = imag(i(vmc0_83))/(2*pi*100000000.0)
+let kc0_84 = imag(i(vmc0_84))/(2*pi*100000000.0)
+let kc0_85 = imag(i(vmc0_85))/(2*pi*100000000.0)
+let kc0_86 = imag(i(vmc0_86))/(2*pi*100000000.0)
+let kc0_87 = imag(i(vmc0_87))/(2*pi*100000000.0)
+let kc0_88 = imag(i(vmc0_88))/(2*pi*100000000.0)
+let kc0_89 = imag(i(vmc0_89))/(2*pi*100000000.0)
+let kc0_90 = imag(i(vmc0_90))/(2*pi*100000000.0)
+let kc0_91 = imag(i(vmc0_91))/(2*pi*100000000.0)
+let kc0_92 = imag(i(vmc0_92))/(2*pi*100000000.0)
+let kc0_93 = imag(i(vmc0_93))/(2*pi*100000000.0)
+let kc0_94 = imag(i(vmc0_94))/(2*pi*100000000.0)
+let kc0_95 = imag(i(vmc0_95))/(2*pi*100000000.0)
+let kc0_96 = imag(i(vmc0_96))/(2*pi*100000000.0)
+let kc0_97 = imag(i(vmc0_97))/(2*pi*100000000.0)
+let kc0_98 = imag(i(vmc0_98))/(2*pi*100000000.0)
+let kc0_99 = imag(i(vmc0_99))/(2*pi*100000000.0)
+let kc1_0 = imag(i(vmc1_0))/(2*pi*100000000.0)
+let kc1_1 = imag(i(vmc1_1))/(2*pi*100000000.0)
+let kc1_2 = imag(i(vmc1_2))/(2*pi*100000000.0)
+let kc1_3 = imag(i(vmc1_3))/(2*pi*100000000.0)
+let kc1_4 = imag(i(vmc1_4))/(2*pi*100000000.0)
+let kc1_5 = imag(i(vmc1_5))/(2*pi*100000000.0)
+let kc1_6 = imag(i(vmc1_6))/(2*pi*100000000.0)
+let kc1_7 = imag(i(vmc1_7))/(2*pi*100000000.0)
+let kc1_8 = imag(i(vmc1_8))/(2*pi*100000000.0)
+let kc1_9 = imag(i(vmc1_9))/(2*pi*100000000.0)
+let kc1_10 = imag(i(vmc1_10))/(2*pi*100000000.0)
+let kc1_11 = imag(i(vmc1_11))/(2*pi*100000000.0)
+let kc1_12 = imag(i(vmc1_12))/(2*pi*100000000.0)
+let kc1_13 = imag(i(vmc1_13))/(2*pi*100000000.0)
+let kc1_14 = imag(i(vmc1_14))/(2*pi*100000000.0)
+let kc1_15 = imag(i(vmc1_15))/(2*pi*100000000.0)
+let kc1_16 = imag(i(vmc1_16))/(2*pi*100000000.0)
+let kc1_17 = imag(i(vmc1_17))/(2*pi*100000000.0)
+let kc1_18 = imag(i(vmc1_18))/(2*pi*100000000.0)
+let kc1_19 = imag(i(vmc1_19))/(2*pi*100000000.0)
+let kc1_20 = imag(i(vmc1_20))/(2*pi*100000000.0)
+let kc1_21 = imag(i(vmc1_21))/(2*pi*100000000.0)
+let kc1_22 = imag(i(vmc1_22))/(2*pi*100000000.0)
+let kc1_23 = imag(i(vmc1_23))/(2*pi*100000000.0)
+let kc1_24 = imag(i(vmc1_24))/(2*pi*100000000.0)
+let kc1_25 = imag(i(vmc1_25))/(2*pi*100000000.0)
+let kc1_26 = imag(i(vmc1_26))/(2*pi*100000000.0)
+let kc1_27 = imag(i(vmc1_27))/(2*pi*100000000.0)
+let kc1_28 = imag(i(vmc1_28))/(2*pi*100000000.0)
+let kc1_29 = imag(i(vmc1_29))/(2*pi*100000000.0)
+let kc1_30 = imag(i(vmc1_30))/(2*pi*100000000.0)
+let kc1_31 = imag(i(vmc1_31))/(2*pi*100000000.0)
+let kc1_32 = imag(i(vmc1_32))/(2*pi*100000000.0)
+let kc1_33 = imag(i(vmc1_33))/(2*pi*100000000.0)
+let kc1_34 = imag(i(vmc1_34))/(2*pi*100000000.0)
+let kc1_35 = imag(i(vmc1_35))/(2*pi*100000000.0)
+let kc1_36 = imag(i(vmc1_36))/(2*pi*100000000.0)
+let kc1_37 = imag(i(vmc1_37))/(2*pi*100000000.0)
+let kc1_38 = imag(i(vmc1_38))/(2*pi*100000000.0)
+let kc1_39 = imag(i(vmc1_39))/(2*pi*100000000.0)
+let kc1_40 = imag(i(vmc1_40))/(2*pi*100000000.0)
+let kc1_41 = imag(i(vmc1_41))/(2*pi*100000000.0)
+let kc1_42 = imag(i(vmc1_42))/(2*pi*100000000.0)
+let kc1_43 = imag(i(vmc1_43))/(2*pi*100000000.0)
+let kc1_44 = imag(i(vmc1_44))/(2*pi*100000000.0)
+let kc1_45 = imag(i(vmc1_45))/(2*pi*100000000.0)
+let kc1_46 = imag(i(vmc1_46))/(2*pi*100000000.0)
+let kc1_47 = imag(i(vmc1_47))/(2*pi*100000000.0)
+let kc1_48 = imag(i(vmc1_48))/(2*pi*100000000.0)
+let kc1_49 = imag(i(vmc1_49))/(2*pi*100000000.0)
+let kc1_50 = imag(i(vmc1_50))/(2*pi*100000000.0)
+let kc1_51 = imag(i(vmc1_51))/(2*pi*100000000.0)
+let kc1_52 = imag(i(vmc1_52))/(2*pi*100000000.0)
+let kc1_53 = imag(i(vmc1_53))/(2*pi*100000000.0)
+let kc1_54 = imag(i(vmc1_54))/(2*pi*100000000.0)
+let kc1_55 = imag(i(vmc1_55))/(2*pi*100000000.0)
+let kc1_56 = imag(i(vmc1_56))/(2*pi*100000000.0)
+let kc1_57 = imag(i(vmc1_57))/(2*pi*100000000.0)
+let kc1_58 = imag(i(vmc1_58))/(2*pi*100000000.0)
+let kc1_59 = imag(i(vmc1_59))/(2*pi*100000000.0)
+let kc1_60 = imag(i(vmc1_60))/(2*pi*100000000.0)
+let kc1_61 = imag(i(vmc1_61))/(2*pi*100000000.0)
+let kc1_62 = imag(i(vmc1_62))/(2*pi*100000000.0)
+let kc1_63 = imag(i(vmc1_63))/(2*pi*100000000.0)
+let kc1_64 = imag(i(vmc1_64))/(2*pi*100000000.0)
+let kc1_65 = imag(i(vmc1_65))/(2*pi*100000000.0)
+let kc1_66 = imag(i(vmc1_66))/(2*pi*100000000.0)
+let kc1_67 = imag(i(vmc1_67))/(2*pi*100000000.0)
+let kc1_68 = imag(i(vmc1_68))/(2*pi*100000000.0)
+let kc1_69 = imag(i(vmc1_69))/(2*pi*100000000.0)
+let kc1_70 = imag(i(vmc1_70))/(2*pi*100000000.0)
+let kc1_71 = imag(i(vmc1_71))/(2*pi*100000000.0)
+let kc1_72 = imag(i(vmc1_72))/(2*pi*100000000.0)
+let kc1_73 = imag(i(vmc1_73))/(2*pi*100000000.0)
+let kc1_74 = imag(i(vmc1_74))/(2*pi*100000000.0)
+let kc1_75 = imag(i(vmc1_75))/(2*pi*100000000.0)
+let kc1_76 = imag(i(vmc1_76))/(2*pi*100000000.0)
+let kc1_77 = imag(i(vmc1_77))/(2*pi*100000000.0)
+let kc1_78 = imag(i(vmc1_78))/(2*pi*100000000.0)
+let kc1_79 = imag(i(vmc1_79))/(2*pi*100000000.0)
+let kc1_80 = imag(i(vmc1_80))/(2*pi*100000000.0)
+let kc1_81 = imag(i(vmc1_81))/(2*pi*100000000.0)
+let kc1_82 = imag(i(vmc1_82))/(2*pi*100000000.0)
+let kc1_83 = imag(i(vmc1_83))/(2*pi*100000000.0)
+let kc1_84 = imag(i(vmc1_84))/(2*pi*100000000.0)
+let kc1_85 = imag(i(vmc1_85))/(2*pi*100000000.0)
+let kc1_86 = imag(i(vmc1_86))/(2*pi*100000000.0)
+let kc1_87 = imag(i(vmc1_87))/(2*pi*100000000.0)
+let kc1_88 = imag(i(vmc1_88))/(2*pi*100000000.0)
+let kc1_89 = imag(i(vmc1_89))/(2*pi*100000000.0)
+let kc1_90 = imag(i(vmc1_90))/(2*pi*100000000.0)
+let kc1_91 = imag(i(vmc1_91))/(2*pi*100000000.0)
+let kc1_92 = imag(i(vmc1_92))/(2*pi*100000000.0)
+let kc1_93 = imag(i(vmc1_93))/(2*pi*100000000.0)
+let kc1_94 = imag(i(vmc1_94))/(2*pi*100000000.0)
+let kc1_95 = imag(i(vmc1_95))/(2*pi*100000000.0)
+let kc1_96 = imag(i(vmc1_96))/(2*pi*100000000.0)
+let kc1_97 = imag(i(vmc1_97))/(2*pi*100000000.0)
+let kc1_98 = imag(i(vmc1_98))/(2*pi*100000000.0)
+let kc1_99 = imag(i(vmc1_99))/(2*pi*100000000.0)
+let kc2_0 = imag(i(vmc2_0))/(2*pi*100000000.0)
+let kc2_1 = imag(i(vmc2_1))/(2*pi*100000000.0)
+let kc2_2 = imag(i(vmc2_2))/(2*pi*100000000.0)
+let kc2_3 = imag(i(vmc2_3))/(2*pi*100000000.0)
+let kc2_4 = imag(i(vmc2_4))/(2*pi*100000000.0)
+let kc2_5 = imag(i(vmc2_5))/(2*pi*100000000.0)
+let kc2_6 = imag(i(vmc2_6))/(2*pi*100000000.0)
+let kc2_7 = imag(i(vmc2_7))/(2*pi*100000000.0)
+let kc2_8 = imag(i(vmc2_8))/(2*pi*100000000.0)
+let kc2_9 = imag(i(vmc2_9))/(2*pi*100000000.0)
+let kc2_10 = imag(i(vmc2_10))/(2*pi*100000000.0)
+let kc2_11 = imag(i(vmc2_11))/(2*pi*100000000.0)
+let kc2_12 = imag(i(vmc2_12))/(2*pi*100000000.0)
+let kc2_13 = imag(i(vmc2_13))/(2*pi*100000000.0)
+let kc2_14 = imag(i(vmc2_14))/(2*pi*100000000.0)
+let kc2_15 = imag(i(vmc2_15))/(2*pi*100000000.0)
+let kc2_16 = imag(i(vmc2_16))/(2*pi*100000000.0)
+let kc2_17 = imag(i(vmc2_17))/(2*pi*100000000.0)
+let kc2_18 = imag(i(vmc2_18))/(2*pi*100000000.0)
+let kc2_19 = imag(i(vmc2_19))/(2*pi*100000000.0)
+let kc2_20 = imag(i(vmc2_20))/(2*pi*100000000.0)
+let kc2_21 = imag(i(vmc2_21))/(2*pi*100000000.0)
+let kc2_22 = imag(i(vmc2_22))/(2*pi*100000000.0)
+let kc2_23 = imag(i(vmc2_23))/(2*pi*100000000.0)
+let kc2_24 = imag(i(vmc2_24))/(2*pi*100000000.0)
+let kc2_25 = imag(i(vmc2_25))/(2*pi*100000000.0)
+let kc2_26 = imag(i(vmc2_26))/(2*pi*100000000.0)
+let kc2_27 = imag(i(vmc2_27))/(2*pi*100000000.0)
+let kc2_28 = imag(i(vmc2_28))/(2*pi*100000000.0)
+let kc2_29 = imag(i(vmc2_29))/(2*pi*100000000.0)
+let kc2_30 = imag(i(vmc2_30))/(2*pi*100000000.0)
+let kc2_31 = imag(i(vmc2_31))/(2*pi*100000000.0)
+let kc2_32 = imag(i(vmc2_32))/(2*pi*100000000.0)
+let kc2_33 = imag(i(vmc2_33))/(2*pi*100000000.0)
+let kc2_34 = imag(i(vmc2_34))/(2*pi*100000000.0)
+let kc2_35 = imag(i(vmc2_35))/(2*pi*100000000.0)
+let kc2_36 = imag(i(vmc2_36))/(2*pi*100000000.0)
+let kc2_37 = imag(i(vmc2_37))/(2*pi*100000000.0)
+let kc2_38 = imag(i(vmc2_38))/(2*pi*100000000.0)
+let kc2_39 = imag(i(vmc2_39))/(2*pi*100000000.0)
+let kc2_40 = imag(i(vmc2_40))/(2*pi*100000000.0)
+let kc2_41 = imag(i(vmc2_41))/(2*pi*100000000.0)
+let kc2_42 = imag(i(vmc2_42))/(2*pi*100000000.0)
+let kc2_43 = imag(i(vmc2_43))/(2*pi*100000000.0)
+let kc2_44 = imag(i(vmc2_44))/(2*pi*100000000.0)
+let kc2_45 = imag(i(vmc2_45))/(2*pi*100000000.0)
+let kc2_46 = imag(i(vmc2_46))/(2*pi*100000000.0)
+let kc2_47 = imag(i(vmc2_47))/(2*pi*100000000.0)
+let kc2_48 = imag(i(vmc2_48))/(2*pi*100000000.0)
+let kc2_49 = imag(i(vmc2_49))/(2*pi*100000000.0)
+let kc2_50 = imag(i(vmc2_50))/(2*pi*100000000.0)
+let kc2_51 = imag(i(vmc2_51))/(2*pi*100000000.0)
+let kc2_52 = imag(i(vmc2_52))/(2*pi*100000000.0)
+let kc2_53 = imag(i(vmc2_53))/(2*pi*100000000.0)
+let kc2_54 = imag(i(vmc2_54))/(2*pi*100000000.0)
+let kc2_55 = imag(i(vmc2_55))/(2*pi*100000000.0)
+let kc2_56 = imag(i(vmc2_56))/(2*pi*100000000.0)
+let kc2_57 = imag(i(vmc2_57))/(2*pi*100000000.0)
+let kc2_58 = imag(i(vmc2_58))/(2*pi*100000000.0)
+let kc2_59 = imag(i(vmc2_59))/(2*pi*100000000.0)
+let kc2_60 = imag(i(vmc2_60))/(2*pi*100000000.0)
+let kc2_61 = imag(i(vmc2_61))/(2*pi*100000000.0)
+let kc2_62 = imag(i(vmc2_62))/(2*pi*100000000.0)
+let kc2_63 = imag(i(vmc2_63))/(2*pi*100000000.0)
+let kc2_64 = imag(i(vmc2_64))/(2*pi*100000000.0)
+let kc2_65 = imag(i(vmc2_65))/(2*pi*100000000.0)
+let kc2_66 = imag(i(vmc2_66))/(2*pi*100000000.0)
+let kc2_67 = imag(i(vmc2_67))/(2*pi*100000000.0)
+let kc2_68 = imag(i(vmc2_68))/(2*pi*100000000.0)
+let kc2_69 = imag(i(vmc2_69))/(2*pi*100000000.0)
+let kc2_70 = imag(i(vmc2_70))/(2*pi*100000000.0)
+let kc2_71 = imag(i(vmc2_71))/(2*pi*100000000.0)
+let kc2_72 = imag(i(vmc2_72))/(2*pi*100000000.0)
+let kc2_73 = imag(i(vmc2_73))/(2*pi*100000000.0)
+let kc2_74 = imag(i(vmc2_74))/(2*pi*100000000.0)
+let kc2_75 = imag(i(vmc2_75))/(2*pi*100000000.0)
+let kc2_76 = imag(i(vmc2_76))/(2*pi*100000000.0)
+let kc2_77 = imag(i(vmc2_77))/(2*pi*100000000.0)
+let kc2_78 = imag(i(vmc2_78))/(2*pi*100000000.0)
+let kc2_79 = imag(i(vmc2_79))/(2*pi*100000000.0)
+let kc2_80 = imag(i(vmc2_80))/(2*pi*100000000.0)
+let kc2_81 = imag(i(vmc2_81))/(2*pi*100000000.0)
+let kc2_82 = imag(i(vmc2_82))/(2*pi*100000000.0)
+let kc2_83 = imag(i(vmc2_83))/(2*pi*100000000.0)
+let kc2_84 = imag(i(vmc2_84))/(2*pi*100000000.0)
+let kc2_85 = imag(i(vmc2_85))/(2*pi*100000000.0)
+let kc2_86 = imag(i(vmc2_86))/(2*pi*100000000.0)
+let kc2_87 = imag(i(vmc2_87))/(2*pi*100000000.0)
+let kc2_88 = imag(i(vmc2_88))/(2*pi*100000000.0)
+let kc2_89 = imag(i(vmc2_89))/(2*pi*100000000.0)
+let kc2_90 = imag(i(vmc2_90))/(2*pi*100000000.0)
+let kc2_91 = imag(i(vmc2_91))/(2*pi*100000000.0)
+let kc2_92 = imag(i(vmc2_92))/(2*pi*100000000.0)
+let kc2_93 = imag(i(vmc2_93))/(2*pi*100000000.0)
+let kc2_94 = imag(i(vmc2_94))/(2*pi*100000000.0)
+let kc2_95 = imag(i(vmc2_95))/(2*pi*100000000.0)
+let kc2_96 = imag(i(vmc2_96))/(2*pi*100000000.0)
+let kc2_97 = imag(i(vmc2_97))/(2*pi*100000000.0)
+let kc2_98 = imag(i(vmc2_98))/(2*pi*100000000.0)
+let kc2_99 = imag(i(vmc2_99))/(2*pi*100000000.0)
+let kc3_0 = imag(i(vmc3_0))/(2*pi*100000000.0)
+let kc3_1 = imag(i(vmc3_1))/(2*pi*100000000.0)
+let kc3_2 = imag(i(vmc3_2))/(2*pi*100000000.0)
+let kc3_3 = imag(i(vmc3_3))/(2*pi*100000000.0)
+let kc3_4 = imag(i(vmc3_4))/(2*pi*100000000.0)
+let kc3_5 = imag(i(vmc3_5))/(2*pi*100000000.0)
+let kc3_6 = imag(i(vmc3_6))/(2*pi*100000000.0)
+let kc3_7 = imag(i(vmc3_7))/(2*pi*100000000.0)
+let kc3_8 = imag(i(vmc3_8))/(2*pi*100000000.0)
+let kc3_9 = imag(i(vmc3_9))/(2*pi*100000000.0)
+let kc3_10 = imag(i(vmc3_10))/(2*pi*100000000.0)
+let kc3_11 = imag(i(vmc3_11))/(2*pi*100000000.0)
+let kc3_12 = imag(i(vmc3_12))/(2*pi*100000000.0)
+let kc3_13 = imag(i(vmc3_13))/(2*pi*100000000.0)
+let kc3_14 = imag(i(vmc3_14))/(2*pi*100000000.0)
+let kc3_15 = imag(i(vmc3_15))/(2*pi*100000000.0)
+let kc3_16 = imag(i(vmc3_16))/(2*pi*100000000.0)
+let kc3_17 = imag(i(vmc3_17))/(2*pi*100000000.0)
+let kc3_18 = imag(i(vmc3_18))/(2*pi*100000000.0)
+let kc3_19 = imag(i(vmc3_19))/(2*pi*100000000.0)
+let kc3_20 = imag(i(vmc3_20))/(2*pi*100000000.0)
+let kc3_21 = imag(i(vmc3_21))/(2*pi*100000000.0)
+let kc3_22 = imag(i(vmc3_22))/(2*pi*100000000.0)
+let kc3_23 = imag(i(vmc3_23))/(2*pi*100000000.0)
+let kc3_24 = imag(i(vmc3_24))/(2*pi*100000000.0)
+let kc3_25 = imag(i(vmc3_25))/(2*pi*100000000.0)
+let kc3_26 = imag(i(vmc3_26))/(2*pi*100000000.0)
+let kc3_27 = imag(i(vmc3_27))/(2*pi*100000000.0)
+let kc3_28 = imag(i(vmc3_28))/(2*pi*100000000.0)
+let kc3_29 = imag(i(vmc3_29))/(2*pi*100000000.0)
+let kc3_30 = imag(i(vmc3_30))/(2*pi*100000000.0)
+let kc3_31 = imag(i(vmc3_31))/(2*pi*100000000.0)
+let kc3_32 = imag(i(vmc3_32))/(2*pi*100000000.0)
+let kc3_33 = imag(i(vmc3_33))/(2*pi*100000000.0)
+let kc3_34 = imag(i(vmc3_34))/(2*pi*100000000.0)
+let kc3_35 = imag(i(vmc3_35))/(2*pi*100000000.0)
+let kc3_36 = imag(i(vmc3_36))/(2*pi*100000000.0)
+let kc3_37 = imag(i(vmc3_37))/(2*pi*100000000.0)
+let kc3_38 = imag(i(vmc3_38))/(2*pi*100000000.0)
+let kc3_39 = imag(i(vmc3_39))/(2*pi*100000000.0)
+let kc3_40 = imag(i(vmc3_40))/(2*pi*100000000.0)
+let kc3_41 = imag(i(vmc3_41))/(2*pi*100000000.0)
+let kc3_42 = imag(i(vmc3_42))/(2*pi*100000000.0)
+let kc3_43 = imag(i(vmc3_43))/(2*pi*100000000.0)
+let kc3_44 = imag(i(vmc3_44))/(2*pi*100000000.0)
+let kc3_45 = imag(i(vmc3_45))/(2*pi*100000000.0)
+let kc3_46 = imag(i(vmc3_46))/(2*pi*100000000.0)
+let kc3_47 = imag(i(vmc3_47))/(2*pi*100000000.0)
+let kc3_48 = imag(i(vmc3_48))/(2*pi*100000000.0)
+let kc3_49 = imag(i(vmc3_49))/(2*pi*100000000.0)
+let kc3_50 = imag(i(vmc3_50))/(2*pi*100000000.0)
+let kc3_51 = imag(i(vmc3_51))/(2*pi*100000000.0)
+let kc3_52 = imag(i(vmc3_52))/(2*pi*100000000.0)
+let kc3_53 = imag(i(vmc3_53))/(2*pi*100000000.0)
+let kc3_54 = imag(i(vmc3_54))/(2*pi*100000000.0)
+let kc3_55 = imag(i(vmc3_55))/(2*pi*100000000.0)
+let kc3_56 = imag(i(vmc3_56))/(2*pi*100000000.0)
+let kc3_57 = imag(i(vmc3_57))/(2*pi*100000000.0)
+let kc3_58 = imag(i(vmc3_58))/(2*pi*100000000.0)
+let kc3_59 = imag(i(vmc3_59))/(2*pi*100000000.0)
+let kc3_60 = imag(i(vmc3_60))/(2*pi*100000000.0)
+let kc3_61 = imag(i(vmc3_61))/(2*pi*100000000.0)
+let kc3_62 = imag(i(vmc3_62))/(2*pi*100000000.0)
+let kc3_63 = imag(i(vmc3_63))/(2*pi*100000000.0)
+let kc3_64 = imag(i(vmc3_64))/(2*pi*100000000.0)
+let kc3_65 = imag(i(vmc3_65))/(2*pi*100000000.0)
+let kc3_66 = imag(i(vmc3_66))/(2*pi*100000000.0)
+let kc3_67 = imag(i(vmc3_67))/(2*pi*100000000.0)
+let kc3_68 = imag(i(vmc3_68))/(2*pi*100000000.0)
+let kc3_69 = imag(i(vmc3_69))/(2*pi*100000000.0)
+let kc3_70 = imag(i(vmc3_70))/(2*pi*100000000.0)
+let kc3_71 = imag(i(vmc3_71))/(2*pi*100000000.0)
+let kc3_72 = imag(i(vmc3_72))/(2*pi*100000000.0)
+let kc3_73 = imag(i(vmc3_73))/(2*pi*100000000.0)
+let kc3_74 = imag(i(vmc3_74))/(2*pi*100000000.0)
+let kc3_75 = imag(i(vmc3_75))/(2*pi*100000000.0)
+let kc3_76 = imag(i(vmc3_76))/(2*pi*100000000.0)
+let kc3_77 = imag(i(vmc3_77))/(2*pi*100000000.0)
+let kc3_78 = imag(i(vmc3_78))/(2*pi*100000000.0)
+let kc3_79 = imag(i(vmc3_79))/(2*pi*100000000.0)
+let kc3_80 = imag(i(vmc3_80))/(2*pi*100000000.0)
+let kc3_81 = imag(i(vmc3_81))/(2*pi*100000000.0)
+let kc3_82 = imag(i(vmc3_82))/(2*pi*100000000.0)
+let kc3_83 = imag(i(vmc3_83))/(2*pi*100000000.0)
+let kc3_84 = imag(i(vmc3_84))/(2*pi*100000000.0)
+let kc3_85 = imag(i(vmc3_85))/(2*pi*100000000.0)
+let kc3_86 = imag(i(vmc3_86))/(2*pi*100000000.0)
+let kc3_87 = imag(i(vmc3_87))/(2*pi*100000000.0)
+let kc3_88 = imag(i(vmc3_88))/(2*pi*100000000.0)
+let kc3_89 = imag(i(vmc3_89))/(2*pi*100000000.0)
+let kc3_90 = imag(i(vmc3_90))/(2*pi*100000000.0)
+let kc3_91 = imag(i(vmc3_91))/(2*pi*100000000.0)
+let kc3_92 = imag(i(vmc3_92))/(2*pi*100000000.0)
+let kc3_93 = imag(i(vmc3_93))/(2*pi*100000000.0)
+let kc3_94 = imag(i(vmc3_94))/(2*pi*100000000.0)
+let kc3_95 = imag(i(vmc3_95))/(2*pi*100000000.0)
+let kc3_96 = imag(i(vmc3_96))/(2*pi*100000000.0)
+let kc3_97 = imag(i(vmc3_97))/(2*pi*100000000.0)
+let kc3_98 = imag(i(vmc3_98))/(2*pi*100000000.0)
+let kc3_99 = imag(i(vmc3_99))/(2*pi*100000000.0)
+let kc4_0 = imag(i(vmc4_0))/(2*pi*100000000.0)
+let kc4_1 = imag(i(vmc4_1))/(2*pi*100000000.0)
+let kc4_2 = imag(i(vmc4_2))/(2*pi*100000000.0)
+let kc4_3 = imag(i(vmc4_3))/(2*pi*100000000.0)
+let kc4_4 = imag(i(vmc4_4))/(2*pi*100000000.0)
+let kc4_5 = imag(i(vmc4_5))/(2*pi*100000000.0)
+let kc4_6 = imag(i(vmc4_6))/(2*pi*100000000.0)
+let kc4_7 = imag(i(vmc4_7))/(2*pi*100000000.0)
+let kc4_8 = imag(i(vmc4_8))/(2*pi*100000000.0)
+let kc4_9 = imag(i(vmc4_9))/(2*pi*100000000.0)
+let kc4_10 = imag(i(vmc4_10))/(2*pi*100000000.0)
+let kc4_11 = imag(i(vmc4_11))/(2*pi*100000000.0)
+let kc4_12 = imag(i(vmc4_12))/(2*pi*100000000.0)
+let kc4_13 = imag(i(vmc4_13))/(2*pi*100000000.0)
+let kc4_14 = imag(i(vmc4_14))/(2*pi*100000000.0)
+let kc4_15 = imag(i(vmc4_15))/(2*pi*100000000.0)
+let kc4_16 = imag(i(vmc4_16))/(2*pi*100000000.0)
+let kc4_17 = imag(i(vmc4_17))/(2*pi*100000000.0)
+let kc4_18 = imag(i(vmc4_18))/(2*pi*100000000.0)
+let kc4_19 = imag(i(vmc4_19))/(2*pi*100000000.0)
+let kc4_20 = imag(i(vmc4_20))/(2*pi*100000000.0)
+let kc4_21 = imag(i(vmc4_21))/(2*pi*100000000.0)
+let kc4_22 = imag(i(vmc4_22))/(2*pi*100000000.0)
+let kc4_23 = imag(i(vmc4_23))/(2*pi*100000000.0)
+let kc4_24 = imag(i(vmc4_24))/(2*pi*100000000.0)
+let kc4_25 = imag(i(vmc4_25))/(2*pi*100000000.0)
+let kc4_26 = imag(i(vmc4_26))/(2*pi*100000000.0)
+let kc4_27 = imag(i(vmc4_27))/(2*pi*100000000.0)
+let kc4_28 = imag(i(vmc4_28))/(2*pi*100000000.0)
+let kc4_29 = imag(i(vmc4_29))/(2*pi*100000000.0)
+let kc4_30 = imag(i(vmc4_30))/(2*pi*100000000.0)
+let kc4_31 = imag(i(vmc4_31))/(2*pi*100000000.0)
+let kc4_32 = imag(i(vmc4_32))/(2*pi*100000000.0)
+let kc4_33 = imag(i(vmc4_33))/(2*pi*100000000.0)
+let kc4_34 = imag(i(vmc4_34))/(2*pi*100000000.0)
+let kc4_35 = imag(i(vmc4_35))/(2*pi*100000000.0)
+let kc4_36 = imag(i(vmc4_36))/(2*pi*100000000.0)
+let kc4_37 = imag(i(vmc4_37))/(2*pi*100000000.0)
+let kc4_38 = imag(i(vmc4_38))/(2*pi*100000000.0)
+let kc4_39 = imag(i(vmc4_39))/(2*pi*100000000.0)
+let kc4_40 = imag(i(vmc4_40))/(2*pi*100000000.0)
+let kc4_41 = imag(i(vmc4_41))/(2*pi*100000000.0)
+let kc4_42 = imag(i(vmc4_42))/(2*pi*100000000.0)
+let kc4_43 = imag(i(vmc4_43))/(2*pi*100000000.0)
+let kc4_44 = imag(i(vmc4_44))/(2*pi*100000000.0)
+let kc4_45 = imag(i(vmc4_45))/(2*pi*100000000.0)
+let kc4_46 = imag(i(vmc4_46))/(2*pi*100000000.0)
+let kc4_47 = imag(i(vmc4_47))/(2*pi*100000000.0)
+let kc4_48 = imag(i(vmc4_48))/(2*pi*100000000.0)
+let kc4_49 = imag(i(vmc4_49))/(2*pi*100000000.0)
+let kc4_50 = imag(i(vmc4_50))/(2*pi*100000000.0)
+let kc4_51 = imag(i(vmc4_51))/(2*pi*100000000.0)
+let kc4_52 = imag(i(vmc4_52))/(2*pi*100000000.0)
+let kc4_53 = imag(i(vmc4_53))/(2*pi*100000000.0)
+let kc4_54 = imag(i(vmc4_54))/(2*pi*100000000.0)
+let kc4_55 = imag(i(vmc4_55))/(2*pi*100000000.0)
+let kc4_56 = imag(i(vmc4_56))/(2*pi*100000000.0)
+let kc4_57 = imag(i(vmc4_57))/(2*pi*100000000.0)
+let kc4_58 = imag(i(vmc4_58))/(2*pi*100000000.0)
+let kc4_59 = imag(i(vmc4_59))/(2*pi*100000000.0)
+let kc4_60 = imag(i(vmc4_60))/(2*pi*100000000.0)
+let kc4_61 = imag(i(vmc4_61))/(2*pi*100000000.0)
+let kc4_62 = imag(i(vmc4_62))/(2*pi*100000000.0)
+let kc4_63 = imag(i(vmc4_63))/(2*pi*100000000.0)
+let kc4_64 = imag(i(vmc4_64))/(2*pi*100000000.0)
+let kc4_65 = imag(i(vmc4_65))/(2*pi*100000000.0)
+let kc4_66 = imag(i(vmc4_66))/(2*pi*100000000.0)
+let kc4_67 = imag(i(vmc4_67))/(2*pi*100000000.0)
+let kc4_68 = imag(i(vmc4_68))/(2*pi*100000000.0)
+let kc4_69 = imag(i(vmc4_69))/(2*pi*100000000.0)
+let kc4_70 = imag(i(vmc4_70))/(2*pi*100000000.0)
+let kc4_71 = imag(i(vmc4_71))/(2*pi*100000000.0)
+let kc4_72 = imag(i(vmc4_72))/(2*pi*100000000.0)
+let kc4_73 = imag(i(vmc4_73))/(2*pi*100000000.0)
+let kc4_74 = imag(i(vmc4_74))/(2*pi*100000000.0)
+let kc4_75 = imag(i(vmc4_75))/(2*pi*100000000.0)
+let kc4_76 = imag(i(vmc4_76))/(2*pi*100000000.0)
+let kc4_77 = imag(i(vmc4_77))/(2*pi*100000000.0)
+let kc4_78 = imag(i(vmc4_78))/(2*pi*100000000.0)
+let kc4_79 = imag(i(vmc4_79))/(2*pi*100000000.0)
+let kc4_80 = imag(i(vmc4_80))/(2*pi*100000000.0)
+let kc4_81 = imag(i(vmc4_81))/(2*pi*100000000.0)
+let kc4_82 = imag(i(vmc4_82))/(2*pi*100000000.0)
+let kc4_83 = imag(i(vmc4_83))/(2*pi*100000000.0)
+let kc4_84 = imag(i(vmc4_84))/(2*pi*100000000.0)
+let kc4_85 = imag(i(vmc4_85))/(2*pi*100000000.0)
+let kc4_86 = imag(i(vmc4_86))/(2*pi*100000000.0)
+let kc4_87 = imag(i(vmc4_87))/(2*pi*100000000.0)
+let kc4_88 = imag(i(vmc4_88))/(2*pi*100000000.0)
+let kc4_89 = imag(i(vmc4_89))/(2*pi*100000000.0)
+let kc4_90 = imag(i(vmc4_90))/(2*pi*100000000.0)
+let kc4_91 = imag(i(vmc4_91))/(2*pi*100000000.0)
+let kc4_92 = imag(i(vmc4_92))/(2*pi*100000000.0)
+let kc4_93 = imag(i(vmc4_93))/(2*pi*100000000.0)
+let kc4_94 = imag(i(vmc4_94))/(2*pi*100000000.0)
+let kc4_95 = imag(i(vmc4_95))/(2*pi*100000000.0)
+let kc4_96 = imag(i(vmc4_96))/(2*pi*100000000.0)
+let kc4_97 = imag(i(vmc4_97))/(2*pi*100000000.0)
+let kc4_98 = imag(i(vmc4_98))/(2*pi*100000000.0)
+let kc4_99 = imag(i(vmc4_99))/(2*pi*100000000.0)
+wrdata cap0.txt kc0_0 kc0_1 kc0_2 kc0_3 kc0_4 kc0_5 kc0_6 kc0_7 kc0_8 kc0_9 kc0_10 kc0_11 kc0_12 kc0_13 kc0_14 kc0_15 kc0_16 kc0_17 kc0_18 kc0_19 kc0_20 kc0_21 kc0_22 kc0_23 kc0_24 kc0_25 kc0_26 kc0_27 kc0_28 kc0_29 kc0_30 kc0_31 kc0_32 kc0_33 kc0_34 kc0_35 kc0_36 kc0_37 kc0_38 kc0_39 kc0_40 kc0_41 kc0_42 kc0_43 kc0_44 kc0_45 kc0_46 kc0_47 kc0_48 kc0_49 kc0_50 kc0_51 kc0_52 kc0_53 kc0_54 kc0_55 kc0_56 kc0_57 kc0_58 kc0_59 kc0_60 kc0_61 kc0_62 kc0_63 kc0_64 kc0_65 kc0_66 kc0_67 kc0_68 kc0_69 kc0_70 kc0_71 kc0_72 kc0_73 kc0_74 kc0_75 kc0_76 kc0_77 kc0_78 kc0_79 kc0_80 kc0_81 kc0_82 kc0_83 kc0_84 kc0_85 kc0_86 kc0_87 kc0_88 kc0_89 kc0_90 kc0_91 kc0_92 kc0_93 kc0_94 kc0_95 kc0_96 kc0_97 kc0_98 kc0_99 kc1_0 kc1_1 kc1_2 kc1_3 kc1_4 kc1_5 kc1_6 kc1_7 kc1_8 kc1_9 kc1_10 kc1_11 kc1_12 kc1_13 kc1_14 kc1_15 kc1_16 kc1_17 kc1_18 kc1_19 kc1_20 kc1_21 kc1_22 kc1_23 kc1_24 kc1_25 kc1_26 kc1_27 kc1_28 kc1_29 kc1_30 kc1_31 kc1_32 kc1_33 kc1_34 kc1_35 kc1_36 kc1_37 kc1_38 kc1_39 kc1_40 kc1_41 kc1_42 kc1_43 kc1_44 kc1_45 kc1_46 kc1_47 kc1_48 kc1_49 kc1_50 kc1_51 kc1_52 kc1_53 kc1_54 kc1_55 kc1_56 kc1_57 kc1_58 kc1_59 kc1_60 kc1_61 kc1_62 kc1_63 kc1_64 kc1_65 kc1_66 kc1_67 kc1_68 kc1_69 kc1_70 kc1_71 kc1_72 kc1_73 kc1_74 kc1_75 kc1_76 kc1_77 kc1_78 kc1_79 kc1_80 kc1_81 kc1_82 kc1_83 kc1_84 kc1_85 kc1_86 kc1_87 kc1_88 kc1_89 kc1_90 kc1_91 kc1_92 kc1_93 kc1_94 kc1_95 kc1_96 kc1_97 kc1_98 kc1_99
+wrdata cap1.txt kc2_0 kc2_1 kc2_2 kc2_3 kc2_4 kc2_5 kc2_6 kc2_7 kc2_8 kc2_9 kc2_10 kc2_11 kc2_12 kc2_13 kc2_14 kc2_15 kc2_16 kc2_17 kc2_18 kc2_19 kc2_20 kc2_21 kc2_22 kc2_23 kc2_24 kc2_25 kc2_26 kc2_27 kc2_28 kc2_29 kc2_30 kc2_31 kc2_32 kc2_33 kc2_34 kc2_35 kc2_36 kc2_37 kc2_38 kc2_39 kc2_40 kc2_41 kc2_42 kc2_43 kc2_44 kc2_45 kc2_46 kc2_47 kc2_48 kc2_49 kc2_50 kc2_51 kc2_52 kc2_53 kc2_54 kc2_55 kc2_56 kc2_57 kc2_58 kc2_59 kc2_60 kc2_61 kc2_62 kc2_63 kc2_64 kc2_65 kc2_66 kc2_67 kc2_68 kc2_69 kc2_70 kc2_71 kc2_72 kc2_73 kc2_74 kc2_75 kc2_76 kc2_77 kc2_78 kc2_79 kc2_80 kc2_81 kc2_82 kc2_83 kc2_84 kc2_85 kc2_86 kc2_87 kc2_88 kc2_89 kc2_90 kc2_91 kc2_92 kc2_93 kc2_94 kc2_95 kc2_96 kc2_97 kc2_98 kc2_99 kc3_0 kc3_1 kc3_2 kc3_3 kc3_4 kc3_5 kc3_6 kc3_7 kc3_8 kc3_9 kc3_10 kc3_11 kc3_12 kc3_13 kc3_14 kc3_15 kc3_16 kc3_17 kc3_18 kc3_19 kc3_20 kc3_21 kc3_22 kc3_23 kc3_24 kc3_25 kc3_26 kc3_27 kc3_28 kc3_29 kc3_30 kc3_31 kc3_32 kc3_33 kc3_34 kc3_35 kc3_36 kc3_37 kc3_38 kc3_39 kc3_40 kc3_41 kc3_42 kc3_43 kc3_44 kc3_45 kc3_46 kc3_47 kc3_48 kc3_49 kc3_50 kc3_51 kc3_52 kc3_53 kc3_54 kc3_55 kc3_56 kc3_57 kc3_58 kc3_59 kc3_60 kc3_61 kc3_62 kc3_63 kc3_64 kc3_65 kc3_66 kc3_67 kc3_68 kc3_69 kc3_70 kc3_71 kc3_72 kc3_73 kc3_74 kc3_75 kc3_76 kc3_77 kc3_78 kc3_79 kc3_80 kc3_81 kc3_82 kc3_83 kc3_84 kc3_85 kc3_86 kc3_87 kc3_88 kc3_89 kc3_90 kc3_91 kc3_92 kc3_93 kc3_94 kc3_95 kc3_96 kc3_97 kc3_98 kc3_99
+wrdata cap2.txt kc4_0 kc4_1 kc4_2 kc4_3 kc4_4 kc4_5 kc4_6 kc4_7 kc4_8 kc4_9 kc4_10 kc4_11 kc4_12 kc4_13 kc4_14 kc4_15 kc4_16 kc4_17 kc4_18 kc4_19 kc4_20 kc4_21 kc4_22 kc4_23 kc4_24 kc4_25 kc4_26 kc4_27 kc4_28 kc4_29 kc4_30 kc4_31 kc4_32 kc4_33 kc4_34 kc4_35 kc4_36 kc4_37 kc4_38 kc4_39 kc4_40 kc4_41 kc4_42 kc4_43 kc4_44 kc4_45 kc4_46 kc4_47 kc4_48 kc4_49 kc4_50 kc4_51 kc4_52 kc4_53 kc4_54 kc4_55 kc4_56 kc4_57 kc4_58 kc4_59 kc4_60 kc4_61 kc4_62 kc4_63 kc4_64 kc4_65 kc4_66 kc4_67 kc4_68 kc4_69 kc4_70 kc4_71 kc4_72 kc4_73 kc4_74 kc4_75 kc4_76 kc4_77 kc4_78 kc4_79 kc4_80 kc4_81 kc4_82 kc4_83 kc4_84 kc4_85 kc4_86 kc4_87 kc4_88 kc4_89 kc4_90 kc4_91 kc4_92 kc4_93 kc4_94 kc4_95 kc4_96 kc4_97 kc4_98 kc4_99
+.endc
+.end

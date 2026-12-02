@@ -1,0 +1,70 @@
+* StrongARM delay ss/27C/1.00VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" ss
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+.subckt strongarm inp inn clk outp outn vdd
+xm0 tail clk 0 0 sky130_fd_pr__nfet_01v8 w=4 l=0.15
+xm1 x inp tail 0 sky130_fd_pr__nfet_01v8 w=4 l=0.15
+xm2 y inn tail 0 sky130_fd_pr__nfet_01v8 w=4 l=0.15
+xm3 outn outp x 0 sky130_fd_pr__nfet_01v8 w=2 l=0.15
+xm4 outp outn y 0 sky130_fd_pr__nfet_01v8 w=2 l=0.15
+xm5 outn outp vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+xm6 outp outn vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+xm7 outn clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+xm8 outp clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+xm9 x clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+xm10 y clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+cop outp 0 5e-15
+con outn 0 5e-15
+.ends strongarm
+vsup vdd 0 1.8
+vm vdd vddm 0
+vck clk 0 pwl(0 0 2e-10 0 2.1e-10 1.8)
+vp0 p0 0 1.0000050
+vn0 m0 0 0.9999950
+x0 p0 m0 clk op0 on0 vddm strongarm
+vp1 p1 0 1.0000108
+vn1 m1 0 0.9999892
+x1 p1 m1 clk op1 on1 vddm strongarm
+vp2 p2 0 1.0000232
+vn2 m2 0 0.9999768
+x2 p2 m2 clk op2 on2 vddm strongarm
+vp3 p3 0 1.0000500
+vn3 m3 0 0.9999500
+x3 p3 m3 clk op3 on3 vddm strongarm
+vp4 p4 0 1.0001077
+vn4 m4 0 0.9998923
+x4 p4 m4 clk op4 on4 vddm strongarm
+vp5 p5 0 1.0002321
+vn5 m5 0 0.9997679
+x5 p5 m5 clk op5 on5 vddm strongarm
+vp6 p6 0 1.0005000
+vn6 m6 0 0.9995000
+x6 p6 m6 clk op6 on6 vddm strongarm
+vp7 p7 0 1.0010772
+vn7 m7 0 0.9989228
+x7 p7 m7 clk op7 on7 vddm strongarm
+vp8 p8 0 1.0023208
+vn8 m8 0 0.9976792
+x8 p8 m8 clk op8 on8 vddm strongarm
+vp9 p9 0 1.0050000
+vn9 m9 0 0.9950000
+x9 p9 m9 clk op9 on9 vddm strongarm
+vp10 p10 0 1.0107722
+vn10 m10 0 0.9892278
+x10 p10 m10 clk op10 on10 vddm strongarm
+vp11 p11 0 1.0232079
+vn11 m11 0 0.9767921
+x11 p11 m11 clk op11 on11 vddm strongarm
+vp12 p12 0 1.0500000
+vn12 m12 0 0.9500000
+x12 p12 m12 clk op12 on12 vddm strongarm
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 0.2p 3.2000e-09
+linearize v(op0) v(on0) v(op1) v(on1) v(op2) v(on2) v(op3) v(on3) v(op4) v(on4) v(op5) v(on5) v(op6) v(on6) v(op7) v(on7) v(op8) v(on8) v(op9) v(on9) v(op10) v(on10) v(op11) v(on11) v(op12) v(on12) i(vm)
+wrdata cmp.txt v(op0)-v(on0) v(op1)-v(on1) v(op2)-v(on2) v(op3)-v(on3) v(op4)-v(on4) v(op5)-v(on5) v(op6)-v(on6) v(op7)-v(on7) v(op8)-v(on8) v(op9)-v(on9) v(op10)-v(on10) v(op11)-v(on11) v(op12)-v(on12) i(vm)
+.endc
+.end

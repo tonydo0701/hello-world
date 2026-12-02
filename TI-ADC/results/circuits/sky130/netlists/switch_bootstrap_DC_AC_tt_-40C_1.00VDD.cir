@@ -1,0 +1,25 @@
+* switch bootstrap DC/AC tt/-40C/1.00VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp -40
+vsup vdd 0 1.8
+vck clk 0 dc 0
+vin a 0 dc 0 ac 1
+eb b2 a vdd 0 0.0005555556
+vm b2 b 0
+bbootr gr 0 v = v(vdd)/v(vdd) * (v(a) + v(vdd))
+xswr b gr a 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vin2 a2 0 dc 0.5 ac 1
+ccs cs 0 1e-13
+bboott gt 0 v = v(vdd)/v(vdd) * (v(a2) + v(vdd))
+xswt cs gt a2 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+dc vin 0 1.8000 0.01
+wrdata ron.txt i(vm)
+ac dec 40 1e6 1e12
+wrdata ac.txt vm(cs)
+.endc
+.end

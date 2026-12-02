@@ -1,0 +1,27 @@
+* FO4 fs/27C/1.00VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" fs
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+vsup vdd 0 1.8
+vin n0 0 pulse(0 1.8 100p 20p 20p 1n 2n)
+xns0 n1 n0 0 0 sky130_fd_pr__nfet_01v8 w=0.42 l=0.15
+xps0 n1 n0 vdd vdd sky130_fd_pr__pfet_01v8 w=0.84 l=0.15
+xns1 n2 n1 0 0 sky130_fd_pr__nfet_01v8 w=1.68 l=0.15
+xps1 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8 w=3.36 l=0.15
+xns2 n3 n2 0 0 sky130_fd_pr__nfet_01v8 w=6.72 l=0.15
+xps2 n3 n2 vdd vdd sky130_fd_pr__pfet_01v8 w=13.44 l=0.15
+xns3 n4 n3 0 0 sky130_fd_pr__nfet_01v8 w=26.88 l=0.15
+xps3 n4 n3 vdd vdd sky130_fd_pr__pfet_01v8 w=26.88 l=0.15 m=2
+xns4 n5 n4 0 0 sky130_fd_pr__nfet_01v8 w=35.84 l=0.15 m=3
+xps4 n5 n4 vdd vdd sky130_fd_pr__pfet_01v8 w=43.008 l=0.15 m=5
+xnload n6 n5 0 0 sky130_fd_pr__nfet_01v8 w=47.7867 l=0.15 m=9
+xpload n6 n5 vdd vdd sky130_fd_pr__pfet_01v8 w=47.7867 l=0.15 m=18
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 0.5p 2.2n
+linearize v(n2) v(n3)
+wrdata fo4.txt v(n2) v(n3)
+.endc
+.end

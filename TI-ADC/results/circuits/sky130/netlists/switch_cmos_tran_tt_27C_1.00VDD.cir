@@ -1,0 +1,19 @@
+* switch cmos tran tt/27C/1.00VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+vsup vdd 0 1.8
+vin a 0 sin(0.5 0.25 1000000000.0)
+ccs cs 0 1e-13
+xswt cs vdd a 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+eclkbt clkbt 0 vdd vdd 1
+xswpt cs clkbt a vdd sky130_fd_pr__pfet_01v8 w=20 l=0.15
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 1.3672e-11 6.0000e-08 5.3000e-08 3.4180e-12
+linearize v(cs)
+wrdata tr.txt v(cs)
+.endc
+.end

@@ -1,0 +1,41 @@
+* switch nmos hold tt/27C/1.00VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+vsup vdd 0 1.8
+vck clk 0 pwl(0 1.8 1n 1.8 1.02n 0)
+vh0 a0 0 0.25000
+ch0 h0 0 1e-13
+xswh0 h0 clk a0 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh1 a1 0 0.31250
+ch1 h1 0 1e-13
+xswh1 h1 clk a1 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh2 a2 0 0.37500
+ch2 h2 0 1e-13
+xswh2 h2 clk a2 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh3 a3 0 0.43750
+ch3 h3 0 1e-13
+xswh3 h3 clk a3 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh4 a4 0 0.50000
+ch4 h4 0 1e-13
+xswh4 h4 clk a4 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh5 a5 0 0.56250
+ch5 h5 0 1e-13
+xswh5 h5 clk a5 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh6 a6 0 0.62500
+ch6 h6 0 1e-13
+xswh6 h6 clk a6 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh7 a7 0 0.68750
+ch7 h7 0 1e-13
+xswh7 h7 clk a7 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh8 a8 0 0.75000
+ch8 h8 0 1e-13
+xswh8 h8 clk a8 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 1p 1.6n
+wrdata hold.txt v(h0) v(h1) v(h2) v(h3) v(h4) v(h5) v(h6) v(h7) v(h8)
+.endc
+.end

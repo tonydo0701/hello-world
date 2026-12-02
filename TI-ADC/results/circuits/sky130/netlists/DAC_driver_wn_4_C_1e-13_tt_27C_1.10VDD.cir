@@ -1,0 +1,21 @@
+* DAC driver wn=4 C=1e-13 tt/27C/1.10VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+vsup vdd 0 1.9800000000000002
+vm vdd vddm 0
+vin a 0 pwl(0 0 100p 0 120p 1.9800000000000002)
+xnpre b a 0 0 sky130_fd_pr__nfet_01v8 w=1 l=0.15
+xppre b a vddm vddm sky130_fd_pr__pfet_01v8 w=2 l=0.15
+xndrv y b 0 0 sky130_fd_pr__nfet_01v8 w=4 l=0.15
+xpdrv y b vddm vddm sky130_fd_pr__pfet_01v8 w=8 l=0.15
+cl y 0 1e-13
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 0.2p 2.3000e-09
+linearize v(b) v(y) i(vm)
+wrdata drv.txt v(b) v(y) i(vm)
+.endc
+.end

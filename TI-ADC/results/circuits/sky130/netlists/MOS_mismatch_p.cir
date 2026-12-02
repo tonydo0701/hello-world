@@ -1,0 +1,1016 @@
+* MOS mismatch p
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt_mm
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+.option seed=1
+vdd s 0 1.8
+vg g 0 0
+vd d 0 0.9
+vms0_0 ds0_0 d 0
+xs0_0 ds0_0 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_1 ds0_1 d 0
+xs0_1 ds0_1 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_2 ds0_2 d 0
+xs0_2 ds0_2 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_3 ds0_3 d 0
+xs0_3 ds0_3 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_4 ds0_4 d 0
+xs0_4 ds0_4 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_5 ds0_5 d 0
+xs0_5 ds0_5 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_6 ds0_6 d 0
+xs0_6 ds0_6 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_7 ds0_7 d 0
+xs0_7 ds0_7 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_8 ds0_8 d 0
+xs0_8 ds0_8 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_9 ds0_9 d 0
+xs0_9 ds0_9 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_10 ds0_10 d 0
+xs0_10 ds0_10 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_11 ds0_11 d 0
+xs0_11 ds0_11 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_12 ds0_12 d 0
+xs0_12 ds0_12 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_13 ds0_13 d 0
+xs0_13 ds0_13 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_14 ds0_14 d 0
+xs0_14 ds0_14 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_15 ds0_15 d 0
+xs0_15 ds0_15 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_16 ds0_16 d 0
+xs0_16 ds0_16 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_17 ds0_17 d 0
+xs0_17 ds0_17 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_18 ds0_18 d 0
+xs0_18 ds0_18 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_19 ds0_19 d 0
+xs0_19 ds0_19 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_20 ds0_20 d 0
+xs0_20 ds0_20 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_21 ds0_21 d 0
+xs0_21 ds0_21 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_22 ds0_22 d 0
+xs0_22 ds0_22 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_23 ds0_23 d 0
+xs0_23 ds0_23 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_24 ds0_24 d 0
+xs0_24 ds0_24 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_25 ds0_25 d 0
+xs0_25 ds0_25 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_26 ds0_26 d 0
+xs0_26 ds0_26 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_27 ds0_27 d 0
+xs0_27 ds0_27 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_28 ds0_28 d 0
+xs0_28 ds0_28 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_29 ds0_29 d 0
+xs0_29 ds0_29 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_30 ds0_30 d 0
+xs0_30 ds0_30 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_31 ds0_31 d 0
+xs0_31 ds0_31 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_32 ds0_32 d 0
+xs0_32 ds0_32 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_33 ds0_33 d 0
+xs0_33 ds0_33 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_34 ds0_34 d 0
+xs0_34 ds0_34 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_35 ds0_35 d 0
+xs0_35 ds0_35 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_36 ds0_36 d 0
+xs0_36 ds0_36 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_37 ds0_37 d 0
+xs0_37 ds0_37 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_38 ds0_38 d 0
+xs0_38 ds0_38 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_39 ds0_39 d 0
+xs0_39 ds0_39 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_40 ds0_40 d 0
+xs0_40 ds0_40 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_41 ds0_41 d 0
+xs0_41 ds0_41 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_42 ds0_42 d 0
+xs0_42 ds0_42 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_43 ds0_43 d 0
+xs0_43 ds0_43 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_44 ds0_44 d 0
+xs0_44 ds0_44 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_45 ds0_45 d 0
+xs0_45 ds0_45 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_46 ds0_46 d 0
+xs0_46 ds0_46 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_47 ds0_47 d 0
+xs0_47 ds0_47 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_48 ds0_48 d 0
+xs0_48 ds0_48 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_49 ds0_49 d 0
+xs0_49 ds0_49 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_50 ds0_50 d 0
+xs0_50 ds0_50 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_51 ds0_51 d 0
+xs0_51 ds0_51 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_52 ds0_52 d 0
+xs0_52 ds0_52 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_53 ds0_53 d 0
+xs0_53 ds0_53 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_54 ds0_54 d 0
+xs0_54 ds0_54 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_55 ds0_55 d 0
+xs0_55 ds0_55 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_56 ds0_56 d 0
+xs0_56 ds0_56 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_57 ds0_57 d 0
+xs0_57 ds0_57 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_58 ds0_58 d 0
+xs0_58 ds0_58 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_59 ds0_59 d 0
+xs0_59 ds0_59 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_60 ds0_60 d 0
+xs0_60 ds0_60 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_61 ds0_61 d 0
+xs0_61 ds0_61 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_62 ds0_62 d 0
+xs0_62 ds0_62 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_63 ds0_63 d 0
+xs0_63 ds0_63 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_64 ds0_64 d 0
+xs0_64 ds0_64 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_65 ds0_65 d 0
+xs0_65 ds0_65 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_66 ds0_66 d 0
+xs0_66 ds0_66 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_67 ds0_67 d 0
+xs0_67 ds0_67 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_68 ds0_68 d 0
+xs0_68 ds0_68 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_69 ds0_69 d 0
+xs0_69 ds0_69 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_70 ds0_70 d 0
+xs0_70 ds0_70 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_71 ds0_71 d 0
+xs0_71 ds0_71 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_72 ds0_72 d 0
+xs0_72 ds0_72 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_73 ds0_73 d 0
+xs0_73 ds0_73 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_74 ds0_74 d 0
+xs0_74 ds0_74 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_75 ds0_75 d 0
+xs0_75 ds0_75 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_76 ds0_76 d 0
+xs0_76 ds0_76 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_77 ds0_77 d 0
+xs0_77 ds0_77 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_78 ds0_78 d 0
+xs0_78 ds0_78 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_79 ds0_79 d 0
+xs0_79 ds0_79 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_80 ds0_80 d 0
+xs0_80 ds0_80 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_81 ds0_81 d 0
+xs0_81 ds0_81 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_82 ds0_82 d 0
+xs0_82 ds0_82 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_83 ds0_83 d 0
+xs0_83 ds0_83 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_84 ds0_84 d 0
+xs0_84 ds0_84 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_85 ds0_85 d 0
+xs0_85 ds0_85 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_86 ds0_86 d 0
+xs0_86 ds0_86 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_87 ds0_87 d 0
+xs0_87 ds0_87 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_88 ds0_88 d 0
+xs0_88 ds0_88 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_89 ds0_89 d 0
+xs0_89 ds0_89 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_90 ds0_90 d 0
+xs0_90 ds0_90 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_91 ds0_91 d 0
+xs0_91 ds0_91 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_92 ds0_92 d 0
+xs0_92 ds0_92 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_93 ds0_93 d 0
+xs0_93 ds0_93 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_94 ds0_94 d 0
+xs0_94 ds0_94 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_95 ds0_95 d 0
+xs0_95 ds0_95 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_96 ds0_96 d 0
+xs0_96 ds0_96 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_97 ds0_97 d 0
+xs0_97 ds0_97 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_98 ds0_98 d 0
+xs0_98 ds0_98 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms0_99 ds0_99 d 0
+xs0_99 ds0_99 g s s sky130_fd_pr__pfet_01v8 w=1 l=0.15
+vms1_0 ds1_0 d 0
+xs1_0 ds1_0 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_1 ds1_1 d 0
+xs1_1 ds1_1 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_2 ds1_2 d 0
+xs1_2 ds1_2 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_3 ds1_3 d 0
+xs1_3 ds1_3 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_4 ds1_4 d 0
+xs1_4 ds1_4 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_5 ds1_5 d 0
+xs1_5 ds1_5 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_6 ds1_6 d 0
+xs1_6 ds1_6 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_7 ds1_7 d 0
+xs1_7 ds1_7 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_8 ds1_8 d 0
+xs1_8 ds1_8 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_9 ds1_9 d 0
+xs1_9 ds1_9 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_10 ds1_10 d 0
+xs1_10 ds1_10 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_11 ds1_11 d 0
+xs1_11 ds1_11 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_12 ds1_12 d 0
+xs1_12 ds1_12 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_13 ds1_13 d 0
+xs1_13 ds1_13 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_14 ds1_14 d 0
+xs1_14 ds1_14 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_15 ds1_15 d 0
+xs1_15 ds1_15 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_16 ds1_16 d 0
+xs1_16 ds1_16 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_17 ds1_17 d 0
+xs1_17 ds1_17 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_18 ds1_18 d 0
+xs1_18 ds1_18 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_19 ds1_19 d 0
+xs1_19 ds1_19 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_20 ds1_20 d 0
+xs1_20 ds1_20 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_21 ds1_21 d 0
+xs1_21 ds1_21 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_22 ds1_22 d 0
+xs1_22 ds1_22 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_23 ds1_23 d 0
+xs1_23 ds1_23 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_24 ds1_24 d 0
+xs1_24 ds1_24 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_25 ds1_25 d 0
+xs1_25 ds1_25 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_26 ds1_26 d 0
+xs1_26 ds1_26 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_27 ds1_27 d 0
+xs1_27 ds1_27 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_28 ds1_28 d 0
+xs1_28 ds1_28 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_29 ds1_29 d 0
+xs1_29 ds1_29 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_30 ds1_30 d 0
+xs1_30 ds1_30 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_31 ds1_31 d 0
+xs1_31 ds1_31 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_32 ds1_32 d 0
+xs1_32 ds1_32 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_33 ds1_33 d 0
+xs1_33 ds1_33 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_34 ds1_34 d 0
+xs1_34 ds1_34 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_35 ds1_35 d 0
+xs1_35 ds1_35 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_36 ds1_36 d 0
+xs1_36 ds1_36 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_37 ds1_37 d 0
+xs1_37 ds1_37 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_38 ds1_38 d 0
+xs1_38 ds1_38 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_39 ds1_39 d 0
+xs1_39 ds1_39 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_40 ds1_40 d 0
+xs1_40 ds1_40 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_41 ds1_41 d 0
+xs1_41 ds1_41 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_42 ds1_42 d 0
+xs1_42 ds1_42 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_43 ds1_43 d 0
+xs1_43 ds1_43 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_44 ds1_44 d 0
+xs1_44 ds1_44 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_45 ds1_45 d 0
+xs1_45 ds1_45 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_46 ds1_46 d 0
+xs1_46 ds1_46 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_47 ds1_47 d 0
+xs1_47 ds1_47 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_48 ds1_48 d 0
+xs1_48 ds1_48 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_49 ds1_49 d 0
+xs1_49 ds1_49 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_50 ds1_50 d 0
+xs1_50 ds1_50 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_51 ds1_51 d 0
+xs1_51 ds1_51 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_52 ds1_52 d 0
+xs1_52 ds1_52 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_53 ds1_53 d 0
+xs1_53 ds1_53 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_54 ds1_54 d 0
+xs1_54 ds1_54 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_55 ds1_55 d 0
+xs1_55 ds1_55 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_56 ds1_56 d 0
+xs1_56 ds1_56 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_57 ds1_57 d 0
+xs1_57 ds1_57 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_58 ds1_58 d 0
+xs1_58 ds1_58 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_59 ds1_59 d 0
+xs1_59 ds1_59 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_60 ds1_60 d 0
+xs1_60 ds1_60 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_61 ds1_61 d 0
+xs1_61 ds1_61 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_62 ds1_62 d 0
+xs1_62 ds1_62 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_63 ds1_63 d 0
+xs1_63 ds1_63 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_64 ds1_64 d 0
+xs1_64 ds1_64 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_65 ds1_65 d 0
+xs1_65 ds1_65 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_66 ds1_66 d 0
+xs1_66 ds1_66 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_67 ds1_67 d 0
+xs1_67 ds1_67 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_68 ds1_68 d 0
+xs1_68 ds1_68 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_69 ds1_69 d 0
+xs1_69 ds1_69 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_70 ds1_70 d 0
+xs1_70 ds1_70 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_71 ds1_71 d 0
+xs1_71 ds1_71 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_72 ds1_72 d 0
+xs1_72 ds1_72 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_73 ds1_73 d 0
+xs1_73 ds1_73 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_74 ds1_74 d 0
+xs1_74 ds1_74 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_75 ds1_75 d 0
+xs1_75 ds1_75 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_76 ds1_76 d 0
+xs1_76 ds1_76 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_77 ds1_77 d 0
+xs1_77 ds1_77 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_78 ds1_78 d 0
+xs1_78 ds1_78 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_79 ds1_79 d 0
+xs1_79 ds1_79 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_80 ds1_80 d 0
+xs1_80 ds1_80 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_81 ds1_81 d 0
+xs1_81 ds1_81 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_82 ds1_82 d 0
+xs1_82 ds1_82 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_83 ds1_83 d 0
+xs1_83 ds1_83 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_84 ds1_84 d 0
+xs1_84 ds1_84 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_85 ds1_85 d 0
+xs1_85 ds1_85 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_86 ds1_86 d 0
+xs1_86 ds1_86 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_87 ds1_87 d 0
+xs1_87 ds1_87 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_88 ds1_88 d 0
+xs1_88 ds1_88 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_89 ds1_89 d 0
+xs1_89 ds1_89 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_90 ds1_90 d 0
+xs1_90 ds1_90 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_91 ds1_91 d 0
+xs1_91 ds1_91 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_92 ds1_92 d 0
+xs1_92 ds1_92 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_93 ds1_93 d 0
+xs1_93 ds1_93 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_94 ds1_94 d 0
+xs1_94 ds1_94 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_95 ds1_95 d 0
+xs1_95 ds1_95 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_96 ds1_96 d 0
+xs1_96 ds1_96 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_97 ds1_97 d 0
+xs1_97 ds1_97 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_98 ds1_98 d 0
+xs1_98 ds1_98 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms1_99 ds1_99 d 0
+xs1_99 ds1_99 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.15
+vms2_0 ds2_0 d 0
+xs2_0 ds2_0 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_1 ds2_1 d 0
+xs2_1 ds2_1 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_2 ds2_2 d 0
+xs2_2 ds2_2 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_3 ds2_3 d 0
+xs2_3 ds2_3 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_4 ds2_4 d 0
+xs2_4 ds2_4 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_5 ds2_5 d 0
+xs2_5 ds2_5 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_6 ds2_6 d 0
+xs2_6 ds2_6 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_7 ds2_7 d 0
+xs2_7 ds2_7 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_8 ds2_8 d 0
+xs2_8 ds2_8 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_9 ds2_9 d 0
+xs2_9 ds2_9 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_10 ds2_10 d 0
+xs2_10 ds2_10 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_11 ds2_11 d 0
+xs2_11 ds2_11 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_12 ds2_12 d 0
+xs2_12 ds2_12 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_13 ds2_13 d 0
+xs2_13 ds2_13 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_14 ds2_14 d 0
+xs2_14 ds2_14 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_15 ds2_15 d 0
+xs2_15 ds2_15 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_16 ds2_16 d 0
+xs2_16 ds2_16 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_17 ds2_17 d 0
+xs2_17 ds2_17 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_18 ds2_18 d 0
+xs2_18 ds2_18 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_19 ds2_19 d 0
+xs2_19 ds2_19 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_20 ds2_20 d 0
+xs2_20 ds2_20 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_21 ds2_21 d 0
+xs2_21 ds2_21 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_22 ds2_22 d 0
+xs2_22 ds2_22 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_23 ds2_23 d 0
+xs2_23 ds2_23 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_24 ds2_24 d 0
+xs2_24 ds2_24 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_25 ds2_25 d 0
+xs2_25 ds2_25 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_26 ds2_26 d 0
+xs2_26 ds2_26 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_27 ds2_27 d 0
+xs2_27 ds2_27 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_28 ds2_28 d 0
+xs2_28 ds2_28 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_29 ds2_29 d 0
+xs2_29 ds2_29 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_30 ds2_30 d 0
+xs2_30 ds2_30 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_31 ds2_31 d 0
+xs2_31 ds2_31 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_32 ds2_32 d 0
+xs2_32 ds2_32 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_33 ds2_33 d 0
+xs2_33 ds2_33 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_34 ds2_34 d 0
+xs2_34 ds2_34 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_35 ds2_35 d 0
+xs2_35 ds2_35 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_36 ds2_36 d 0
+xs2_36 ds2_36 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_37 ds2_37 d 0
+xs2_37 ds2_37 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_38 ds2_38 d 0
+xs2_38 ds2_38 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_39 ds2_39 d 0
+xs2_39 ds2_39 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_40 ds2_40 d 0
+xs2_40 ds2_40 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_41 ds2_41 d 0
+xs2_41 ds2_41 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_42 ds2_42 d 0
+xs2_42 ds2_42 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_43 ds2_43 d 0
+xs2_43 ds2_43 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_44 ds2_44 d 0
+xs2_44 ds2_44 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_45 ds2_45 d 0
+xs2_45 ds2_45 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_46 ds2_46 d 0
+xs2_46 ds2_46 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_47 ds2_47 d 0
+xs2_47 ds2_47 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_48 ds2_48 d 0
+xs2_48 ds2_48 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_49 ds2_49 d 0
+xs2_49 ds2_49 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_50 ds2_50 d 0
+xs2_50 ds2_50 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_51 ds2_51 d 0
+xs2_51 ds2_51 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_52 ds2_52 d 0
+xs2_52 ds2_52 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_53 ds2_53 d 0
+xs2_53 ds2_53 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_54 ds2_54 d 0
+xs2_54 ds2_54 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_55 ds2_55 d 0
+xs2_55 ds2_55 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_56 ds2_56 d 0
+xs2_56 ds2_56 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_57 ds2_57 d 0
+xs2_57 ds2_57 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_58 ds2_58 d 0
+xs2_58 ds2_58 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_59 ds2_59 d 0
+xs2_59 ds2_59 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_60 ds2_60 d 0
+xs2_60 ds2_60 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_61 ds2_61 d 0
+xs2_61 ds2_61 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_62 ds2_62 d 0
+xs2_62 ds2_62 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_63 ds2_63 d 0
+xs2_63 ds2_63 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_64 ds2_64 d 0
+xs2_64 ds2_64 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_65 ds2_65 d 0
+xs2_65 ds2_65 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_66 ds2_66 d 0
+xs2_66 ds2_66 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_67 ds2_67 d 0
+xs2_67 ds2_67 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_68 ds2_68 d 0
+xs2_68 ds2_68 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_69 ds2_69 d 0
+xs2_69 ds2_69 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_70 ds2_70 d 0
+xs2_70 ds2_70 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_71 ds2_71 d 0
+xs2_71 ds2_71 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_72 ds2_72 d 0
+xs2_72 ds2_72 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_73 ds2_73 d 0
+xs2_73 ds2_73 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_74 ds2_74 d 0
+xs2_74 ds2_74 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_75 ds2_75 d 0
+xs2_75 ds2_75 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_76 ds2_76 d 0
+xs2_76 ds2_76 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_77 ds2_77 d 0
+xs2_77 ds2_77 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_78 ds2_78 d 0
+xs2_78 ds2_78 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_79 ds2_79 d 0
+xs2_79 ds2_79 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_80 ds2_80 d 0
+xs2_80 ds2_80 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_81 ds2_81 d 0
+xs2_81 ds2_81 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_82 ds2_82 d 0
+xs2_82 ds2_82 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_83 ds2_83 d 0
+xs2_83 ds2_83 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_84 ds2_84 d 0
+xs2_84 ds2_84 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_85 ds2_85 d 0
+xs2_85 ds2_85 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_86 ds2_86 d 0
+xs2_86 ds2_86 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_87 ds2_87 d 0
+xs2_87 ds2_87 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_88 ds2_88 d 0
+xs2_88 ds2_88 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_89 ds2_89 d 0
+xs2_89 ds2_89 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_90 ds2_90 d 0
+xs2_90 ds2_90 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_91 ds2_91 d 0
+xs2_91 ds2_91 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_92 ds2_92 d 0
+xs2_92 ds2_92 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_93 ds2_93 d 0
+xs2_93 ds2_93 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_94 ds2_94 d 0
+xs2_94 ds2_94 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_95 ds2_95 d 0
+xs2_95 ds2_95 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_96 ds2_96 d 0
+xs2_96 ds2_96 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_97 ds2_97 d 0
+xs2_97 ds2_97 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_98 ds2_98 d 0
+xs2_98 ds2_98 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms2_99 ds2_99 d 0
+xs2_99 ds2_99 g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+vms3_0 ds3_0 d 0
+xs3_0 ds3_0 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_1 ds3_1 d 0
+xs3_1 ds3_1 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_2 ds3_2 d 0
+xs3_2 ds3_2 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_3 ds3_3 d 0
+xs3_3 ds3_3 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_4 ds3_4 d 0
+xs3_4 ds3_4 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_5 ds3_5 d 0
+xs3_5 ds3_5 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_6 ds3_6 d 0
+xs3_6 ds3_6 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_7 ds3_7 d 0
+xs3_7 ds3_7 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_8 ds3_8 d 0
+xs3_8 ds3_8 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_9 ds3_9 d 0
+xs3_9 ds3_9 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_10 ds3_10 d 0
+xs3_10 ds3_10 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_11 ds3_11 d 0
+xs3_11 ds3_11 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_12 ds3_12 d 0
+xs3_12 ds3_12 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_13 ds3_13 d 0
+xs3_13 ds3_13 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_14 ds3_14 d 0
+xs3_14 ds3_14 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_15 ds3_15 d 0
+xs3_15 ds3_15 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_16 ds3_16 d 0
+xs3_16 ds3_16 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_17 ds3_17 d 0
+xs3_17 ds3_17 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_18 ds3_18 d 0
+xs3_18 ds3_18 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_19 ds3_19 d 0
+xs3_19 ds3_19 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_20 ds3_20 d 0
+xs3_20 ds3_20 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_21 ds3_21 d 0
+xs3_21 ds3_21 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_22 ds3_22 d 0
+xs3_22 ds3_22 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_23 ds3_23 d 0
+xs3_23 ds3_23 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_24 ds3_24 d 0
+xs3_24 ds3_24 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_25 ds3_25 d 0
+xs3_25 ds3_25 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_26 ds3_26 d 0
+xs3_26 ds3_26 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_27 ds3_27 d 0
+xs3_27 ds3_27 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_28 ds3_28 d 0
+xs3_28 ds3_28 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_29 ds3_29 d 0
+xs3_29 ds3_29 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_30 ds3_30 d 0
+xs3_30 ds3_30 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_31 ds3_31 d 0
+xs3_31 ds3_31 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_32 ds3_32 d 0
+xs3_32 ds3_32 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_33 ds3_33 d 0
+xs3_33 ds3_33 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_34 ds3_34 d 0
+xs3_34 ds3_34 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_35 ds3_35 d 0
+xs3_35 ds3_35 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_36 ds3_36 d 0
+xs3_36 ds3_36 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_37 ds3_37 d 0
+xs3_37 ds3_37 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_38 ds3_38 d 0
+xs3_38 ds3_38 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_39 ds3_39 d 0
+xs3_39 ds3_39 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_40 ds3_40 d 0
+xs3_40 ds3_40 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_41 ds3_41 d 0
+xs3_41 ds3_41 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_42 ds3_42 d 0
+xs3_42 ds3_42 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_43 ds3_43 d 0
+xs3_43 ds3_43 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_44 ds3_44 d 0
+xs3_44 ds3_44 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_45 ds3_45 d 0
+xs3_45 ds3_45 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_46 ds3_46 d 0
+xs3_46 ds3_46 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_47 ds3_47 d 0
+xs3_47 ds3_47 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_48 ds3_48 d 0
+xs3_48 ds3_48 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_49 ds3_49 d 0
+xs3_49 ds3_49 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_50 ds3_50 d 0
+xs3_50 ds3_50 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_51 ds3_51 d 0
+xs3_51 ds3_51 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_52 ds3_52 d 0
+xs3_52 ds3_52 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_53 ds3_53 d 0
+xs3_53 ds3_53 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_54 ds3_54 d 0
+xs3_54 ds3_54 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_55 ds3_55 d 0
+xs3_55 ds3_55 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_56 ds3_56 d 0
+xs3_56 ds3_56 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_57 ds3_57 d 0
+xs3_57 ds3_57 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_58 ds3_58 d 0
+xs3_58 ds3_58 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_59 ds3_59 d 0
+xs3_59 ds3_59 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_60 ds3_60 d 0
+xs3_60 ds3_60 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_61 ds3_61 d 0
+xs3_61 ds3_61 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_62 ds3_62 d 0
+xs3_62 ds3_62 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_63 ds3_63 d 0
+xs3_63 ds3_63 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_64 ds3_64 d 0
+xs3_64 ds3_64 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_65 ds3_65 d 0
+xs3_65 ds3_65 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_66 ds3_66 d 0
+xs3_66 ds3_66 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_67 ds3_67 d 0
+xs3_67 ds3_67 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_68 ds3_68 d 0
+xs3_68 ds3_68 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_69 ds3_69 d 0
+xs3_69 ds3_69 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_70 ds3_70 d 0
+xs3_70 ds3_70 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_71 ds3_71 d 0
+xs3_71 ds3_71 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_72 ds3_72 d 0
+xs3_72 ds3_72 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_73 ds3_73 d 0
+xs3_73 ds3_73 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_74 ds3_74 d 0
+xs3_74 ds3_74 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_75 ds3_75 d 0
+xs3_75 ds3_75 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_76 ds3_76 d 0
+xs3_76 ds3_76 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_77 ds3_77 d 0
+xs3_77 ds3_77 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_78 ds3_78 d 0
+xs3_78 ds3_78 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_79 ds3_79 d 0
+xs3_79 ds3_79 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_80 ds3_80 d 0
+xs3_80 ds3_80 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_81 ds3_81 d 0
+xs3_81 ds3_81 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_82 ds3_82 d 0
+xs3_82 ds3_82 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_83 ds3_83 d 0
+xs3_83 ds3_83 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_84 ds3_84 d 0
+xs3_84 ds3_84 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_85 ds3_85 d 0
+xs3_85 ds3_85 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_86 ds3_86 d 0
+xs3_86 ds3_86 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_87 ds3_87 d 0
+xs3_87 ds3_87 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_88 ds3_88 d 0
+xs3_88 ds3_88 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_89 ds3_89 d 0
+xs3_89 ds3_89 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_90 ds3_90 d 0
+xs3_90 ds3_90 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_91 ds3_91 d 0
+xs3_91 ds3_91 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_92 ds3_92 d 0
+xs3_92 ds3_92 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_93 ds3_93 d 0
+xs3_93 ds3_93 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_94 ds3_94 d 0
+xs3_94 ds3_94 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_95 ds3_95 d 0
+xs3_95 ds3_95 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_96 ds3_96 d 0
+xs3_96 ds3_96 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_97 ds3_97 d 0
+xs3_97 ds3_97 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_98 ds3_98 d 0
+xs3_98 ds3_98 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms3_99 ds3_99 d 0
+xs3_99 ds3_99 g s s sky130_fd_pr__pfet_01v8 w=2 l=0.5
+vms4_0 ds4_0 d 0
+xs4_0 ds4_0 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_1 ds4_1 d 0
+xs4_1 ds4_1 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_2 ds4_2 d 0
+xs4_2 ds4_2 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_3 ds4_3 d 0
+xs4_3 ds4_3 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_4 ds4_4 d 0
+xs4_4 ds4_4 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_5 ds4_5 d 0
+xs4_5 ds4_5 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_6 ds4_6 d 0
+xs4_6 ds4_6 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_7 ds4_7 d 0
+xs4_7 ds4_7 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_8 ds4_8 d 0
+xs4_8 ds4_8 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_9 ds4_9 d 0
+xs4_9 ds4_9 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_10 ds4_10 d 0
+xs4_10 ds4_10 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_11 ds4_11 d 0
+xs4_11 ds4_11 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_12 ds4_12 d 0
+xs4_12 ds4_12 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_13 ds4_13 d 0
+xs4_13 ds4_13 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_14 ds4_14 d 0
+xs4_14 ds4_14 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_15 ds4_15 d 0
+xs4_15 ds4_15 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_16 ds4_16 d 0
+xs4_16 ds4_16 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_17 ds4_17 d 0
+xs4_17 ds4_17 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_18 ds4_18 d 0
+xs4_18 ds4_18 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_19 ds4_19 d 0
+xs4_19 ds4_19 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_20 ds4_20 d 0
+xs4_20 ds4_20 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_21 ds4_21 d 0
+xs4_21 ds4_21 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_22 ds4_22 d 0
+xs4_22 ds4_22 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_23 ds4_23 d 0
+xs4_23 ds4_23 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_24 ds4_24 d 0
+xs4_24 ds4_24 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_25 ds4_25 d 0
+xs4_25 ds4_25 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_26 ds4_26 d 0
+xs4_26 ds4_26 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_27 ds4_27 d 0
+xs4_27 ds4_27 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_28 ds4_28 d 0
+xs4_28 ds4_28 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_29 ds4_29 d 0
+xs4_29 ds4_29 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_30 ds4_30 d 0
+xs4_30 ds4_30 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_31 ds4_31 d 0
+xs4_31 ds4_31 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_32 ds4_32 d 0
+xs4_32 ds4_32 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_33 ds4_33 d 0
+xs4_33 ds4_33 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_34 ds4_34 d 0
+xs4_34 ds4_34 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_35 ds4_35 d 0
+xs4_35 ds4_35 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_36 ds4_36 d 0
+xs4_36 ds4_36 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_37 ds4_37 d 0
+xs4_37 ds4_37 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_38 ds4_38 d 0
+xs4_38 ds4_38 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_39 ds4_39 d 0
+xs4_39 ds4_39 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_40 ds4_40 d 0
+xs4_40 ds4_40 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_41 ds4_41 d 0
+xs4_41 ds4_41 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_42 ds4_42 d 0
+xs4_42 ds4_42 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_43 ds4_43 d 0
+xs4_43 ds4_43 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_44 ds4_44 d 0
+xs4_44 ds4_44 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_45 ds4_45 d 0
+xs4_45 ds4_45 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_46 ds4_46 d 0
+xs4_46 ds4_46 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_47 ds4_47 d 0
+xs4_47 ds4_47 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_48 ds4_48 d 0
+xs4_48 ds4_48 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_49 ds4_49 d 0
+xs4_49 ds4_49 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_50 ds4_50 d 0
+xs4_50 ds4_50 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_51 ds4_51 d 0
+xs4_51 ds4_51 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_52 ds4_52 d 0
+xs4_52 ds4_52 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_53 ds4_53 d 0
+xs4_53 ds4_53 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_54 ds4_54 d 0
+xs4_54 ds4_54 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_55 ds4_55 d 0
+xs4_55 ds4_55 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_56 ds4_56 d 0
+xs4_56 ds4_56 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_57 ds4_57 d 0
+xs4_57 ds4_57 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_58 ds4_58 d 0
+xs4_58 ds4_58 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_59 ds4_59 d 0
+xs4_59 ds4_59 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_60 ds4_60 d 0
+xs4_60 ds4_60 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_61 ds4_61 d 0
+xs4_61 ds4_61 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_62 ds4_62 d 0
+xs4_62 ds4_62 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_63 ds4_63 d 0
+xs4_63 ds4_63 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_64 ds4_64 d 0
+xs4_64 ds4_64 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_65 ds4_65 d 0
+xs4_65 ds4_65 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_66 ds4_66 d 0
+xs4_66 ds4_66 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_67 ds4_67 d 0
+xs4_67 ds4_67 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_68 ds4_68 d 0
+xs4_68 ds4_68 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_69 ds4_69 d 0
+xs4_69 ds4_69 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_70 ds4_70 d 0
+xs4_70 ds4_70 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_71 ds4_71 d 0
+xs4_71 ds4_71 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_72 ds4_72 d 0
+xs4_72 ds4_72 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_73 ds4_73 d 0
+xs4_73 ds4_73 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_74 ds4_74 d 0
+xs4_74 ds4_74 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_75 ds4_75 d 0
+xs4_75 ds4_75 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_76 ds4_76 d 0
+xs4_76 ds4_76 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_77 ds4_77 d 0
+xs4_77 ds4_77 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_78 ds4_78 d 0
+xs4_78 ds4_78 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_79 ds4_79 d 0
+xs4_79 ds4_79 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_80 ds4_80 d 0
+xs4_80 ds4_80 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_81 ds4_81 d 0
+xs4_81 ds4_81 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_82 ds4_82 d 0
+xs4_82 ds4_82 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_83 ds4_83 d 0
+xs4_83 ds4_83 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_84 ds4_84 d 0
+xs4_84 ds4_84 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_85 ds4_85 d 0
+xs4_85 ds4_85 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_86 ds4_86 d 0
+xs4_86 ds4_86 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_87 ds4_87 d 0
+xs4_87 ds4_87 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_88 ds4_88 d 0
+xs4_88 ds4_88 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_89 ds4_89 d 0
+xs4_89 ds4_89 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_90 ds4_90 d 0
+xs4_90 ds4_90 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_91 ds4_91 d 0
+xs4_91 ds4_91 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_92 ds4_92 d 0
+xs4_92 ds4_92 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_93 ds4_93 d 0
+xs4_93 ds4_93 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_94 ds4_94 d 0
+xs4_94 ds4_94 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_95 ds4_95 d 0
+xs4_95 ds4_95 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_96 ds4_96 d 0
+xs4_96 ds4_96 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_97 ds4_97 d 0
+xs4_97 ds4_97 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_98 ds4_98 d 0
+xs4_98 ds4_98 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+vms4_99 ds4_99 d 0
+xs4_99 ds4_99 g s s sky130_fd_pr__pfet_01v8 w=8 l=0.5
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+dc vg 1.8 0 -0.005
+wrdata mm.txt i(vms0_0) i(vms0_1) i(vms0_2) i(vms0_3) i(vms0_4) i(vms0_5) i(vms0_6) i(vms0_7) i(vms0_8) i(vms0_9) i(vms0_10) i(vms0_11) i(vms0_12) i(vms0_13) i(vms0_14) i(vms0_15) i(vms0_16) i(vms0_17) i(vms0_18) i(vms0_19) i(vms0_20) i(vms0_21) i(vms0_22) i(vms0_23) i(vms0_24) i(vms0_25) i(vms0_26) i(vms0_27) i(vms0_28) i(vms0_29) i(vms0_30) i(vms0_31) i(vms0_32) i(vms0_33) i(vms0_34) i(vms0_35) i(vms0_36) i(vms0_37) i(vms0_38) i(vms0_39) i(vms0_40) i(vms0_41) i(vms0_42) i(vms0_43) i(vms0_44) i(vms0_45) i(vms0_46) i(vms0_47) i(vms0_48) i(vms0_49) i(vms0_50) i(vms0_51) i(vms0_52) i(vms0_53) i(vms0_54) i(vms0_55) i(vms0_56) i(vms0_57) i(vms0_58) i(vms0_59) i(vms0_60) i(vms0_61) i(vms0_62) i(vms0_63) i(vms0_64) i(vms0_65) i(vms0_66) i(vms0_67) i(vms0_68) i(vms0_69) i(vms0_70) i(vms0_71) i(vms0_72) i(vms0_73) i(vms0_74) i(vms0_75) i(vms0_76) i(vms0_77) i(vms0_78) i(vms0_79) i(vms0_80) i(vms0_81) i(vms0_82) i(vms0_83) i(vms0_84) i(vms0_85) i(vms0_86) i(vms0_87) i(vms0_88) i(vms0_89) i(vms0_90) i(vms0_91) i(vms0_92) i(vms0_93) i(vms0_94) i(vms0_95) i(vms0_96) i(vms0_97) i(vms0_98) i(vms0_99) i(vms1_0) i(vms1_1) i(vms1_2) i(vms1_3) i(vms1_4) i(vms1_5) i(vms1_6) i(vms1_7) i(vms1_8) i(vms1_9) i(vms1_10) i(vms1_11) i(vms1_12) i(vms1_13) i(vms1_14) i(vms1_15) i(vms1_16) i(vms1_17) i(vms1_18) i(vms1_19) i(vms1_20) i(vms1_21) i(vms1_22) i(vms1_23) i(vms1_24) i(vms1_25) i(vms1_26) i(vms1_27) i(vms1_28) i(vms1_29) i(vms1_30) i(vms1_31) i(vms1_32) i(vms1_33) i(vms1_34) i(vms1_35) i(vms1_36) i(vms1_37) i(vms1_38) i(vms1_39) i(vms1_40) i(vms1_41) i(vms1_42) i(vms1_43) i(vms1_44) i(vms1_45) i(vms1_46) i(vms1_47) i(vms1_48) i(vms1_49) i(vms1_50) i(vms1_51) i(vms1_52) i(vms1_53) i(vms1_54) i(vms1_55) i(vms1_56) i(vms1_57) i(vms1_58) i(vms1_59) i(vms1_60) i(vms1_61) i(vms1_62) i(vms1_63) i(vms1_64) i(vms1_65) i(vms1_66) i(vms1_67) i(vms1_68) i(vms1_69) i(vms1_70) i(vms1_71) i(vms1_72) i(vms1_73) i(vms1_74) i(vms1_75) i(vms1_76) i(vms1_77) i(vms1_78) i(vms1_79) i(vms1_80) i(vms1_81) i(vms1_82) i(vms1_83) i(vms1_84) i(vms1_85) i(vms1_86) i(vms1_87) i(vms1_88) i(vms1_89) i(vms1_90) i(vms1_91) i(vms1_92) i(vms1_93) i(vms1_94) i(vms1_95) i(vms1_96) i(vms1_97) i(vms1_98) i(vms1_99) i(vms2_0) i(vms2_1) i(vms2_2) i(vms2_3) i(vms2_4) i(vms2_5) i(vms2_6) i(vms2_7) i(vms2_8) i(vms2_9) i(vms2_10) i(vms2_11) i(vms2_12) i(vms2_13) i(vms2_14) i(vms2_15) i(vms2_16) i(vms2_17) i(vms2_18) i(vms2_19) i(vms2_20) i(vms2_21) i(vms2_22) i(vms2_23) i(vms2_24) i(vms2_25) i(vms2_26) i(vms2_27) i(vms2_28) i(vms2_29) i(vms2_30) i(vms2_31) i(vms2_32) i(vms2_33) i(vms2_34) i(vms2_35) i(vms2_36) i(vms2_37) i(vms2_38) i(vms2_39) i(vms2_40) i(vms2_41) i(vms2_42) i(vms2_43) i(vms2_44) i(vms2_45) i(vms2_46) i(vms2_47) i(vms2_48) i(vms2_49) i(vms2_50) i(vms2_51) i(vms2_52) i(vms2_53) i(vms2_54) i(vms2_55) i(vms2_56) i(vms2_57) i(vms2_58) i(vms2_59) i(vms2_60) i(vms2_61) i(vms2_62) i(vms2_63) i(vms2_64) i(vms2_65) i(vms2_66) i(vms2_67) i(vms2_68) i(vms2_69) i(vms2_70) i(vms2_71) i(vms2_72) i(vms2_73) i(vms2_74) i(vms2_75) i(vms2_76) i(vms2_77) i(vms2_78) i(vms2_79) i(vms2_80) i(vms2_81) i(vms2_82) i(vms2_83) i(vms2_84) i(vms2_85) i(vms2_86) i(vms2_87) i(vms2_88) i(vms2_89) i(vms2_90) i(vms2_91) i(vms2_92) i(vms2_93) i(vms2_94) i(vms2_95) i(vms2_96) i(vms2_97) i(vms2_98) i(vms2_99) i(vms3_0) i(vms3_1) i(vms3_2) i(vms3_3) i(vms3_4) i(vms3_5) i(vms3_6) i(vms3_7) i(vms3_8) i(vms3_9) i(vms3_10) i(vms3_11) i(vms3_12) i(vms3_13) i(vms3_14) i(vms3_15) i(vms3_16) i(vms3_17) i(vms3_18) i(vms3_19) i(vms3_20) i(vms3_21) i(vms3_22) i(vms3_23) i(vms3_24) i(vms3_25) i(vms3_26) i(vms3_27) i(vms3_28) i(vms3_29) i(vms3_30) i(vms3_31) i(vms3_32) i(vms3_33) i(vms3_34) i(vms3_35) i(vms3_36) i(vms3_37) i(vms3_38) i(vms3_39) i(vms3_40) i(vms3_41) i(vms3_42) i(vms3_43) i(vms3_44) i(vms3_45) i(vms3_46) i(vms3_47) i(vms3_48) i(vms3_49) i(vms3_50) i(vms3_51) i(vms3_52) i(vms3_53) i(vms3_54) i(vms3_55) i(vms3_56) i(vms3_57) i(vms3_58) i(vms3_59) i(vms3_60) i(vms3_61) i(vms3_62) i(vms3_63) i(vms3_64) i(vms3_65) i(vms3_66) i(vms3_67) i(vms3_68) i(vms3_69) i(vms3_70) i(vms3_71) i(vms3_72) i(vms3_73) i(vms3_74) i(vms3_75) i(vms3_76) i(vms3_77) i(vms3_78) i(vms3_79) i(vms3_80) i(vms3_81) i(vms3_82) i(vms3_83) i(vms3_84) i(vms3_85) i(vms3_86) i(vms3_87) i(vms3_88) i(vms3_89) i(vms3_90) i(vms3_91) i(vms3_92) i(vms3_93) i(vms3_94) i(vms3_95) i(vms3_96) i(vms3_97) i(vms3_98) i(vms3_99) i(vms4_0) i(vms4_1) i(vms4_2) i(vms4_3) i(vms4_4) i(vms4_5) i(vms4_6) i(vms4_7) i(vms4_8) i(vms4_9) i(vms4_10) i(vms4_11) i(vms4_12) i(vms4_13) i(vms4_14) i(vms4_15) i(vms4_16) i(vms4_17) i(vms4_18) i(vms4_19) i(vms4_20) i(vms4_21) i(vms4_22) i(vms4_23) i(vms4_24) i(vms4_25) i(vms4_26) i(vms4_27) i(vms4_28) i(vms4_29) i(vms4_30) i(vms4_31) i(vms4_32) i(vms4_33) i(vms4_34) i(vms4_35) i(vms4_36) i(vms4_37) i(vms4_38) i(vms4_39) i(vms4_40) i(vms4_41) i(vms4_42) i(vms4_43) i(vms4_44) i(vms4_45) i(vms4_46) i(vms4_47) i(vms4_48) i(vms4_49) i(vms4_50) i(vms4_51) i(vms4_52) i(vms4_53) i(vms4_54) i(vms4_55) i(vms4_56) i(vms4_57) i(vms4_58) i(vms4_59) i(vms4_60) i(vms4_61) i(vms4_62) i(vms4_63) i(vms4_64) i(vms4_65) i(vms4_66) i(vms4_67) i(vms4_68) i(vms4_69) i(vms4_70) i(vms4_71) i(vms4_72) i(vms4_73) i(vms4_74) i(vms4_75) i(vms4_76) i(vms4_77) i(vms4_78) i(vms4_79) i(vms4_80) i(vms4_81) i(vms4_82) i(vms4_83) i(vms4_84) i(vms4_85) i(vms4_86) i(vms4_87) i(vms4_88) i(vms4_89) i(vms4_90) i(vms4_91) i(vms4_92) i(vms4_93) i(vms4_94) i(vms4_95) i(vms4_96) i(vms4_97) i(vms4_98) i(vms4_99)
+.endc
+.end

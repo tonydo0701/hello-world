@@ -1,0 +1,22 @@
+* noise p W=4.0 L=0.15
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+vdd s 0 1.8
+vg g 0 dc 0.962991889 ac 1
+vd dm 0 0.9
+vm dm d 0
+xm1 d g s s sky130_fd_pr__pfet_01v8 w=4 l=0.15
+hout out 0 vm 1
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+noise v(out) vg dec 20 1e3 1e11
+setplot noise1
+wrdata noise.txt onoise_spectrum inoise_spectrum
+save @m.xm1.msky130_fd_pr__pfet_01v8[gm] @m.xm1.msky130_fd_pr__pfet_01v8[id]
+op
+wrdata op.txt @m.xm1.msky130_fd_pr__pfet_01v8[gm] @m.xm1.msky130_fd_pr__pfet_01v8[id]
+.endc
+.end

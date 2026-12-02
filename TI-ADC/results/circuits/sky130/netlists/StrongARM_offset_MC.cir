@@ -1,0 +1,77 @@
+* StrongARM offset MC
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt_mm
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+.option seed=1
+.subckt strongarm inp inn clk outp outn vdd
+xm0 tail clk 0 0 sky130_fd_pr__nfet_01v8 w=4 l=0.15
+xm1 x inp tail 0 sky130_fd_pr__nfet_01v8 w=4 l=0.15
+xm2 y inn tail 0 sky130_fd_pr__nfet_01v8 w=4 l=0.15
+xm3 outn outp x 0 sky130_fd_pr__nfet_01v8 w=2 l=0.15
+xm4 outp outn y 0 sky130_fd_pr__nfet_01v8 w=2 l=0.15
+xm5 outn outp vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+xm6 outp outn vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+xm7 outn clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+xm8 outp clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+xm9 x clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+xm10 y clk vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15
+cop outp 0 5e-15
+con outn 0 5e-15
+.ends strongarm
+vsup vdd 0 1.8
+vck clk 0 pulse(0 1.8 5.0000e-10 10p 10p 4.9000e-10 1.0000e-09)
+vd dif 0 pwl(0 -0.030000 1.0500e-09 -0.030000 1.0600e-09 -0.029000 2.0500e-09 -0.029000 2.0600e-09 -0.028000 3.0500e-09 -0.028000 3.0600e-09 -0.027000 4.0500e-09 -0.027000 4.0600e-09 -0.026000 5.0500e-09 -0.026000 5.0600e-09 -0.025000 6.0500e-09 -0.025000 6.0600e-09 -0.024000 7.0500e-09 -0.024000 7.0600e-09 -0.023000 8.0500e-09 -0.023000 8.0600e-09 -0.022000 9.0500e-09 -0.022000 9.0600e-09 -0.021000 1.0050e-08 -0.021000 1.0060e-08 -0.020000 1.1050e-08 -0.020000 1.1060e-08 -0.019000 1.2050e-08 -0.019000 1.2060e-08 -0.018000 1.3050e-08 -0.018000 1.3060e-08 -0.017000 1.4050e-08 -0.017000 1.4060e-08 -0.016000 1.5050e-08 -0.016000 1.5060e-08 -0.015000 1.6050e-08 -0.015000 1.6060e-08 -0.014000 1.7050e-08 -0.014000 1.7060e-08 -0.013000 1.8050e-08 -0.013000 1.8060e-08 -0.012000 1.9050e-08 -0.012000 1.9060e-08 -0.011000 2.0050e-08 -0.011000 2.0060e-08 -0.010000 2.1050e-08 -0.010000 2.1060e-08 -0.009000 2.2050e-08 -0.009000 2.2060e-08 -0.008000 2.3050e-08 -0.008000 2.3060e-08 -0.007000 2.4050e-08 -0.007000 2.4060e-08 -0.006000 2.5050e-08 -0.006000 2.5060e-08 -0.005000 2.6050e-08 -0.005000 2.6060e-08 -0.004000 2.7050e-08 -0.004000 2.7060e-08 -0.003000 2.8050e-08 -0.003000 2.8060e-08 -0.002000 2.9050e-08 -0.002000 2.9060e-08 -0.001000 3.0050e-08 -0.001000 3.0060e-08 0.000000 3.1050e-08 0.000000 3.1060e-08 0.001000 3.2050e-08 0.001000 3.2060e-08 0.002000 3.3050e-08 0.002000 3.3060e-08 0.003000 3.4050e-08 0.003000 3.4060e-08 0.004000 3.5050e-08 0.004000 3.5060e-08 0.005000 3.6050e-08 0.005000 3.6060e-08 0.006000 3.7050e-08 0.006000 3.7060e-08 0.007000 3.8050e-08 0.007000 3.8060e-08 0.008000 3.9050e-08 0.008000 3.9060e-08 0.009000 4.0050e-08 0.009000 4.0060e-08 0.010000 4.1050e-08 0.010000 4.1060e-08 0.011000 4.2050e-08 0.011000 4.2060e-08 0.012000 4.3050e-08 0.012000 4.3060e-08 0.013000 4.4050e-08 0.013000 4.4060e-08 0.014000 4.5050e-08 0.014000 4.5060e-08 0.015000 4.6050e-08 0.015000 4.6060e-08 0.016000 4.7050e-08 0.016000 4.7060e-08 0.017000 4.8050e-08 0.017000 4.8060e-08 0.018000 4.9050e-08 0.018000 4.9060e-08 0.019000 5.0050e-08 0.019000 5.0060e-08 0.020000 5.1050e-08 0.020000 5.1060e-08 0.021000 5.2050e-08 0.021000 5.2060e-08 0.022000 5.3050e-08 0.022000 5.3060e-08 0.023000 5.4050e-08 0.023000 5.4060e-08 0.024000 5.5050e-08 0.024000 5.5060e-08 0.025000 5.6050e-08 0.025000 5.6060e-08 0.026000 5.7050e-08 0.026000 5.7060e-08 0.027000 5.8050e-08 0.027000 5.8060e-08 0.028000 5.9050e-08 0.028000 5.9060e-08 0.029000)
+ep inp 0 dif 0 0.5
+en inn 0 dif 0 -0.5
+vcmp cmp 0 1.0
+ebp ip cmp inp 0 1
+ebn in cmp inn 0 1
+x0 ip in clk op0 on0 vdd strongarm
+x1 ip in clk op1 on1 vdd strongarm
+x2 ip in clk op2 on2 vdd strongarm
+x3 ip in clk op3 on3 vdd strongarm
+x4 ip in clk op4 on4 vdd strongarm
+x5 ip in clk op5 on5 vdd strongarm
+x6 ip in clk op6 on6 vdd strongarm
+x7 ip in clk op7 on7 vdd strongarm
+x8 ip in clk op8 on8 vdd strongarm
+x9 ip in clk op9 on9 vdd strongarm
+x10 ip in clk op10 on10 vdd strongarm
+x11 ip in clk op11 on11 vdd strongarm
+x12 ip in clk op12 on12 vdd strongarm
+x13 ip in clk op13 on13 vdd strongarm
+x14 ip in clk op14 on14 vdd strongarm
+x15 ip in clk op15 on15 vdd strongarm
+x16 ip in clk op16 on16 vdd strongarm
+x17 ip in clk op17 on17 vdd strongarm
+x18 ip in clk op18 on18 vdd strongarm
+x19 ip in clk op19 on19 vdd strongarm
+x20 ip in clk op20 on20 vdd strongarm
+x21 ip in clk op21 on21 vdd strongarm
+x22 ip in clk op22 on22 vdd strongarm
+x23 ip in clk op23 on23 vdd strongarm
+x24 ip in clk op24 on24 vdd strongarm
+x25 ip in clk op25 on25 vdd strongarm
+x26 ip in clk op26 on26 vdd strongarm
+x27 ip in clk op27 on27 vdd strongarm
+x28 ip in clk op28 on28 vdd strongarm
+x29 ip in clk op29 on29 vdd strongarm
+x30 ip in clk op30 on30 vdd strongarm
+x31 ip in clk op31 on31 vdd strongarm
+x32 ip in clk op32 on32 vdd strongarm
+x33 ip in clk op33 on33 vdd strongarm
+x34 ip in clk op34 on34 vdd strongarm
+x35 ip in clk op35 on35 vdd strongarm
+x36 ip in clk op36 on36 vdd strongarm
+x37 ip in clk op37 on37 vdd strongarm
+x38 ip in clk op38 on38 vdd strongarm
+x39 ip in clk op39 on39 vdd strongarm
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 2p 6.0000e-08
+linearize v(op0) v(on0) v(op1) v(on1) v(op2) v(on2) v(op3) v(on3) v(op4) v(on4) v(op5) v(on5) v(op6) v(on6) v(op7) v(on7) v(op8) v(on8) v(op9) v(on9) v(op10) v(on10) v(op11) v(on11) v(op12) v(on12) v(op13) v(on13) v(op14) v(on14) v(op15) v(on15) v(op16) v(on16) v(op17) v(on17) v(op18) v(on18) v(op19) v(on19) v(op20) v(on20) v(op21) v(on21) v(op22) v(on22) v(op23) v(on23) v(op24) v(on24) v(op25) v(on25) v(op26) v(on26) v(op27) v(on27) v(op28) v(on28) v(op29) v(on29) v(op30) v(on30) v(op31) v(on31) v(op32) v(on32) v(op33) v(on33) v(op34) v(on34) v(op35) v(on35) v(op36) v(on36) v(op37) v(on37) v(op38) v(on38) v(op39) v(on39)
+wrdata os.txt v(op0)-v(on0) v(op1)-v(on1) v(op2)-v(on2) v(op3)-v(on3) v(op4)-v(on4) v(op5)-v(on5) v(op6)-v(on6) v(op7)-v(on7) v(op8)-v(on8) v(op9)-v(on9) v(op10)-v(on10) v(op11)-v(on11) v(op12)-v(on12) v(op13)-v(on13) v(op14)-v(on14) v(op15)-v(on15) v(op16)-v(on16) v(op17)-v(on17) v(op18)-v(on18) v(op19)-v(on19) v(op20)-v(on20) v(op21)-v(on21) v(op22)-v(on22) v(op23)-v(on23) v(op24)-v(on24) v(op25)-v(on25) v(op26)-v(on26) v(op27)-v(on27) v(op28)-v(on28) v(op29)-v(on29) v(op30)-v(on30) v(op31)-v(on31) v(op32)-v(on32) v(op33)-v(on33) v(op34)-v(on34) v(op35)-v(on35) v(op36)-v(on36) v(op37)-v(on37) v(op38)-v(on38) v(op39)-v(on39)
+.endc
+.end

@@ -1,0 +1,50 @@
+* switch bootstrap hold tt/27C/1.00VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+vsup vdd 0 1.8
+vck clk 0 pwl(0 1.8 1n 1.8 1.02n 0)
+vh0 a0 0 0.25000
+ch0 h0 0 1e-13
+bbooth0 gh0 0 v = v(clk)/v(vdd) * (v(a0) + v(vdd))
+xswh0 h0 gh0 a0 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh1 a1 0 0.31250
+ch1 h1 0 1e-13
+bbooth1 gh1 0 v = v(clk)/v(vdd) * (v(a1) + v(vdd))
+xswh1 h1 gh1 a1 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh2 a2 0 0.37500
+ch2 h2 0 1e-13
+bbooth2 gh2 0 v = v(clk)/v(vdd) * (v(a2) + v(vdd))
+xswh2 h2 gh2 a2 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh3 a3 0 0.43750
+ch3 h3 0 1e-13
+bbooth3 gh3 0 v = v(clk)/v(vdd) * (v(a3) + v(vdd))
+xswh3 h3 gh3 a3 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh4 a4 0 0.50000
+ch4 h4 0 1e-13
+bbooth4 gh4 0 v = v(clk)/v(vdd) * (v(a4) + v(vdd))
+xswh4 h4 gh4 a4 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh5 a5 0 0.56250
+ch5 h5 0 1e-13
+bbooth5 gh5 0 v = v(clk)/v(vdd) * (v(a5) + v(vdd))
+xswh5 h5 gh5 a5 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh6 a6 0 0.62500
+ch6 h6 0 1e-13
+bbooth6 gh6 0 v = v(clk)/v(vdd) * (v(a6) + v(vdd))
+xswh6 h6 gh6 a6 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh7 a7 0 0.68750
+ch7 h7 0 1e-13
+bbooth7 gh7 0 v = v(clk)/v(vdd) * (v(a7) + v(vdd))
+xswh7 h7 gh7 a7 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+vh8 a8 0 0.75000
+ch8 h8 0 1e-13
+bbooth8 gh8 0 v = v(clk)/v(vdd) * (v(a8) + v(vdd))
+xswh8 h8 gh8 a8 0 sky130_fd_pr__nfet_01v8 w=10 l=0.15
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 1p 1.6n
+wrdata hold.txt v(h0) v(h1) v(h2) v(h3) v(h4) v(h5) v(h6) v(h7) v(h8)
+.endc
+.end

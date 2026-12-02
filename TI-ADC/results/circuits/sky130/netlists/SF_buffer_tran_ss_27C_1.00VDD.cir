@@ -1,0 +1,20 @@
+* SF buffer tran ss/27C/1.00VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" ss
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+vsup vdd 0 1.8
+vm vdd vddm 0
+vb vb 0 1.0
+vin in 0 sin(1.5 0.2 1000000000.0)
+xm1 vddm in out 0 sky130_fd_pr__nfet_01v8 w=20 l=0.15
+xm2 out vb 0 0 sky130_fd_pr__nfet_01v8 w=20 l=0.3
+cl out 0 2e-13
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 1.3672e-11 1.1000e-08 4.0000e-09 3.4180e-12
+linearize v(out)
+wrdata tr.txt v(out)
+.endc
+.end

@@ -204,3 +204,65 @@ The assumed values are listed in RESULTS.md §B.5. All are parameters.
   conversion, clock-tree power.
 - Rank by Walden/Schreier figure of merit, with jitter/skew/BW-mismatch as explicit
   spec outputs.
+
+---
+
+## 8. Device- and block-level characterisation (flow demo on SKY130)
+
+Full results: `results/circuits/sky130/REPORT.md`. Code: `src/ti_adc/circuits/`.
+
+### What this flow does
+
+- **Scripted netlists.** It generates netlists for the building blocks: sampling switch
+  (NMOS / CMOS / ideal bootstrap), FO4 logic, CDAC driver, source-follower buffer and
+  StrongARM comparator. It does **not** assemble the SAR core or the full ADC.
+- **Simulation.** It runs them in ngspice across 11 PVT cases, plus Monte-Carlo
+  mismatch, and extracts the parameters the system model uses.
+- **PDK adapter.** All process-specific details live in one adapter (`pdk.py`):
+  device names, fin/width quantisation, back gate, corner and mismatch library
+  sections.
+
+### Why SKY130 and not your 22FDSOI / 12FinFET PDK
+
+Those PDKs are under NDA and are not available in this environment. SKY130 is an
+open PDK with real foundry corner and mismatch models, so it shows the flow on
+genuine statistics.
+
+- For your PDKs, `gf22fdx_template` and `finfet12_template` are ready.
+- Netlists already emitted with placeholders are in `results/circuits/netlists_*`.
+- Fill in the device and library names, then run
+  `scripts/circuit_characterization.py` where the PDK lives.
+
+### Validation of the flow
+
+| Check | Expected | Extracted |
+|---|---|---|
+| MIM cap mismatch coefficient | 2.8 %·µm (written in the model file) | 2.88 %·µm |
+| MOM unit-cell σ | 0.41 % (model file) | 0.36 % (100 samples) |
+| Comparator offset vs device A_VT | √2·A_VT/√(WL) = 11.4 mV | 10.2 mV (block MC) |
+
+### Key SKY130 numbers and what they imply for the model
+
+| Quantity | Value (TT) | PVT spread / note |
+|---|---|---|
+| A_VT nmos / pmos | 6.3 / 9.4 mV·µm | — |
+| γ (nmos, Lmin) | 1.6 | 1/f corner 250 MHz |
+| MOM unit cap | 4.64 fF, σ 0.36 % | process ±30 %. **6× better matched than the 8-bit need (2.3 %)**, so CDAC size is set by the cell size, not by matching |
+| Bootstrap switch, W = 10 µm, 100 fF | τ = 6.7 ps, HD3 −81 dBc at 1 GHz | 3.8–13 ps. Plain NMOS: HD3 −44 dBc |
+| Charge injection, 10 µm, 100 fF | −30 … −100 mV, signal dependent | needs bottom-plate sampling or a dummy switch |
+| FO4 | 56 ps | 34–97 ps |
+| CDAC driver, 4 µm into 100 fF | τ = 39 ps, 369 fJ | 26–57 ps |
+| StrongARM | τ = 29 ps, 48 fJ/decision, offset σ 10.2 mV | τ 15–47 ps; worst at SS / cold / low VDD |
+| SF buffer, 1.1 mA | BW 6.9 GHz, HD3 −66 dBc | headroom-limited: more current lowers V(out) and HD rises |
+
+- **SAR speed with these numbers:** 160 / 194 / 239 MS/s for 8 / 7 / 6 bit. That is a
+  ~5–6× slower core than the placeholder 22FDSOI preset, as expected for 130 nm.
+- **Comparator offset before calibration:** 2.6 LSB at 8 bit, so calibration must cut
+  it ~17× to meet the 0.15 LSB budget.
+
+### Not covered by ngspice
+
+- **Comparator noise** needs transient-noise or periodic-noise analysis (Spectre
+  trnoise / pnoise).
+- **A real bootstrap circuit, reference buffer and clock-distribution blocks** are the
+  next blocks to script.
