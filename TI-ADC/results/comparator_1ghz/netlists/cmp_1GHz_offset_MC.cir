@@ -1,0 +1,169 @@
+* cmp 1GHz offset MC
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt_mm
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+.option seed=1
+.subckt cmp inp inn clk qp qn vdd vss
+xn0 y outn outp vss sky130_fd_pr__nfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xn1 qp outn vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.15 as=0.205 ad=0.205 ps=1.82 pd=1.82
+xn2 y inn tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.82 ad=0.53 ps=4.82 pd=2.53
+xn3 tail inn y vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn4 y inn tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn5 tail inn y vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.82 ps=2.53 pd=4.82
+xn6 outn outp x vss sky130_fd_pr__nfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xn7 tail clk vss vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.82 ad=0.53 ps=4.82 pd=2.53
+xn8 vss clk tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn9 tail clk vss vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn10 vss clk tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.82 ps=2.53 pd=4.82
+xn11 x inp tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.82 ad=0.53 ps=4.82 pd=2.53
+xn12 tail inp x vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn13 x inp tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn14 tail inp x vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.82 ps=2.53 pd=4.82
+xn15 vss outp qn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.15 as=0.205 ad=0.205 ps=1.82 pd=1.82
+xp16 vdd clk outp vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp17 vdd outn outp vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp18 vdd clk y vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp19 x clk vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp20 outn clk vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp21 outn outp vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp22 vdd outp qn vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15 as=0.41 ad=0.41 ps=2.82 pd=2.82
+xp23 qp outn vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15 as=0.41 ad=0.41 ps=2.82 pd=2.82
+cpg0 vdd vss 1.0534e-14
+cpg1 qp vss 1.9228e-15
+cpg2 outn vss 4.9806e-15
+cpg3 x vss 2.8598e-15
+cpg4 tail vss 5.5729e-15
+cpg5 y vss 2.8598e-15
+cpg6 qn vss 1.9228e-15
+cpg7 inp vss 2.1375e-15
+cpg8 inn vss 2.1375e-15
+cpg9 outp vss 5.0672e-15
+cpg10 clk vss 5.5108e-15
+cpc11 vdd vss 9.3464e-16
+cpc12 vdd qp 1.5452e-16
+cpc13 vdd outn 4.5911e-16
+cpc14 vdd x 6.0700e-17
+cpc15 vdd y 6.0700e-17
+cpc16 vdd qn 1.5452e-16
+cpc17 vdd outp 4.5911e-16
+cpc18 vdd clk 8.3335e-16
+cpc19 vss qp 8.0740e-17
+cpc20 vss outn 2.1243e-16
+cpc21 vss x 1.1240e-17
+cpc22 vss tail 4.0496e-16
+cpc23 vss y 1.1240e-17
+cpc24 vss qn 8.0740e-17
+cpc25 vss inp 6.4485e-17
+cpc26 vss inn 6.4485e-17
+cpc27 vss outp 1.9991e-16
+cpc28 vss clk 1.7977e-15
+cpc29 qp outn 2.7104e-16
+cpc30 qp x 1.1142e-16
+cpc31 qp outp 2.3648e-17
+cpc32 qp clk 8.1857e-17
+cpc33 outn x 2.0619e-16
+cpc34 outn tail 1.7969e-16
+cpc35 outn y 4.7968e-16
+cpc36 outn qn 2.3648e-17
+cpc37 outn inp 4.0746e-17
+cpc38 outn inn 2.2481e-17
+cpc39 outn outp 1.5732e-15
+cpc40 outn clk 9.0171e-17
+cpc41 x tail 3.8452e-16
+cpc42 x inp 5.3958e-16
+cpc43 x outp 4.7968e-16
+cpc44 x clk 5.8800e-17
+cpc45 tail y 3.8452e-16
+cpc46 tail inp 6.8925e-16
+cpc47 tail inn 6.8925e-16
+cpc48 tail outp 1.7196e-16
+cpc49 tail clk 6.5547e-16
+cpc50 y qn 1.1142e-16
+cpc51 y inn 5.3958e-16
+cpc52 y outp 2.0619e-16
+cpc53 y clk 5.8800e-17
+cpc54 qn outp 2.7104e-16
+cpc55 qn clk 8.1857e-17
+cpc56 inp outp 2.2481e-17
+cpc57 inp clk 1.3048e-16
+cpc58 inn outp 4.0746e-17
+cpc59 inn clk 1.3048e-16
+cpc60 outp clk 8.2195e-17
+.ends cmp
+vsup vdd 0 1.8
+vck clk 0 pulse(0 1.8 5.0000e-10 2.000e-11 2.000e-11 4.8000e-10 1.0000e-09)
+vd dif 0 pwl(0 -0.040000 1.1000e-09 -0.040000 1.1100e-09 -0.039000 2.1000e-09 -0.039000 2.1100e-09 -0.038000 3.1000e-09 -0.038000 3.1100e-09 -0.037000 4.1000e-09 -0.037000 4.1100e-09 -0.036000 5.1000e-09 -0.036000 5.1100e-09 -0.035000 6.1000e-09 -0.035000 6.1100e-09 -0.034000 7.1000e-09 -0.034000 7.1100e-09 -0.033000 8.1000e-09 -0.033000 8.1100e-09 -0.032000 9.1000e-09 -0.032000 9.1100e-09 -0.031000 1.0100e-08 -0.031000 1.0110e-08 -0.030000 1.1100e-08 -0.030000 1.1110e-08 -0.029000 1.2100e-08 -0.029000 1.2110e-08 -0.028000 1.3100e-08 -0.028000 1.3110e-08 -0.027000 1.4100e-08 -0.027000 1.4110e-08 -0.026000 1.5100e-08 -0.026000 1.5110e-08 -0.025000 1.6100e-08 -0.025000 1.6110e-08 -0.024000 1.7100e-08 -0.024000 1.7110e-08 -0.023000 1.8100e-08 -0.023000 1.8110e-08 -0.022000 1.9100e-08 -0.022000 1.9110e-08 -0.021000 2.0100e-08 -0.021000 2.0110e-08 -0.020000 2.1100e-08 -0.020000 2.1110e-08 -0.019000 2.2100e-08 -0.019000 2.2110e-08 -0.018000 2.3100e-08 -0.018000 2.3110e-08 -0.017000 2.4100e-08 -0.017000 2.4110e-08 -0.016000 2.5100e-08 -0.016000 2.5110e-08 -0.015000 2.6100e-08 -0.015000 2.6110e-08 -0.014000 2.7100e-08 -0.014000 2.7110e-08 -0.013000 2.8100e-08 -0.013000 2.8110e-08 -0.012000 2.9100e-08 -0.012000 2.9110e-08 -0.011000 3.0100e-08 -0.011000 3.0110e-08 -0.010000 3.1100e-08 -0.010000 3.1110e-08 -0.009000 3.2100e-08 -0.009000 3.2110e-08 -0.008000 3.3100e-08 -0.008000 3.3110e-08 -0.007000 3.4100e-08 -0.007000 3.4110e-08 -0.006000 3.5100e-08 -0.006000 3.5110e-08 -0.005000 3.6100e-08 -0.005000 3.6110e-08 -0.004000 3.7100e-08 -0.004000 3.7110e-08 -0.003000 3.8100e-08 -0.003000 3.8110e-08 -0.002000 3.9100e-08 -0.002000 3.9110e-08 -0.001000 4.0100e-08 -0.001000 4.0110e-08 0.000000 4.1100e-08 0.000000 4.1110e-08 0.001000 4.2100e-08 0.001000 4.2110e-08 0.002000 4.3100e-08 0.002000 4.3110e-08 0.003000 4.4100e-08 0.003000 4.4110e-08 0.004000 4.5100e-08 0.004000 4.5110e-08 0.005000 4.6100e-08 0.005000 4.6110e-08 0.006000 4.7100e-08 0.006000 4.7110e-08 0.007000 4.8100e-08 0.007000 4.8110e-08 0.008000 4.9100e-08 0.008000 4.9110e-08 0.009000 5.0100e-08 0.009000 5.0110e-08 0.010000 5.1100e-08 0.010000 5.1110e-08 0.011000 5.2100e-08 0.011000 5.2110e-08 0.012000 5.3100e-08 0.012000 5.3110e-08 0.013000 5.4100e-08 0.013000 5.4110e-08 0.014000 5.5100e-08 0.014000 5.5110e-08 0.015000 5.6100e-08 0.015000 5.6110e-08 0.016000 5.7100e-08 0.016000 5.7110e-08 0.017000 5.8100e-08 0.017000 5.8110e-08 0.018000 5.9100e-08 0.018000 5.9110e-08 0.019000 6.0100e-08 0.019000 6.0110e-08 0.020000 6.1100e-08 0.020000 6.1110e-08 0.021000 6.2100e-08 0.021000 6.2110e-08 0.022000 6.3100e-08 0.022000 6.3110e-08 0.023000 6.4100e-08 0.023000 6.4110e-08 0.024000 6.5100e-08 0.024000 6.5110e-08 0.025000 6.6100e-08 0.025000 6.6110e-08 0.026000 6.7100e-08 0.026000 6.7110e-08 0.027000 6.8100e-08 0.027000 6.8110e-08 0.028000 6.9100e-08 0.028000 6.9110e-08 0.029000 7.0100e-08 0.029000 7.0110e-08 0.030000 7.1100e-08 0.030000 7.1110e-08 0.031000 7.2100e-08 0.031000 7.2110e-08 0.032000 7.3100e-08 0.032000 7.3110e-08 0.033000 7.4100e-08 0.033000 7.4110e-08 0.034000 7.5100e-08 0.034000 7.5110e-08 0.035000 7.6100e-08 0.035000 7.6110e-08 0.036000 7.7100e-08 0.036000 7.7110e-08 0.037000 7.8100e-08 0.037000 7.8110e-08 0.038000 7.9100e-08 0.038000 7.9110e-08 0.039000)
+ep sp 0 dif 0 0.5
+en sn 0 dif 0 -0.5
+vc cm 0 1.0
+ebp inp cm sp 0 1
+ebn inn cm sn 0 1
+x0 inp inn clk qp0 qn0 vdd 0 cmp
+x1 inp inn clk qp1 qn1 vdd 0 cmp
+x2 inp inn clk qp2 qn2 vdd 0 cmp
+x3 inp inn clk qp3 qn3 vdd 0 cmp
+x4 inp inn clk qp4 qn4 vdd 0 cmp
+x5 inp inn clk qp5 qn5 vdd 0 cmp
+x6 inp inn clk qp6 qn6 vdd 0 cmp
+x7 inp inn clk qp7 qn7 vdd 0 cmp
+x8 inp inn clk qp8 qn8 vdd 0 cmp
+x9 inp inn clk qp9 qn9 vdd 0 cmp
+x10 inp inn clk qp10 qn10 vdd 0 cmp
+x11 inp inn clk qp11 qn11 vdd 0 cmp
+x12 inp inn clk qp12 qn12 vdd 0 cmp
+x13 inp inn clk qp13 qn13 vdd 0 cmp
+x14 inp inn clk qp14 qn14 vdd 0 cmp
+x15 inp inn clk qp15 qn15 vdd 0 cmp
+x16 inp inn clk qp16 qn16 vdd 0 cmp
+x17 inp inn clk qp17 qn17 vdd 0 cmp
+x18 inp inn clk qp18 qn18 vdd 0 cmp
+x19 inp inn clk qp19 qn19 vdd 0 cmp
+x20 inp inn clk qp20 qn20 vdd 0 cmp
+x21 inp inn clk qp21 qn21 vdd 0 cmp
+x22 inp inn clk qp22 qn22 vdd 0 cmp
+x23 inp inn clk qp23 qn23 vdd 0 cmp
+x24 inp inn clk qp24 qn24 vdd 0 cmp
+x25 inp inn clk qp25 qn25 vdd 0 cmp
+x26 inp inn clk qp26 qn26 vdd 0 cmp
+x27 inp inn clk qp27 qn27 vdd 0 cmp
+x28 inp inn clk qp28 qn28 vdd 0 cmp
+x29 inp inn clk qp29 qn29 vdd 0 cmp
+x30 inp inn clk qp30 qn30 vdd 0 cmp
+x31 inp inn clk qp31 qn31 vdd 0 cmp
+x32 inp inn clk qp32 qn32 vdd 0 cmp
+x33 inp inn clk qp33 qn33 vdd 0 cmp
+x34 inp inn clk qp34 qn34 vdd 0 cmp
+x35 inp inn clk qp35 qn35 vdd 0 cmp
+x36 inp inn clk qp36 qn36 vdd 0 cmp
+x37 inp inn clk qp37 qn37 vdd 0 cmp
+x38 inp inn clk qp38 qn38 vdd 0 cmp
+x39 inp inn clk qp39 qn39 vdd 0 cmp
+x40 inp inn clk qp40 qn40 vdd 0 cmp
+x41 inp inn clk qp41 qn41 vdd 0 cmp
+x42 inp inn clk qp42 qn42 vdd 0 cmp
+x43 inp inn clk qp43 qn43 vdd 0 cmp
+x44 inp inn clk qp44 qn44 vdd 0 cmp
+x45 inp inn clk qp45 qn45 vdd 0 cmp
+x46 inp inn clk qp46 qn46 vdd 0 cmp
+x47 inp inn clk qp47 qn47 vdd 0 cmp
+x48 inp inn clk qp48 qn48 vdd 0 cmp
+x49 inp inn clk qp49 qn49 vdd 0 cmp
+x50 inp inn clk qp50 qn50 vdd 0 cmp
+x51 inp inn clk qp51 qn51 vdd 0 cmp
+x52 inp inn clk qp52 qn52 vdd 0 cmp
+x53 inp inn clk qp53 qn53 vdd 0 cmp
+x54 inp inn clk qp54 qn54 vdd 0 cmp
+x55 inp inn clk qp55 qn55 vdd 0 cmp
+x56 inp inn clk qp56 qn56 vdd 0 cmp
+x57 inp inn clk qp57 qn57 vdd 0 cmp
+x58 inp inn clk qp58 qn58 vdd 0 cmp
+x59 inp inn clk qp59 qn59 vdd 0 cmp
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 2p 8.0000e-08
+linearize v(qp0) v(qp1) v(qp2) v(qp3) v(qp4) v(qp5) v(qp6) v(qp7) v(qp8) v(qp9) v(qp10) v(qp11) v(qp12) v(qp13) v(qp14) v(qp15) v(qp16) v(qp17) v(qp18) v(qp19) v(qp20) v(qp21) v(qp22) v(qp23) v(qp24) v(qp25) v(qp26) v(qp27) v(qp28) v(qp29) v(qp30) v(qp31) v(qp32) v(qp33) v(qp34) v(qp35) v(qp36) v(qp37) v(qp38) v(qp39) v(qp40) v(qp41) v(qp42) v(qp43) v(qp44) v(qp45) v(qp46) v(qp47) v(qp48) v(qp49) v(qp50) v(qp51) v(qp52) v(qp53) v(qp54) v(qp55) v(qp56) v(qp57) v(qp58) v(qp59)
+wrdata o.txt v(qp0) v(qp1) v(qp2) v(qp3) v(qp4) v(qp5) v(qp6) v(qp7) v(qp8) v(qp9) v(qp10) v(qp11) v(qp12) v(qp13) v(qp14) v(qp15) v(qp16) v(qp17) v(qp18) v(qp19) v(qp20) v(qp21) v(qp22) v(qp23) v(qp24) v(qp25) v(qp26) v(qp27) v(qp28) v(qp29) v(qp30) v(qp31) v(qp32) v(qp33) v(qp34) v(qp35) v(qp36) v(qp37) v(qp38) v(qp39) v(qp40) v(qp41) v(qp42) v(qp43) v(qp44) v(qp45) v(qp46) v(qp47) v(qp48) v(qp49) v(qp50) v(qp51) v(qp52) v(qp53) v(qp54) v(qp55) v(qp56) v(qp57) v(qp58) v(qp59)
+.endc
+.end

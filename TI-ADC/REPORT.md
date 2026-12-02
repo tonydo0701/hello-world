@@ -266,3 +266,52 @@ genuine statistics.
   trnoise / pnoise).
 - **A real bootstrap circuit, reference buffer and clock-distribution blocks** are the
   next blocks to script.
+
+---
+
+## 9. Comparator block at 1 GHz: schematic → layout → post-layout (SKY130)
+
+Full results: `results/comparator_1ghz/REPORT.md` (GDS, layout images, waveforms, MC, PVT).
+
+**Flow:**
+1. Scripted StrongARM + output inverters.
+2. 1 GHz testbenches: power, delay versus input, regeneration τ, systematic and Monte-Carlo
+   offset, kickback, reset completeness, 12 PVT cases.
+3. Python-generated SKY130 GDS.
+4. DRC on a 28-rule subset.
+5. KLayout extraction and LVS.
+6. PEX: layout-exact junction areas plus estimated wire C.
+7. Post-layout re-simulation of the same testbenches.
+
+### Final design at TT, 27 °C, 1.8 V, 1 GHz
+
+Final design: tail/input 8 µm, latch 4 µm, reset 4 µm, layout v3, 33 × 11 µm.
+
+| | schematic | post-layout |
+|---|---|---|
+| power / energy | 243 µW / 243 fJ | 383 µW / 383 fJ |
+| delay @ 10 mV / 1 mV / 0.1 mV | 129 / 162 / 200 ps | 248 / 307 / 369 ps |
+| regeneration τ | 16.6 ps | 26.4 ps |
+| offset σ (60 MC) / systematic | 6.1 mV / 0.0 mV | 6.6 mV / −0.12 mV |
+| kickback (200 Ω source) | 79 mV | 62 mV |
+| PVT pass (12 cases, ≥1 mV within 500 ps) | 11/12 | 10/12 (fails SS / 1.62 V at −40 °C and 125 °C) |
+
+### What layout and post-layout simulation found
+
+1. **Asymmetric routing → 3.4 mV systematic offset.** The single-row layout (v1) produced it;
+   the mirror-symmetric layout with split differential tracks and a centre crossover (v2)
+   cut it to ≈0.1–0.2 mV.
+2. **Parasitics roughly double delay and power.** At the base sizing, delay goes from 176 to
+   about 380–400 ps at 1 mV. About ¼ of this is junction capacitance, which the schematic
+   leaves at zero by default; the rest is wiring.
+   - Putting switching nets on the tracks nearest the devices (v3) cut outp's wire C from
+     5.4 to 3.8 fF.
+   - A stronger sizing then restored enough margin for 1 GHz.
+3. **Post-layout hysteresis at SF.** There was 1–2 mV of decision memory: x and y were still
+   0.49 mV apart at the next evaluation edge, because the reset devices were undersized for
+   the extracted capacitance. Doubling them to 4 µm (+19 % power) removed it (0.06 mV).
+4. **1 GHz is marginal in SKY130.** At SS and 1.62 V the decision takes more than the 500 ps
+   evaluation phase. Closing that needs a faster process (the 22FDSOI/12FinFET target) or a
+   compact layout with shared diffusions.
+5. **Kickback is large: 60–80 mV on a 200 Ω source.** The sampling network in front of the
+   comparator must absorb it, or a pre-amplifier is needed.

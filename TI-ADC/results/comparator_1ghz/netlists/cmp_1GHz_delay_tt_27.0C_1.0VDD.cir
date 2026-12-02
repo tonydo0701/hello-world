@@ -1,0 +1,167 @@
+* cmp 1GHz delay tt 27.0C 1.0VDD
+.lib "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/sky130.lib.spice" tt
+.include "/tmp/claude-0/-home-user-hello-world/e5879388-c1b8-51a7-937b-fe5edb744e91/scratchpad/pdk_sky130/sky130_fd_pr/models/capacitors/sky130_fd_pr__model__cap_vpp.model.spice"
+.temp 27
+.subckt cmp inp inn clk qp qn vdd vss
+xn0 y outn outp vss sky130_fd_pr__nfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xn1 qp outn vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.15 as=0.205 ad=0.205 ps=1.82 pd=1.82
+xn2 y inn tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.82 ad=0.53 ps=4.82 pd=2.53
+xn3 tail inn y vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn4 y inn tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn5 tail inn y vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.82 ps=2.53 pd=4.82
+xn6 outn outp x vss sky130_fd_pr__nfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xn7 tail clk vss vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.82 ad=0.53 ps=4.82 pd=2.53
+xn8 vss clk tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn9 tail clk vss vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn10 vss clk tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.82 ps=2.53 pd=4.82
+xn11 x inp tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.82 ad=0.53 ps=4.82 pd=2.53
+xn12 tail inp x vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn13 x inp tail vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.53 ps=2.53 pd=2.53
+xn14 tail inp x vss sky130_fd_pr__nfet_01v8 w=2 l=0.15 as=0.53 ad=0.82 ps=2.53 pd=4.82
+xn15 vss outp qn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.15 as=0.205 ad=0.205 ps=1.82 pd=1.82
+xp16 vdd clk outp vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp17 vdd outn outp vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp18 vdd clk y vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp19 x clk vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp20 outn clk vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp21 outn outp vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.15 as=1.64 ad=1.64 ps=8.82 pd=8.82
+xp22 vdd outp qn vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15 as=0.41 ad=0.41 ps=2.82 pd=2.82
+xp23 qp outn vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.15 as=0.41 ad=0.41 ps=2.82 pd=2.82
+cpg0 vdd vss 1.0534e-14
+cpg1 qp vss 1.9228e-15
+cpg2 outn vss 4.9806e-15
+cpg3 x vss 2.8598e-15
+cpg4 tail vss 5.5729e-15
+cpg5 y vss 2.8598e-15
+cpg6 qn vss 1.9228e-15
+cpg7 inp vss 2.1375e-15
+cpg8 inn vss 2.1375e-15
+cpg9 outp vss 5.0672e-15
+cpg10 clk vss 5.5108e-15
+cpc11 vdd vss 9.3464e-16
+cpc12 vdd qp 1.5452e-16
+cpc13 vdd outn 4.5911e-16
+cpc14 vdd x 6.0700e-17
+cpc15 vdd y 6.0700e-17
+cpc16 vdd qn 1.5452e-16
+cpc17 vdd outp 4.5911e-16
+cpc18 vdd clk 8.3335e-16
+cpc19 vss qp 8.0740e-17
+cpc20 vss outn 2.1243e-16
+cpc21 vss x 1.1240e-17
+cpc22 vss tail 4.0496e-16
+cpc23 vss y 1.1240e-17
+cpc24 vss qn 8.0740e-17
+cpc25 vss inp 6.4485e-17
+cpc26 vss inn 6.4485e-17
+cpc27 vss outp 1.9991e-16
+cpc28 vss clk 1.7977e-15
+cpc29 qp outn 2.7104e-16
+cpc30 qp x 1.1142e-16
+cpc31 qp outp 2.3648e-17
+cpc32 qp clk 8.1857e-17
+cpc33 outn x 2.0619e-16
+cpc34 outn tail 1.7969e-16
+cpc35 outn y 4.7968e-16
+cpc36 outn qn 2.3648e-17
+cpc37 outn inp 4.0746e-17
+cpc38 outn inn 2.2481e-17
+cpc39 outn outp 1.5732e-15
+cpc40 outn clk 9.0171e-17
+cpc41 x tail 3.8452e-16
+cpc42 x inp 5.3958e-16
+cpc43 x outp 4.7968e-16
+cpc44 x clk 5.8800e-17
+cpc45 tail y 3.8452e-16
+cpc46 tail inp 6.8925e-16
+cpc47 tail inn 6.8925e-16
+cpc48 tail outp 1.7196e-16
+cpc49 tail clk 6.5547e-16
+cpc50 y qn 1.1142e-16
+cpc51 y inn 5.3958e-16
+cpc52 y outp 2.0619e-16
+cpc53 y clk 5.8800e-17
+cpc54 qn outp 2.7104e-16
+cpc55 qn clk 8.1857e-17
+cpc56 inp outp 2.2481e-17
+cpc57 inp clk 1.3048e-16
+cpc58 inn outp 4.0746e-17
+cpc59 inn clk 1.3048e-16
+cpc60 outp clk 8.2195e-17
+.ends cmp
+vsup vdd 0 1.8
+vck clk 0 pulse(0 1.8 5.0000e-10 2.000e-11 2.000e-11 4.8000e-10 1.0000e-09)
+vp0 p0 0 0.99994250
+vn0 m0 0 1.00005750
+x0 p0 m0 clk qp0 qn0 vdd 0 cmp
+cl0 qp0 0 5e-15
+cm0 qn0 0 5e-15
+vp1 p1 0 0.99994827
+vn1 m1 0 1.00005173
+x1 p1 m1 clk qp1 qn1 vdd 0 cmp
+cl1 qp1 0 5e-15
+cm1 qn1 0 5e-15
+vp2 p2 0 0.99996071
+vn2 m2 0 1.00003929
+x2 p2 m2 clk qp2 qn2 vdd 0 cmp
+cl2 qp2 0 5e-15
+cm2 qn2 0 5e-15
+vp3 p3 0 0.99998750
+vn3 m3 0 1.00001250
+x3 p3 m3 clk qp3 qn3 vdd 0 cmp
+cl3 qp3 0 5e-15
+cm3 qn3 0 5e-15
+vp4 p4 0 1.00004522
+vn4 m4 0 0.99995478
+x4 p4 m4 clk qp4 qn4 vdd 0 cmp
+cl4 qp4 0 5e-15
+cm4 qn4 0 5e-15
+vp5 p5 0 1.00016958
+vn5 m5 0 0.99983042
+x5 p5 m5 clk qp5 qn5 vdd 0 cmp
+cl5 qp5 0 5e-15
+cm5 qn5 0 5e-15
+vp6 p6 0 1.00043750
+vn6 m6 0 0.99956250
+x6 p6 m6 clk qp6 qn6 vdd 0 cmp
+cl6 qp6 0 5e-15
+cm6 qn6 0 5e-15
+vp7 p7 0 1.00101472
+vn7 m7 0 0.99898528
+x7 p7 m7 clk qp7 qn7 vdd 0 cmp
+cl7 qp7 0 5e-15
+cm7 qn7 0 5e-15
+vp8 p8 0 1.00225829
+vn8 m8 0 0.99774171
+x8 p8 m8 clk qp8 qn8 vdd 0 cmp
+cl8 qp8 0 5e-15
+cm8 qn8 0 5e-15
+vp9 p9 0 1.00493750
+vn9 m9 0 0.99506250
+x9 p9 m9 clk qp9 qn9 vdd 0 cmp
+cl9 qp9 0 5e-15
+cm9 qn9 0 5e-15
+vp10 p10 0 1.01070967
+vn10 m10 0 0.98929033
+x10 p10 m10 clk qp10 qn10 vdd 0 cmp
+cl10 qp10 0 5e-15
+cm10 qn10 0 5e-15
+vp11 p11 0 1.02314544
+vn11 m11 0 0.97685456
+x11 p11 m11 clk qp11 qn11 vdd 0 cmp
+cl11 qp11 0 5e-15
+cm11 qn11 0 5e-15
+vp12 p12 0 1.04993750
+vn12 m12 0 0.95006250
+x12 p12 m12 clk qp12 qn12 vdd 0 cmp
+cl12 qp12 0 5e-15
+cm12 qn12 0 5e-15
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 0.5p 2.0000e-09
+linearize v(qp0) v(qn0) v(qp1) v(qn1) v(qp2) v(qn2) v(qp3) v(qn3) v(qp4) v(qn4) v(qp5) v(qn5) v(qp6) v(qn6) v(qp7) v(qn7) v(qp8) v(qn8) v(qp9) v(qn9) v(qp10) v(qn10) v(qp11) v(qn11) v(qp12) v(qn12)
+wrdata d.txt v(qp0) v(qp1) v(qp2) v(qp3) v(qp4) v(qp5) v(qp6) v(qp7) v(qp8) v(qp9) v(qp10) v(qp11) v(qp12) v(qn0) v(qn1) v(qn2) v(qn3) v(qn4) v(qn5) v(qn6) v(qn7) v(qn8) v(qn9) v(qn10) v(qn11) v(qn12)
+.endc
+.end
