@@ -1,4 +1,4 @@
-"""hello_app: a tiny greeting package."""
+"""ti_adc: the TI-ADC package."""
 
 __version__ = "0.1.0"
 

@@ -1,6 +1,6 @@
 import unittest
 
-from hello_app import greet
+from ti_adc import greet
 
 
 class GreetTests(unittest.TestCase):

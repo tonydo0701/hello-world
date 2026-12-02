@@ -4,4 +4,4 @@ this is the first change
 
 ## Sub-projects
 
-- [`hello-app/`](hello-app/) — a small Python command-line greeter
+- [`TI-ADC/`](TI-ADC/) — the TI-ADC Python sub-project
