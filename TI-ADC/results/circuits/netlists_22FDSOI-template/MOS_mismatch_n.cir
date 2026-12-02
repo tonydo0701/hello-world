@@ -1,0 +1,22 @@
+* MOS mismatch n
+.lib "<MODEL_LIB_PATH>" <TT_SECTION><MISMATCH_SUFFIX_OR_SECTION>
+.temp 27
+.option seed=1
+vg g 0 0
+vd d 0 0.4
+vms0_0 d ds0_0 0
+xs0_0 ds0_0 g 0 0 0 <NFET_SLVT_MODEL> w=1 l=0.04
+vms0_1 d ds0_1 0
+xs0_1 ds0_1 g 0 0 0 <NFET_SLVT_MODEL> w=1 l=0.04
+vms0_2 d ds0_2 0
+xs0_2 ds0_2 g 0 0 0 <NFET_SLVT_MODEL> w=1 l=0.04
+vms0_3 d ds0_3 0
+xs0_3 ds0_3 g 0 0 0 <NFET_SLVT_MODEL> w=1 l=0.04
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+dc vg 0 0.8 0.005
+wrdata mm.txt i(vms0_0) i(vms0_1) i(vms0_2) i(vms0_3)
+.endc
+.end

@@ -1,0 +1,14 @@
+* gm/Id n W=1 L=0.04 tt 27.0C
+.lib "<MODEL_LIB_PATH>" <TT_SECTION>
+.temp 27
+vg g 0 0
+vd d 0 0.4
+xm1 d g 0 0 0 <NFET_SLVT_MODEL> w=1 l=0.04
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+dc vg 0 0.8 0.01
+wrdata gmid.txt i(vd)
+.endc
+.end

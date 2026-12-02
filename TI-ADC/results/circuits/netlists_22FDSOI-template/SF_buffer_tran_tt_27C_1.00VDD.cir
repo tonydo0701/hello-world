@@ -1,0 +1,19 @@
+* SF buffer tran tt/27C/1.00VDD
+.lib "<MODEL_LIB_PATH>" <TT_SECTION>
+.temp 27
+vsup vdd 0 0.8
+vm vdd vddm 0
+vb vb 0 0.5
+vin in 0 sin(0.6 0.1 1000000000.0)
+xm1 vddm in out 0 0 <NFET_SLVT_MODEL> w=4 l=0.02
+xm2 out vb 0 0 0 <NFET_SLVT_MODEL> w=2 l=0.3
+cl out 0 2e-13
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 1.3672e-11 1.1000e-08 4.0000e-09 3.4180e-12
+linearize v(out)
+wrdata tr.txt v(out)
+.endc
+.end

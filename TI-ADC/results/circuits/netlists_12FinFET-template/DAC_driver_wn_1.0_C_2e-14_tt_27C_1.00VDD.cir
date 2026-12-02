@@ -1,0 +1,20 @@
+* DAC driver wn=1.0 C=2e-14 tt/27C/1.00VDD
+.lib "<MODEL_LIB_PATH>" <TT_SECTION>
+.temp 27
+vsup vdd 0 0.8
+vm vdd vddm 0
+vin a 0 pwl(0 0 100p 0 120p 0.8)
+xnpre b a 0 0 <NFET_LVT_MODEL> nfin=5 l=0.014
+xppre b a vddm vddm <PFET_LVT_MODEL> nfin=10 l=0.014
+xndrv y b 0 0 <NFET_LVT_MODEL> nfin=21 l=0.014
+xpdrv y b vddm vddm <PFET_LVT_MODEL> nfin=42 l=0.014
+cl y 0 2e-14
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 0.2p 1.9000e-09
+linearize v(b) v(y) i(vm)
+wrdata drv.txt v(b) v(y) i(vm)
+.endc
+.end

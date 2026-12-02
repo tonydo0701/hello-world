@@ -1,0 +1,23 @@
+* SF buffer AC/noise tt/27C/1.00VDD
+.lib "<MODEL_LIB_PATH>" <TT_SECTION>
+.temp 27
+vsup vdd 0 0.8
+vm vdd vddm 0
+vb vb 0 0.5
+vin in 0 dc 0.6 ac 1
+xm1 vddm in out 0 0 <NFET_SLVT_MODEL> w=4 l=0.02
+xm2 out vb 0 0 0 <NFET_SLVT_MODEL> w=2 l=0.3
+cl out 0 2e-13
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+op
+wrdata op.txt v(out) i(vm)
+ac dec 40 1e6 1e12
+wrdata ac.txt vm(out)
+noise v(out) vin dec 20 1e6 1e12
+setplot noise1
+wrdata nz.txt onoise_spectrum
+.endc
+.end

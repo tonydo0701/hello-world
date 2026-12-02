@@ -1,0 +1,25 @@
+* cap mismatch mom
+.lib "<MODEL_LIB_PATH>" <TT_SECTION><MISMATCH_SUFFIX_OR_SECTION>
+.temp 27
+.option seed=1
+vac a 0 dc 0 ac 1
+vmc0_0 a nc0_0 0
+xc0_0 nc0_0 0 <MOM_CAP_MODEL> w=1 l=1
+vmc0_1 a nc0_1 0
+xc0_1 nc0_1 0 <MOM_CAP_MODEL> w=1 l=1
+vmc0_2 a nc0_2 0
+xc0_2 nc0_2 0 <MOM_CAP_MODEL> w=1 l=1
+vmc0_3 a nc0_3 0
+xc0_3 nc0_3 0 <MOM_CAP_MODEL> w=1 l=1
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+ac lin 1 100000000.0 100000000.0
+let kc0_0 = imag(i(vmc0_0))/(2*pi*100000000.0)
+let kc0_1 = imag(i(vmc0_1))/(2*pi*100000000.0)
+let kc0_2 = imag(i(vmc0_2))/(2*pi*100000000.0)
+let kc0_3 = imag(i(vmc0_3))/(2*pi*100000000.0)
+wrdata cap0.txt kc0_0 kc0_1 kc0_2 kc0_3
+.endc
+.end

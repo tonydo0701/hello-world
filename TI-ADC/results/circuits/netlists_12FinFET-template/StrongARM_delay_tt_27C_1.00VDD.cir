@@ -1,0 +1,69 @@
+* StrongARM delay tt/27C/1.00VDD
+.lib "<MODEL_LIB_PATH>" <TT_SECTION>
+.temp 27
+.subckt strongarm inp inn clk outp outn vdd
+xm0 tail clk 0 0 <NFET_LVT_MODEL> nfin=21 l=0.014
+xm1 x inp tail 0 <NFET_LVT_MODEL> nfin=21 l=0.014
+xm2 y inn tail 0 <NFET_LVT_MODEL> nfin=21 l=0.014
+xm3 outn outp x 0 <NFET_LVT_MODEL> nfin=10 l=0.014
+xm4 outp outn y 0 <NFET_LVT_MODEL> nfin=10 l=0.014
+xm5 outn outp vdd vdd <PFET_LVT_MODEL> nfin=10 l=0.014
+xm6 outp outn vdd vdd <PFET_LVT_MODEL> nfin=10 l=0.014
+xm7 outn clk vdd vdd <PFET_LVT_MODEL> nfin=6 l=0.014
+xm8 outp clk vdd vdd <PFET_LVT_MODEL> nfin=6 l=0.014
+xm9 x clk vdd vdd <PFET_LVT_MODEL> nfin=6 l=0.014
+xm10 y clk vdd vdd <PFET_LVT_MODEL> nfin=6 l=0.014
+cop outp 0 5e-15
+con outn 0 5e-15
+.ends strongarm
+vsup vdd 0 0.8
+vm vdd vddm 0
+vck clk 0 pwl(0 0 2e-10 0 2.1e-10 0.8)
+vp0 p0 0 0.4500050
+vn0 m0 0 0.4499950
+x0 p0 m0 clk op0 on0 vddm strongarm
+vp1 p1 0 0.4500108
+vn1 m1 0 0.4499892
+x1 p1 m1 clk op1 on1 vddm strongarm
+vp2 p2 0 0.4500232
+vn2 m2 0 0.4499768
+x2 p2 m2 clk op2 on2 vddm strongarm
+vp3 p3 0 0.4500500
+vn3 m3 0 0.4499500
+x3 p3 m3 clk op3 on3 vddm strongarm
+vp4 p4 0 0.4501077
+vn4 m4 0 0.4498923
+x4 p4 m4 clk op4 on4 vddm strongarm
+vp5 p5 0 0.4502321
+vn5 m5 0 0.4497679
+x5 p5 m5 clk op5 on5 vddm strongarm
+vp6 p6 0 0.4505000
+vn6 m6 0 0.4495000
+x6 p6 m6 clk op6 on6 vddm strongarm
+vp7 p7 0 0.4510772
+vn7 m7 0 0.4489228
+x7 p7 m7 clk op7 on7 vddm strongarm
+vp8 p8 0 0.4523208
+vn8 m8 0 0.4476792
+x8 p8 m8 clk op8 on8 vddm strongarm
+vp9 p9 0 0.4550000
+vn9 m9 0 0.4450000
+x9 p9 m9 clk op9 on9 vddm strongarm
+vp10 p10 0 0.4607722
+vn10 m10 0 0.4392278
+x10 p10 m10 clk op10 on10 vddm strongarm
+vp11 p11 0 0.4732079
+vn11 m11 0 0.4267921
+x11 p11 m11 clk op11 on11 vddm strongarm
+vp12 p12 0 0.5000000
+vn12 m12 0 0.4000000
+x12 p12 m12 clk op12 on12 vddm strongarm
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 0.2p 3.2000e-09
+linearize v(op0) v(on0) v(op1) v(on1) v(op2) v(on2) v(op3) v(on3) v(op4) v(on4) v(op5) v(on5) v(op6) v(on6) v(op7) v(on7) v(op8) v(on8) v(op9) v(on9) v(op10) v(on10) v(op11) v(on11) v(op12) v(on12) i(vm)
+wrdata cmp.txt v(op0)-v(on0) v(op1)-v(on1) v(op2)-v(on2) v(op3)-v(on3) v(op4)-v(on4) v(op5)-v(on5) v(op6)-v(on6) v(op7)-v(on7) v(op8)-v(on8) v(op9)-v(on9) v(op10)-v(on10) v(op11)-v(on11) v(op12)-v(on12) i(vm)
+.endc
+.end

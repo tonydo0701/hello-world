@@ -1,0 +1,26 @@
+* FO4 tt/27C/1.00VDD
+.lib "<MODEL_LIB_PATH>" <TT_SECTION>
+.temp 27
+vsup vdd 0 0.8
+vin n0 0 pulse(0 0.8 100p 20p 20p 1n 2n)
+xns0 n1 n0 0 0 <NFET_LVT_MODEL> nfin=9 l=0.014
+xps0 n1 n0 vdd vdd <PFET_LVT_MODEL> nfin=18 l=0.014
+xns1 n2 n1 0 0 <NFET_LVT_MODEL> nfin=35 l=0.014
+xps1 n2 n1 vdd vdd <PFET_LVT_MODEL> nfin=70 l=0.014
+xns2 n3 n2 0 0 <NFET_LVT_MODEL> nfin=140 l=0.014
+xps2 n3 n2 vdd vdd <PFET_LVT_MODEL> nfin=280 l=0.014
+xns3 n4 n3 0 0 <NFET_LVT_MODEL> nfin=560 l=0.014
+xps3 n4 n3 vdd vdd <PFET_LVT_MODEL> nfin=1120 l=0.014
+xns4 n5 n4 0 0 <NFET_LVT_MODEL> nfin=2240 l=0.014
+xps4 n5 n4 vdd vdd <PFET_LVT_MODEL> nfin=4480 l=0.014
+xnload n6 n5 0 0 <NFET_LVT_MODEL> nfin=8960 l=0.014
+xpload n6 n5 vdd vdd <PFET_LVT_MODEL> nfin=17920 l=0.014
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 0.5p 2.2n
+linearize v(n2) v(n3)
+wrdata fo4.txt v(n2) v(n3)
+.endc
+.end

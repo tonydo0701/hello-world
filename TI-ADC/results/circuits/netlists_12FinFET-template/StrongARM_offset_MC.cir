@@ -1,0 +1,40 @@
+* StrongARM offset MC
+.lib "<MODEL_LIB_PATH>" <TT_SECTION><MISMATCH_SUFFIX_OR_SECTION>
+.temp 27
+.option seed=1
+.subckt strongarm inp inn clk outp outn vdd
+xm0 tail clk 0 0 <NFET_LVT_MODEL> nfin=83 l=0.014
+xm1 x inp tail 0 <NFET_LVT_MODEL> nfin=83 l=0.014
+xm2 y inn tail 0 <NFET_LVT_MODEL> nfin=83 l=0.014
+xm3 outn outp x 0 <NFET_LVT_MODEL> nfin=42 l=0.014
+xm4 outp outn y 0 <NFET_LVT_MODEL> nfin=42 l=0.014
+xm5 outn outp vdd vdd <PFET_LVT_MODEL> nfin=42 l=0.014
+xm6 outp outn vdd vdd <PFET_LVT_MODEL> nfin=42 l=0.014
+xm7 outn clk vdd vdd <PFET_LVT_MODEL> nfin=21 l=0.014
+xm8 outp clk vdd vdd <PFET_LVT_MODEL> nfin=21 l=0.014
+xm9 x clk vdd vdd <PFET_LVT_MODEL> nfin=21 l=0.014
+xm10 y clk vdd vdd <PFET_LVT_MODEL> nfin=21 l=0.014
+cop outp 0 5e-15
+con outn 0 5e-15
+.ends strongarm
+vsup vdd 0 0.8
+vck clk 0 pulse(0 0.8 5.0000e-10 10p 10p 4.9000e-10 1.0000e-09)
+vd dif 0 pwl(0 -0.030000 1.0500e-09 -0.030000 1.0600e-09 -0.022500 2.0500e-09 -0.022500 2.0600e-09 -0.015000 3.0500e-09 -0.015000 3.0600e-09 -0.007500 4.0500e-09 -0.007500 4.0600e-09 0.000000 5.0500e-09 0.000000 5.0600e-09 0.007500 6.0500e-09 0.007500 6.0600e-09 0.015000 7.0500e-09 0.015000 7.0600e-09 0.022500)
+ep inp 0 dif 0 0.5
+en inn 0 dif 0 -0.5
+vcmp cmp 0 0.45
+ebp ip cmp inp 0 1
+ebn in cmp inn 0 1
+x0 ip in clk op0 on0 vdd strongarm
+x1 ip in clk op1 on1 vdd strongarm
+x2 ip in clk op2 on2 vdd strongarm
+x3 ip in clk op3 on3 vdd strongarm
+.control
+set wr_singlescale
+set wr_vecnames
+set filetype=ascii
+tran 2p 8.0000e-09
+linearize v(op0) v(on0) v(op1) v(on1) v(op2) v(on2) v(op3) v(on3)
+wrdata os.txt v(op0)-v(on0) v(op1)-v(on1) v(op2)-v(on2) v(op3)-v(on3)
+.endc
+.end

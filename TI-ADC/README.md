@@ -22,7 +22,8 @@ non-ideality.  All non-idealities default to **off**, so a fresh config is an id
 |---|---|---|
 | A | Ideal core + ideal TI-ADC sanity check | **done** - `results/phase_a/REPORT.md` |
 | B | Inject one non-ideality at a time, sweep, compare with closed form | **done** - `results/phase_b/RESULTS.md` |
-| C | Error budget + design-space optimisation (N1, N2, fs_core, Cs, ...) | later |
+| D | Device + block characterisation (netlist generation, ngspice, PVT, Monte Carlo) -> model inputs | **done (sky130 demo)** - `results/circuits/sky130/REPORT.md` |
+| C | Error budget + design-space optimisation (N1, N2, fs_core, Cs, ...) | next, fed by D |
 
 ## Layout
 
@@ -65,4 +66,33 @@ arch = architecture.pick(architecture.candidates(72e9, 7, proc), "random", seed=
 p = architecture.build_params(arch, proc)
 p.clock.skew_l2_sigma = 200e-15           # inject a non-ideality
 print(ti_sine(p, 0.45 * p.fs).metrics)
+```
+
+## Circuit-level characterisation (`src/ti_adc/circuits/`)
+
+Scripted topologies + testbenches for the building blocks (the ADC core / full
+TI-ADC is intentionally **not** assembled):
+
+| Level | What is generated and simulated | Feeds |
+|---|---|---|
+| Device | gm/Id charts (ft, Id/W, gm/gds), noise (gamma, 1/f corner), local mismatch MC (A_VT, A_beta), unit-cap MC for MIM and MOM (A_C), cap R/C corners, device PVT | sizing, `a_cap`, offsets |
+| Sampling switch | NMOS / CMOS / ideal-bootstrap: Ron(Vin), BW, track-mode HD2/HD3, charge-injection hold error, PVT | `tau_track`, front-end linearity |
+| Logic | FO4 inverter delay, PVT | `t_logic`, `t_reset` |
+| CDAC driver | inverter size sweep: delay, settling to 6/7/8 b, tau, energy, PVT | `tau_dac` |
+| Buffer | source follower: gain, BW, HD2/HD3, noise, power, PVT | L1/L2 buffer specs |
+| Comparator | StrongARM: delay vs dV -> regeneration tau, energy, offset MC, PVT | `tau_comp`, `t_comp0`, offset |
+
+`pdk.py` is the only process-specific file. `sky130` (SkyWater 130 nm, open,
+real corner + mismatch models) is wired up and validated; `gf22fdx_template` and
+`finfet12_template` are skeletons with `<PLACEHOLDER>` device names: fill them
+from your PDK and run where the PDK lives.
+
+```bash
+apt-get install ngspice
+pip download sky130==1.0.0 --no-deps -d /tmp/whl
+python scripts/fetch_sky130_models.py /tmp/whl/sky130-1.0.0-py3-none-any.whl ~/pdk/sky130
+export SKY130_LIB=~/pdk/sky130/sky130_fd_pr/models/sky130.lib.spice
+python scripts/circuit_characterization.py            # ~15 min on 4 cores, all PVT
+python scripts/circuit_characterization.py --emit-only --pdk 22FDSOI-template \
+       --out results/circuits/netlists_22FDSOI-template   # netlists only
 ```
