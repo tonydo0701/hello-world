@@ -1,0 +1,49 @@
+# Example design point: 72 GS/s, 7 bit, 8 x 12 = 96 cores @ 750 MS/s.
+# Every field of ti_adc.config.TiAdcParams can be set here; anything omitted
+# keeps its default (ideal / disabled).
+fs: 72.0e9
+n1: 8
+n2: 12
+seed: 1
+core:
+  n_bits: 7
+  v_ref: 0.5
+  comp_budget_lsb_frac: 0.0625
+  dac_settle_lsb_frac: 0.5
+  nonideal:
+    enable_ktc: false
+    cap_mismatch_sigma: null
+    comp_noise_rms: 0.0
+    comp_offset_sigma: 0.0
+    dac_settling_error: false
+    metastability: false
+process:
+  name: 22FDSOI
+  t_logic: 30.0e-12
+  t_comp0: 28.0e-12
+  tau_comp: 7.0e-12
+  v_comp_out: 0.4
+  tau_dac: 8.0e-12
+  tau_track: 8.0e-12
+  t_reset: 40.0e-12
+  cap_unit: 1.0e-15
+  a_cap: 0.01
+buffer_l1:
+  bandwidth: .inf
+  hd2_coeff: 0.0
+  hd3_coeff: 0.0
+buffer_l2:
+  bandwidth: .inf
+  bandwidth_mismatch_sigma: 0.0
+  gain_mismatch_sigma: 0.0
+  offset_sigma: 0.0
+clock:
+  jitter_source_rms: 0.0
+  jitter_l1_rms: 0.0
+  jitter_l2_rms: 0.0
+  skew_l1_sigma: 0.0
+  skew_l2_sigma: 0.0
+core_offset_sigma: 0.0
+core_gain_sigma: 0.0
+core_bandwidth: .inf
+core_bandwidth_sigma: 0.0

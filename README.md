@@ -4,4 +4,4 @@ this is the first change
 
 ## Sub-projects
 
-- [`TI-ADC/`](TI-ADC/) — the TI-ADC Python sub-project
+- [`TI-ADC/`](TI-ADC/) — analytical/behavioural model of a time-interleaved SAR ADC

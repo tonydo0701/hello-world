@@ -1,9 +1,15 @@
-"""ti_adc: the TI-ADC package."""
+"""Analytical + behavioural model of a two-level time-interleaved SAR ADC."""
 
-__version__ = "0.1.0"
+from . import analytic, architecture, metrics, process
+from .config import (BufferParams, ClockParams, ProcessParams, SarCoreParams, SarNonIdeal,
+                     TiAdcParams, from_dict, load_yaml)
+from .sar import SarCore, sar_timing
+from .ti import TiAdc
 
+__version__ = "0.2.0"
 
-def greet(name: str = "world") -> str:
-    """Return a friendly greeting for ``name``."""
-    name = name.strip() or "world"
-    return f"Hello, {name}!"
+__all__ = [
+    "analytic", "architecture", "metrics", "process",
+    "BufferParams", "ClockParams", "ProcessParams", "SarCoreParams", "SarNonIdeal",
+    "TiAdcParams", "from_dict", "load_yaml", "SarCore", "sar_timing", "TiAdc",
+]
