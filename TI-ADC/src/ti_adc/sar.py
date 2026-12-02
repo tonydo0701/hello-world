@@ -113,6 +113,8 @@ class SarCore:
         d_units = np.zeros_like(v_s)
         eps = math.exp(-self.timing.t_dac / self.proc.tau_dac) if ni.dac_settling_error else 0.0
         t_regen_avail = self.timing.t_comp - self.proc.t_comp0
+        stalled = np.zeros(v_s.shape, dtype=bool)
+        self.last_meta = np.zeros(v_s.shape, dtype=bool)   # metastable conversions (diagnostic)
 
         for w_n, w_a in zip(self.w_nom, self.w_act):
             v_cmp = v_s - v_dac + self.comp_offset
@@ -124,8 +126,12 @@ class SarCore:
                 with np.errstate(divide="ignore"):
                     t_need = self.proc.tau_comp * np.log(self.proc.v_comp_out / np.abs(v_cmp))
                 meta = t_need > t_regen_avail
-                if meta.any():
+                if ni.metastability_mode == "stall":
+                    stalled |= meta
+                    d = np.where(stalled, False, d)
+                elif meta.any():
                     d = np.where(meta, rng.random(v_s.shape) < 0.5, d)
+                self.last_meta |= meta
             s = np.where(d, 1.0, -1.0)
             d_units += s * w_n
             v_dac_tgt = v_dac_tgt + s * w_a * vref / self.c_tot_act

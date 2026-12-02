@@ -7,6 +7,7 @@ import pytest
 from ti_adc import analytic, architecture, metrics, process
 from ti_adc.config import SarCoreParams, TiAdcParams, from_dict, load_yaml, to_dict
 from ti_adc.experiments import core_sine, per_core_metrics, ti_sine
+from ti_adc.ti import TiAdc
 
 PROC = process.get("22FDSOI")
 HERE = os.path.dirname(__file__)
@@ -80,9 +81,24 @@ def test_offset_mismatch_control():
 
 def test_skew_control():
     sig = 300e-15
-    p = _ti()
+    p = _ti(sampling_mode="direct")
     p.clock.skew_l2_sigma = sig
     r = ti_sine(p, 0.45 * p.fs, samples_per_core=256)
     expect = analytic.combine_db(analytic.sqnr_ideal(8),
                                  analytic.snr_skew(r.f_in, sig, p.m))
+    assert r.metrics.sndr_db == pytest.approx(expect, abs=1.5)
+
+
+def test_track_and_hold_ignores_core_skew_but_sees_l1_skew():
+    p = _ti()
+    p.clock.skew_l2_sigma = 1e-12
+    r = ti_sine(p, 0.45 * p.fs, samples_per_core=256)
+    assert r.metrics.enob == pytest.approx(8, abs=0.05)
+    p = _ti()
+    p.clock.skew_l1_sigma = 300e-15
+    adc = TiAdc(p)
+    r = ti_sine(p, 0.45 * p.fs, samples_per_core=256, adc=adc)
+    # only N1 = 8 draws: compare with the realised skew spread, not the ensemble sigma
+    realised = float(np.std(adc.state.skew_l1))
+    expect = analytic.combine_db(analytic.sqnr_ideal(8), analytic.snr_skew(r.f_in, realised, 1 << 30))
     assert r.metrics.sndr_db == pytest.approx(expect, abs=1.5)

@@ -70,3 +70,48 @@ def combine_db(*snrs_db: float) -> float:
 
 def enob(sndr_db: float) -> float:
     return (sndr_db - 1.76) / 6.02
+
+
+# --------------------------------------------------------------------------
+# Phase B additions
+# --------------------------------------------------------------------------
+def snr_required(sqnr_db: float, loss_db: float) -> float:
+    """SNR an extra (independent) error may have for a total SNDR loss of ``loss_db``."""
+    return sqnr_db - 10 * math.log10(10 ** (loss_db / 10) - 1)
+
+
+def cap_mismatch_noise_rms(sigma_unit: float, n_bits: int, lsb: float) -> float:
+    """Binary CDAC: code-averaged DAC error from unit-cap mismatch.
+
+    Bit i has w_i = 2^(N-1-i) units with sigma sqrt(w_i)*sigma_u; one unit is
+    Vref/C_tot = LSB/2, so var = sigma_u^2 (2^N - 1) (LSB/2)^2.
+    """
+    return sigma_unit * math.sqrt(2 ** n_bits - 1) * lsb / 2
+
+
+def snr_harmonic(hd_dbc: float) -> float:
+    return -hd_dbc
+
+
+def buffer_attenuation_db(f_in: float, bw: float) -> float:
+    return -10 * math.log10(1 + (f_in / bw) ** 2)
+
+
+def metastability_probability(v_min: float, lsb: float, n_bits: int) -> float:
+    """P(any comparator decision in a conversion has |Vin| < v_min).
+
+    Residue at bit i is ~uniform over +/- Vref/2^i, so P_i = v_min 2^i / Vref;
+    summing over N bits: P = 2 (v_min/LSB)(1 - 2^-N).
+    """
+    return min(1.0, 2 * (v_min / lsb) * (1 - 2.0 ** -n_bits))
+
+
+def regen_time_for_probability(p_target: float, lsb: float, n_bits: int,
+                               tau: float, v_out: float) -> float:
+    """Regeneration time per decision so that P(metastable conversion) = p_target."""
+    v_min = p_target * lsb / (2 * (1 - 2.0 ** -n_bits))
+    return tau * math.log(v_out / v_min)
+
+
+def jitter_limit_rms(f_in: float, snr_db: float) -> float:
+    return 10 ** (-snr_db / 20) / (2 * math.pi * f_in)

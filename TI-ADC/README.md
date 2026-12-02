@@ -14,12 +14,14 @@ Everything is a parameter (`src/ti_adc/config.py`): Fs, bits, N1, N2, CDAC
 weights (redundancy), process timing numbers, buffers, clock tree, and every
 non-ideality.  All non-idealities default to **off**, so a fresh config is an ideal ADC.
 
+**Main report (executive summary, recommendation, key difficulties): [`REPORT.md`](REPORT.md)**
+
 ## Status
 
 | Phase | Content | Status |
 |---|---|---|
-| A | Ideal core + ideal TI-ADC sanity check | **done** - see `results/phase_a/REPORT.md` |
-| B | Inject one non-ideality at a time, sweep, compare with closed form | next |
+| A | Ideal core + ideal TI-ADC sanity check | **done** - `results/phase_a/REPORT.md` |
+| B | Inject one non-ideality at a time, sweep, compare with closed form | **done** - `results/phase_b/RESULTS.md` |
 | C | Error budget + design-space optimisation (N1, N2, fs_core, Cs, ...) | later |
 
 ## Layout
@@ -35,6 +37,7 @@ non-ideality.  All non-idealities default to **off**, so a fresh config is an id
 | `analytic.py` | closed-form SNR for quantisation, jitter, skew, offset/gain/BW mismatch, kT/C |
 | `reference.py` | textbook ideal quantiser (golden reference) |
 | `experiments.py` | reusable core / TI sine tests |
+| `sweeps.py` | Phase B experiment definitions (inject one non-ideality, closed-form prediction) |
 
 ## Run
 
@@ -43,8 +46,13 @@ cd TI-ADC
 pip install -e .[test]
 python scripts/phase_a_ideal.py                       # 22FDSOI -> results/phase_a/
 python scripts/phase_a_ideal.py --process 12FinFET --out results/phase_a_12FinFET
+python scripts/phase_b_nonideal.py                    # ~25 s on 4 cores -> results/phase_b/
+python scripts/phase_b_nonideal.py --process 12FinFET --out results/phase_b_12FinFET
 python -m pytest -q
 ```
+
+Sampling mode: `TiAdcParams.sampling_mode = "track_and_hold"` (default, N1 front-end phases)
+or `"direct"` (every core samples the input).
 
 ## Quick use
 

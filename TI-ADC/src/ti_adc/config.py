@@ -52,6 +52,8 @@ class SarNonIdeal:
     comp_offset_sigma: float = 0.0   # comparator offset, drawn per core [V]
     dac_settling_error: bool = False  # model finite DAC settling using process.tau_dac
     metastability: bool = False      # model comparator metastability using process numbers
+    metastability_mode: str = "random"  # "random": unresolved bit takes a random value
+                                        # "stall": unresolved bit and all later bits are lost (0)
 
 
 @dataclass
@@ -133,6 +135,10 @@ class TiAdcParams:
     buffer_l1: BufferParams = field(default_factory=BufferParams)
     buffer_l2: BufferParams = field(default_factory=BufferParams)
     clock: ClockParams = field(default_factory=ClockParams)
+    sampling_mode: str = "track_and_hold"  # "track_and_hold": the N1 L2 sub-samplers sample
+                                           #   (cores digitise the held value; core-level skew,
+                                           #   L2 jitter and core BW act only via settling)
+                                           # "direct": every core samples the input itself
     core_offset_sigma: float = 0.0       # extra per-core offset (beyond comparator) [V]
     core_gain_sigma: float = 0.0         # per-core gain sigma (e.g. CDAC/reference) [-]
     core_bandwidth: float = float("inf")  # core sampling network bandwidth [Hz]

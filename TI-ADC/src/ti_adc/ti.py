@@ -1,5 +1,13 @@
 """Two-level time-interleaved ADC built from SAR cores.
 
+Two sampling modes (``TiAdcParams.sampling_mode``):
+
+* ``track_and_hold`` (default): the N1 L2 sub-samplers are track-and-holds
+  clocked at Fs/N1; cores digitise a held value.  Only N1 sampling phases
+  exist, so core-level skew / L2 jitter do not affect the sampling instant and
+  core bandwidth acts as a settling (gain) error.
+* ``direct``: L2 stages are plain buffers and every core samples the input.
+
 Topology (M = N1 * N2)::
 
     Vin -> L1 buffer -> L2 sub-sampler g (g = 0..N1-1, rate Fs/N1)
@@ -83,18 +91,29 @@ class TiAdc:
         p, s = self.p, self.state
         g = self.group_of_core
         h = (p.buffer_l1.gain * _single_pole(f, p.buffer_l1.bandwidth)
-             * s.gain_l2[g] * _single_pole(f, s.bw_l2)[g]
-             * s.gain_core * _single_pole(f, s.bw_core))
-        return h
+             * s.gain_l2[g] * _single_pole(f, s.bw_l2)[g] * s.gain_core)
+        if p.sampling_mode == "track_and_hold":
+            # core acquires a HELD value through its own RC for t_track: settling gain
+            t_tr = self.cores[0].timing.t_track
+            with np.errstate(over="ignore"):
+                settle = np.where(np.isinf(s.bw_core), 1.0,
+                                  1.0 - np.exp(-2 * np.pi * s.bw_core * t_tr))
+            return h * settle
+        return h * _single_pole(f, s.bw_core)
 
     def sampling_times(self, n_samples: int, rng: np.random.Generator) -> np.ndarray:
         p, s = self.p, self.state
         n = np.arange(n_samples)
         m = n % p.m
         g = m % p.n1
-        t = n / p.fs + s.skew_l1[g] + s.skew_l2[m]
         c = p.clock
-        jit = np.sqrt(c.jitter_source_rms ** 2 + c.jitter_l1_rms ** 2 + c.jitter_l2_rms ** 2)
+        if p.sampling_mode == "track_and_hold":
+            # the sampling edge belongs to the L2 sub-sampler of group g
+            t = n / p.fs + s.skew_l1[g]
+            jit = np.hypot(c.jitter_source_rms, c.jitter_l1_rms)
+        else:
+            t = n / p.fs + s.skew_l1[g] + s.skew_l2[m]
+            jit = np.sqrt(c.jitter_source_rms ** 2 + c.jitter_l1_rms ** 2 + c.jitter_l2_rms ** 2)
         if jit > 0:
             t = t + jit * rng.standard_normal(n_samples)
         return t
