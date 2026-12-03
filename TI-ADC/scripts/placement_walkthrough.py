@@ -1,6 +1,6 @@
 """Step-by-step walkthrough of the comparator PLACEMENT (PCell based) -> PDF.
 
-    python scripts/placement_walkthrough.py        # -> results/placement/
+    SKY130_LIB=/path/to/sky130.lib.spice python scripts/placement_walkthrough.py   # -> results/placement/
 
 Every figure is produced by the same code that is quoted in the PDF.
 """
@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from ti_adc.circuits import comparator1g as C  # noqa: E402
 from ti_adc.circuits import layout_cmp as LC  # noqa: E402
+from ti_adc.circuits import pdk as PDK  # noqa: E402
 from ti_adc.circuits import placement as PL  # noqa: E402
 
 OUT = os.path.join("results", "placement")
@@ -237,6 +238,227 @@ def fig_step8(pl):
     return p1, p2, cents, pins
 
 
+
+# ============================================================================== schematic
+CRIT = [  # (number, nodes, unused, colour, net)
+    (1, "inp / inn", None, "#1f77b4", "inp"),
+    (2, "tail", None, "#8c564b", "tail"),
+    (3, "x / y", None, "#2ca02c", "x"),
+    (4, "outp / outn", None, "#d62728", "outn"),
+    (5, "qp / qn", None, "#9467bd", "qp"),
+    (6, "clk", None, "#ff7f0e", "clk"),
+]
+
+
+def _mos(ax, x, y, gate_right=False, p=False, name="", gate_net="", gate_len=0.45, lw=1.3):
+    """Draw a MOSFET: drain/source leads at (x, y +- 0.5); returns the gate lead end."""
+    s = 1 if gate_right else -1
+    k = dict(color="k", lw=lw, solid_capstyle="butt")
+    ax.plot([x, x, x + s * 0.12], [y + 0.5, y + 0.25, y + 0.25], **k)
+    ax.plot([x, x, x + s * 0.12], [y - 0.5, y - 0.25, y - 0.25], **k)
+    ax.plot([x + s * 0.12] * 2, [y - 0.3, y + 0.3], **k)
+    ax.plot([x + s * 0.22] * 2, [y - 0.22, y + 0.22], **k)
+    g0 = x + s * 0.22
+    if p:
+        ax.add_patch(mpatches.Circle((g0 + s * 0.06, y), 0.06, fill=False, lw=lw))
+        g0 += s * 0.12
+    gx = x + s * gate_len
+    ax.plot([g0, gx], [y, y], **k)
+    if not p:  # arrow on the source (bottom) lead for NMOS
+        ax.annotate("", xy=(x + s * 0.02, y - 0.25), xytext=(x + s * 0.12, y - 0.25),
+                    arrowprops=dict(arrowstyle="-|>", lw=0.8, color="k", mutation_scale=7))
+    ax.text(x - s * 0.08, y, name, ha="left" if s < 0 else "right", va="center", fontsize=7.5,
+            color="#333", fontweight="bold")
+    if gate_net:
+        ax.text(gx + s * 0.05, y, gate_net, ha="left" if gate_right else "right", va="center", fontsize=7.5,
+                color="#555", style="italic")
+    return gx, y
+
+
+def _wire(ax, pts, lw=1.3, color="k"):
+    xs, ys = zip(*pts)
+    ax.plot(xs, ys, color=color, lw=lw, solid_capstyle="round")
+
+
+def _dot(ax, x, y):
+    ax.add_patch(mpatches.Circle((x, y), 0.05, color="k"))
+
+
+def _inv(ax, x, y, nin, nout):
+    ax.add_patch(mpatches.Polygon([(x, y - 0.3), (x, y + 0.3), (x + 0.5, y)], fill=False, lw=1.3))
+    ax.add_patch(mpatches.Circle((x + 0.56, y), 0.06, fill=False, lw=1.3))
+    _wire(ax, [(x - 0.4, y), (x, y)])
+    _wire(ax, [(x + 0.62, y), (x + 1.0, y)])
+    ax.text(x - 0.45, y, nin, ha="right", va="center", fontsize=7.5, style="italic", color="#555")
+    ax.text(x + 1.05, y, nout, ha="left", va="center", fontsize=8, fontweight="bold")
+
+
+def fig_schematic():
+    """StrongARM + output inverters, critical nodes numbered (see the table in the PDF)."""
+    fig, ax = plt.subplots(figsize=(9.2, 6.2))
+    VDD, VSS = 8.9, 1.1
+    _wire(ax, [(0.2, VDD), (9.8, VDD)], lw=2)
+    _wire(ax, [(0.2, VSS), (9.8, VSS)], lw=2)
+    ax.text(0.1, VDD, "vdd", ha="right", va="center", fontsize=9, fontweight="bold")
+    ax.text(0.1, VSS, "vss", ha="right", va="center", fontsize=9, fontweight="bold")
+    yp, yl, yi, yt, yo, yx = 7.8, 6.0, 4.2, 2.3, 6.9, 5.1
+    for side in (-1, 1):
+        def X(v):
+            return 5 + side * (5 - v)
+        out_g = side > 0                # reset / input gates point outwards
+        in_g = side < 0                 # cross-coupled gates point to the centre
+        nm = {-1: ("m9", "m7", "m5", "m3", "m1"), 1: ("m10", "m8", "m6", "m4", "m2")}[side]
+        own, other = ("outn", "outp") if side < 0 else ("outp", "outn")
+        _mos(ax, X(0.9), yp, out_g, True, nm[0], "clk")
+        _mos(ax, X(2.3), yp, out_g, True, nm[1], "clk")
+        g5 = _mos(ax, X(3.7), yp, in_g, True, nm[2], "")
+        for xx in (X(0.9), X(2.3), X(3.7)):
+            _wire(ax, [(xx, yp + 0.5), (xx, VDD)])
+            _dot(ax, xx, VDD)
+        g3 = _mos(ax, X(3.7), yl, in_g, False, nm[3], "")
+        _wire(ax, [g5, (g5[0], g3[1]), g3])
+        ax.text(g5[0] + 0.08 * (1 if side < 0 else -1), (yp + yl) / 2 - 0.05, other,
+                ha="left" if side < 0 else "right", va="center", fontsize=8, style="italic", color="#555")
+        # regeneration node: m7 drain - m5 drain - m3 drain
+        _wire(ax, [(X(2.3), yp - 0.5), (X(2.3), yo), (X(3.7), yo)])
+        _wire(ax, [(X(3.7), yp - 0.5), (X(3.7), yl + 0.5)])
+        _dot(ax, X(3.7), yo)
+        ax.text(X(3.0), yo + 0.08, own, ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        # integration node: m9 drain - m3 source - m1 drain
+        _wire(ax, [(X(0.9), yp - 0.5), (X(0.9), yx), (X(3.7), yx)])
+        _wire(ax, [(X(3.7), yl - 0.5), (X(3.7), yi + 0.5)])
+        _dot(ax, X(3.7), yx)
+        ax.text(X(2.3), yx + 0.08, "x" if side < 0 else "y", ha="center", va="bottom", fontsize=8.5,
+                fontweight="bold")
+        _mos(ax, X(3.7), yi, out_g, False, nm[4], "inp" if side < 0 else "inn", gate_len=0.6)
+    _wire(ax, [(3.7, yi - 0.5), (3.7, 3.2), (6.3, 3.2), (6.3, yi - 0.5)])
+    _wire(ax, [(5, 3.2), (5, yt + 0.5)])
+    _dot(ax, 5, 3.2)
+    ax.text(5.1, 3.28, "tail", fontsize=8.5, fontweight="bold")
+    _mos(ax, 5, yt, False, False, "m0", "clk", gate_len=0.6)
+    _wire(ax, [(5, yt - 0.5), (5, VSS)])
+    _dot(ax, 5, VSS)
+    _inv(ax, 11.3, 6.9, "outn", "qp")
+    _inv(ax, 11.3, 5.6, "outp", "qn")
+    ax.text(11.55, 7.4, "mi1n / mi1p", ha="center", fontsize=7, color="#333")
+    ax.text(11.55, 5.0, "mi2n / mi2p", ha="center", fontsize=7, color="#333")
+    marks = {1: [(2.45, 4.55), (7.55, 4.55)], 2: [(5.65, 3.5)], 3: [(1.6, 5.45), (8.4, 5.45)],
+             4: [(2.95, 6.55), (7.05, 6.55)], 5: [(12.95, 6.9), (12.95, 5.6)], 6: [(3.6, 2.3)]}
+    for no, _, _, col, _ in CRIT:
+        for (mx, my) in marks[no]:
+            ax.add_patch(mpatches.Circle((mx, my), 0.2, color=col, zorder=5))
+            ax.text(mx, my, str(no), ha="center", va="center", color="white", fontsize=8, fontweight="bold",
+                    zorder=6)
+    ax.text(0.2, 0.45, "1 inputs   2 tail   3 integration nodes x / y   4 regeneration nodes outp / outn   "
+            "5 outputs qp / qn   6 clock", fontsize=7.5, color="#333")
+    ax.set_xlim(-0.6, 13.4)
+    ax.set_ylim(0.2, 9.2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title("StrongARM comparator + output inverters - critical nodes numbered", fontsize=10)
+    return save(fig, "schematic.png")
+
+
+# ============================================================================== pre vs post layout
+CASES = [("schematic", "pre-layout: schematic, no parasitics", "#444444", "-"),
+         ("placement", "post-placement estimate (this placement, unrouted)", "#1f77b4", "-"),
+         ("v3", "post-layout v3 (earlier routed layout, same sizing)", "#d62728", "-")]
+
+
+def run_sims(pl):
+    """The same testbenches on three netlists of the same circuit."""
+    P = PDK.sky130()
+    if not P.available():
+        raise SystemExit("set SKY130_LIB")
+    px3 = LC.pex(LC.CmpLayoutSymFast(PL.FINAL))
+    cells = {"schematic": C.subckt(P, PL.FINAL), "placement": PL.placement_subckt(pl, P),
+             "v3": LC.pex_subckt(px3, P)}
+    res = {}
+    for k, cell in cells.items():
+        tr = C.tran_1g(P, cell, keep_waves=True)
+        vos = C.systematic_offset(P, cell)
+        _, _, tau, t0 = C.delay_vs_dv(P, cell, v_os=vos)
+        res[k] = {"tr": tr, "vos": vos, "tau": tau, "t0": t0, "cell": cell}
+    # attribution experiment: give y the same wire capacitance as x in the estimate
+    import re
+    c = cells["placement"]
+    cx = re.search(r"cw\d+ x vss (\S+)", c).group(1)
+    res["xy_balanced_vos"] = C.systematic_offset(P, re.sub(r"(cw\d+ y vss )\S+", lambda m: m.group(1) + cx, c))
+    res["px3"] = px3
+    return res
+
+
+def fig_waves(res, k0=2, ncyc=2):
+    """Cycles k0 .. k0+ncyc-1 of the 1 GHz pattern (+1 mV, -1 mV)."""
+    T = 1e-9
+    pnl = [("clk", ["clk"], "clock"), ("tail", ["tail"], "2 tail"), ("x/y", ["x", "y"], "3 integration x, y"),
+           ("out", ["outp", "outn"], "4 regeneration outp, outn"), ("q", ["qp", "qn"], "5 outputs qp, qn"),
+           ("kick", ["kick"], "1 kickback at inp [mV]")]
+    fig, axs = plt.subplots(len(pnl), 1, figsize=(8.6, 10.5), sharex=True)
+    for ax, (_, nodes, title) in zip(axs, pnl):
+        for key, lab, col, _ in CASES:
+            tr = res[key]["tr"]
+            t = tr.t
+            m = (t >= k0 * T) & (t <= (k0 + ncyc) * T)
+            for j, n in enumerate(nodes):
+                y = (tr.waves["inp"] - tr.waves["ipd"]) * 1e3 if n == "kick" else tr.waves[n]
+                ax.plot(t[m] * 1e9, y[m], color=col, ls="-" if j == 0 else "--", lw=1.1,
+                        label=lab if (n == nodes[0] and ax is axs[0]) else None)
+        ax.set_ylabel(title, fontsize=7.5)
+        ax.grid(alpha=0.3)
+        ax.tick_params(labelsize=7)
+        for k in range(k0, k0 + ncyc + 1):
+            ax.axvline(k + 0.5, color="#999", lw=0.5, ls=":")
+    pat = res["schematic"]["tr"].pattern_mv
+    for k in range(k0, k0 + ncyc):
+        axs[0].text(k + 0.75, 1.9, f"eval, dV = {pat[k]:+g} mV", ha="center", fontsize=7)
+    axs[0].set_ylim(-0.1, 2.15)
+    axs[-1].set_xlabel("time [ns]   (solid = x / outp / qp,  dashed = y / outn / qn)")
+    axs[-1].set_xlim(k0, k0 + ncyc)
+    axs[0].legend(fontsize=7, loc="lower left", bbox_to_anchor=(0, 1.02), ncol=3, frameon=False)
+    fig.tight_layout()
+    return save(fig, "waves_pre_post.png")
+
+
+def fig_delay(res):
+    fig, ax = plt.subplots(figsize=(7.5, 3.4))
+    pat = res["schematic"]["tr"].pattern_mv
+    xs = list(range(len(pat)))
+    wd = 0.27
+    for i, (key, lab, col, _) in enumerate(CASES):
+        ax.bar([x + (i - 1) * wd for x in xs], res[key]["tr"].delay * 1e12, wd, color=col, label=lab)
+        bad = ~res[key]["tr"].correct
+        for x in [x for x, b in zip(xs, bad) if b]:
+            ax.text(x + (i - 1) * wd, 20, "x", ha="center", color="white", fontsize=8, fontweight="bold")
+    ax.set_xticks(xs, [f"{v:+g}" for v in pat], fontsize=7)
+    ax.set_xlabel("differential input of the cycle [mV]   (white x = wrong decision)")
+    ax.set_ylabel("clk -> Q delay [ps]")
+    ax.legend(fontsize=7, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3)
+    ax.grid(axis="y", alpha=0.3)
+    fig.tight_layout()
+    return save(fig, "delay_pre_post.png")
+
+
+def node_table(res, est):
+    """Per critical node: diffusion area and wire C of the estimate vs the routed v3 extraction."""
+    px = res["px3"]
+    j3, cw3 = {}, {}
+    for dv in px.devices:
+        j3[dv["s"]] = j3.get(dv["s"], 0) + dv["AS"]
+        j3[dv["d"]] = j3.get(dv["d"], 0) + dv["AD"]
+    for n, c in px.c_ground.items():
+        cw3[n] = cw3.get(n, 0) + c
+    for (a, b), c in px.c_couple.items():
+        cw3[a] = cw3.get(a, 0) + c
+        cw3[b] = cw3.get(b, 0) + c
+    rows = []
+    for n in ("tail", "x", "y", "outp", "outn", "qp", "qn", "inp", "inn", "clk"):
+        e = est.get(n, {"area": 0, "wire_um": 0, "c_wire": 0})
+        rows.append([n, f"{e['area']:.2f}", f"{j3.get(n, 0):.2f}", f"{e['wire_um']:.1f}",
+                     f"{e['c_wire'] * 1e15:.2f}", f"{cw3.get(n, 0) * 1e15:.2f}"])
+    return rows
+
+
 # ============================================================================== PDF
 def code_of(fn, max_lines=60):
     src = textwrap.dedent(inspect.getsource(fn)).rstrip().splitlines()
@@ -298,10 +520,44 @@ def build_pdf(path, ctx):
     p("<b>The steps:</b> 1 PCell instance &rarr; 2 read its abstract (outline + pins) &rarr; 3 split devices into "
       "unit PCells (fingers) &rarr; 4 placement plan per row (patterns, symmetry) &rarr; 5 build each row "
       "(abutment or rule gap) &rarr; 6 stack the rows (rule-derived gaps) &rarr; 7 wells and implants &rarr; "
-      "8 checks (DRC, symmetry, centroids, shared diffusion, flylines).")
+      "8 checks (DRC, symmetry, centroids, shared diffusion, flylines) &rarr; 9 pre- vs post-layout simulation "
+      "(schematic, this placement with estimated parasitics, the earlier routed layout v3). The schematic and its "
+      "critical nodes come first, on the next page, because they decide what the placement has to protect.")
     table([["Schematic device", "Function", "Type", "W [um]", "Nets D / G / S"]] +
           [[d.name, ctx["func"].get(d.name, ""), d.kind + "MOS", f"{d.w:g}", f"{d.d} / {d.g} / {d.s}"]
            for d in C.devices(PL.FINAL)], [25 * mm, 55 * mm, 18 * mm, 16 * mm, 50 * mm])
+    story.append(PageBreak())
+
+    # ---------------------------------------------------------------- schematic
+    story.append(Paragraph("Step 0 - Schematic and critical nodes", H1))
+    p("The circuit is a StrongARM latch with two output inverters (the inverters are the realistic load of the "
+      "latch). One clock phase resets (clk low: m7-m10 pull outp, outn, x, y to vdd), the other evaluates "
+      "(clk high: m0 turns on, the input pair discharges x and y at different rates, then the cross-coupled "
+      "pair m3-m6 regenerates the small difference to full logic levels). The numbered nodes are the ones the "
+      "layout has to protect; the table says why, and which placement decision in this document addresses each.")
+    img(ctx["fsch"], 140 * mm)
+    table([[Paragraph("<b>#</b>", B), Paragraph("<b>Node</b>", B), Paragraph("<b>Why it is critical</b>", B),
+            Paragraph("<b>What the layout must do (step)</b>", B)]] +
+          [[Paragraph(str(n), B), Paragraph(a, B), Paragraph(b_, B), Paragraph(c, B)] for n, a, b_, c in (
+              (1, "inp / inn", "Gates of m1/m2. Their V<sub>T</sub> and current-factor mismatch is the "
+               "input-referred offset (sigma 6.6 mV). Kickback from x/y couples back here through C<sub>gd</sub>.",
+               "Common-centroid input pair with dummies (Step 4); identical gate wiring on both sides (routing)."),
+              (2, "tail", "Common source of the input pair. Its capacitance slows the start of integration and "
+               "adds common-mode charge; it is not differential, so its C need not be matched.",
+               "Keep the diffusion small (Step 8d shows +20 % from dummies tied to tail)."),
+              (3, "x / y", "Integration nodes: the input difference becomes a voltage difference here. "
+               "C<sub>x</sub> sets the integration time, the gain before regeneration and the noise. "
+               "<b>Any C<sub>x</sub> - C<sub>y</sub> imbalance is an offset</b>. Must reach vdd during reset.",
+               "Mirror-symmetric devices and diffusion (Steps 4-5); <b>equal wire C</b> (Step 9 shows why)."),
+              (4, "outp / outn", "Regeneration nodes. tau = C<sub>out</sub> / g<sub>m</sub> sets the delay for "
+               "small inputs and the metastability rate. Most speed-critical, and their C must be matched.",
+               "Shared diffusion to minimise C (Step 5: -35 %); short, mirrored wires (routing)."),
+              (5, "qp / qn", "Drive the SAR logic. Edge rate and load set the logic timing; not matching-critical.",
+               "Inverters close to the latch (PMOS row, Step 4)."),
+              (6, "clk", "Drives m0 and the four reset switches: largest wire on the cell. Its edge rate sets the "
+               "start of evaluation; its coupling to x/y and outp/outn must be equal on both sides.",
+               "Symmetric clock spine on the axis (routing)."))],
+          [8 * mm, 22 * mm, 75 * mm, 73 * mm])
     story.append(PageBreak())
 
     # ---------------------------------------------------------------- step 1
@@ -470,13 +726,93 @@ def build_pdf(path, ctx):
                                                         "qp", "qn")]
     table(hrows, [25 * mm, 20 * mm, 25 * mm])
 
+    # ---------------------------------------------------------------- step 9
+    story.append(PageBreak())
+    story.append(Paragraph("Step 9 - Pre- vs post-layout simulation", H1))
+    p("The same 1 GHz testbench (12 cycles, input stepping through +-10, +-1, +-0.1, +-100, +-3, +-0.3 mV, 200 ohm "
+      "source resistance, 5 fF load on qp/qn, SKY130 tt, 27 C, 1.8 V) is run on three netlists of the same "
+      "circuit and sizing:")
+    p("&bull; <b>Pre-layout</b>: the schematic. In SKY130 the default source/drain area is 0, so this netlist has "
+      "<i>no</i> junction or wire capacitance - the best case.<br/>"
+      "&bull; <b>Post-placement estimate</b>: this placement is not routed yet, so there is no real extraction. "
+      "What placement already fixes is put in exactly: the diffusion area and perimeter of every net (shared "
+      "columns counted once, gate edges excluded) as AS/AD/PS/PD. Wires are estimated from the flylines of "
+      "Step 8e: minimum-spanning-tree length x the capacitance of a minimum-width met1 wire "
+      f"({ctx['c_per_um'] * 1e18:.0f} aF/um, to substrate only).<br/>"
+      "&bull; <b>Post-layout v3</b>: the earlier, fully routed layout (DRC clean, LVS match) with its extraction: "
+      "exact AS/AD/PS/PD plus wire capacitance to substrate and coupling between wires. Same sizing, different "
+      "(non-shared, single-row-per-type) placement.")
+    code(PL.estimated_parasitics, 30)
+    code(PL.placement_subckt, 25)
+    story.append(PageBreak())
+    p("<b>9a. Waveforms</b> of cycles 3 and 4 (+1 mV, then -1 mV). Panel labels use the node numbers of Step 0. "
+      "During reset (clk low) x, y, outp, outn are pulled to vdd. At the clock edge, tail falls, x/y discharge "
+      "(integration), and once x/y are about one V<sub>T</sub> below vdd the latch NMOS turn on and outp/outn "
+      "split (regeneration). Parasitic capacitance stretches both phases: the post-layout curves move right.")
+    img(ctx["fwav"], 160 * mm)
+    story.append(PageBreak())
+    p("<b>9b. Delay per cycle.</b> Small inputs take longer (regeneration time grows as tau ln(V<sub>DD</sub>/dV)); "
+      "a white x marks a wrong decision.")
+    img(ctx["fdel"], 150 * mm)
+    sims = ctx["sims"]
+    mrows = [["Metric", "Pre-layout (schematic)", "Post-placement estimate", "Post-layout v3"]]
+
+    def m(label, f):
+        mrows.append([label] + [f(sims[k]) for k, *_ in CASES])
+    m("Power at 1 GHz [uW]", lambda r: f"{r['tr'].power * 1e6:.0f}")
+    m("Delay at 10 / 1 / 0.1 mV [ps]", lambda r: " / ".join(f"{r['tr'].delay[i] * 1e12:.0f}" for i in (0, 2, 4)))
+    m("Regeneration tau [ps]", lambda r: f"{r['tau'] * 1e12:.1f}")
+    m("Systematic offset [mV]", lambda r: f"{r['vos'] * 1e3:+.2f}")
+    m("Correct decisions (of 12)", lambda r: f"{int(r['tr'].correct.sum())}")
+    m("Kickback at the input [mV]", lambda r: f"{r['tr'].kickback_mv:.0f}")
+    table(mrows, [52 * mm, 38 * mm, 42 * mm, 38 * mm])
+    p("<b>9c. Where the capacitance sits</b> - per critical node, diffusion area and wire capacitance. The "
+      "estimate's wire column is the flyline length x met1 capacitance; v3's is the extracted wire capacitance "
+      "(to substrate plus all coupling on that net).")
+    table([[Paragraph(f"<b>{h}</b>", B) for h in ("Node", "Diffusion, this placement [um<super>2</super>]",
+                                                   "Diffusion, v3 [um<super>2</super>]", "Flyline length [um]",
+                                                   "Wire C estimate [fF]", "Wire C v3 extracted [fF]")]]
+          + ctx["nodes"],
+          [16 * mm, 33 * mm, 26 * mm, 27 * mm, 30 * mm, 36 * mm])
+    vs = sims
+    p("<b>9d. What the comparison says.</b>")
+    p(f"&bull; <b>Speed:</b> delay at 1 mV is {vs['schematic']['tr'].delay[2] * 1e12:.0f} / "
+      f"{vs['placement']['tr'].delay[2] * 1e12:.0f} / {vs['v3']['tr'].delay[2] * 1e12:.0f} ps and tau "
+      f"{vs['schematic']['tau'] * 1e12:.1f} / {vs['placement']['tau'] * 1e12:.1f} / {vs['v3']['tau'] * 1e12:.1f} ps "
+      "(schematic / estimate / v3). Be careful with the middle column: the diffusion part of the estimate is "
+      "exact, but its <b>wire part is optimistic by 3-5x</b> (table 9c: e.g. outp 1.8 fF estimated vs 8.6 fF "
+      "extracted in v3). A flyline has no coupling to neighbouring wires, no gate-poly and li1 strips, no vias "
+      "and no detours - and coupling is most of v3's wire capacitance. So the estimate is a lower bound: shared "
+      "diffusion buys a real but modest gain over v3, and the final speed will be decided by how short and "
+      "uncoupled routing keeps outp/outn and x/y.")
+    p(f"&bull; <b>Offset - the important finding.</b> The estimate shows a systematic offset of "
+      f"<b>{vs['placement']['vos'] * 1e3:+.2f} mV</b>. The devices and diffusions are perfectly symmetric; the "
+      f"cause is the wires on x and y: {ctx['est']['x']['c_wire'] * 1e15:.2f} fF vs "
+      f"{ctx['est']['y']['c_wire'] * 1e15:.2f} fF. The common-centroid input row (D A B B A D) puts m1 (x) on "
+      "the outer positions and m2 (y) on the inner ones, so the x net spans a wider area than y. Giving y the "
+      f"same wire capacitance as x brings the offset to <b>{vs['xy_balanced_vos'] * 1e3:+.3f} mV</b> - so a "
+      "0.2 fF imbalance on the integration nodes is worth about 2 mV. This is the trade-off asked about earlier, "
+      "made concrete: common centroid fixes <i>device</i> matching but makes <i>wire</i> matching harder; the "
+      "router must equalise x and y (matched lengths, or a dummy stub on y), or the placement must change "
+      "(e.g. A B A B, or a two-row common centroid that keeps x and y spans equal).")
+    pat = vs["schematic"]["tr"].pattern_mv
+    wrong = {k: ", ".join(f"{v:+g}" for v in pat[~vs[k]["tr"].correct]) or "none" for k, *_ in CASES}
+    p(f"&bull; <b>Correctness:</b> wrong decisions [mV] - schematic: {wrong['schematic']}; estimate: "
+      f"{wrong['placement']}; v3: {wrong['v3']}. These are the small inputs that the systematic offset "
+      "overrides (the estimate's +2.1 mV flips everything positive below 2.1 mV, i.e. +0.1, +0.3, +1 mV; "
+      "v3's -0.12 mV flips -0.1 mV). They are offset errors, not timing errors: every cycle decides inside the "
+      "evaluation phase and resets fully.")
+
     # ---------------------------------------------------------------- summary
     story.append(Paragraph("What this placement does and does not do", H1))
     p("<b>Done:</b> PCell abstraction (only outline + pins used); finger planning; common-centroid input pair "
       "and tail; mirrored latch/reset/inverter halves; dummies at the input-pair ends; diffusion sharing "
       "wherever the nets allow; every gap computed from the rules of the two neighbours; wells and implants; "
       "checks for DRC, symmetry, centroids, shared diffusion and estimated wire length.")
-    p("<b>Not yet:</b> routing (next step); dummies on the other rows; 2-D common centroid (ABBA in two rows) "
+    p("<b>Done (simulation):</b> pre-layout, post-placement estimate and routed v3 compared with the same "
+      "testbench; the estimate predicted a 2 mV routing-induced offset on x/y before any wire was drawn.")
+    p("<b>Not yet:</b> routing (next step), after which the true post-layout simulation of <i>this</i> placement "
+      "replaces the estimate; dummies on the other rows; 2-D common centroid (ABBA in two rows) "
       "and guard rings; an automatic sweep over the alternatives of Steps 3-4 (units/fingers, patterns, row "
       "order) ranked by the checks of Step 8; foundry DRC deck and real PDK PCells.")
     p(f"Cell size after placement: {ctx['size'][0]:.2f} x {ctx['size'][1]:.2f} um "
@@ -536,6 +872,18 @@ def main():
     bb = pl_rows.top.dbbox()
     ctx["size"] = (bb.width(), bb.height())
     pl_rows.layout.write(os.path.join(OUT, "cmp_placed.gds"))
+    ctx["fsch"] = fig_schematic()
+    ctx["est"] = PL.estimated_parasitics(pl_rows)
+    ctx["c_per_um"] = PL.WIRE_C_PER_UM
+    ctx["sims"] = run_sims(pl_rows)
+    ctx["fwav"] = fig_waves(ctx["sims"])
+    ctx["fdel"] = fig_delay(ctx["sims"])
+    ctx["nodes"] = node_table(ctx["sims"], ctx["est"])
+    for k, *_ in CASES:
+        r = ctx["sims"][k]
+        print(k, f"P={r['tr'].power * 1e6:.0f}uW tau={r['tau'] * 1e12:.1f}ps vos={r['vos'] * 1e3:+.2f}mV",
+              "delay", (r["tr"].delay * 1e12).round(0), "ok", int(r["tr"].correct.sum()))
+    print("xy balanced vos", ctx["sims"]["xy_balanced_vos"] * 1e3)
     pdf = os.path.join(OUT, "comparator_placement_step_by_step.pdf")
     build_pdf(pdf, ctx)
     print("DRC", ctx["drc_total"], "symmetry", ctx["sym_ok"], "/", ctx["sym_n"], "size", ctx["size"])

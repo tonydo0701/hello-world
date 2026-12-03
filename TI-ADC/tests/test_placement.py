@@ -3,6 +3,7 @@ import pytest
 
 pytest.importorskip("klayout.db")
 
+from ti_adc.circuits import comparator1g as C  # noqa: E402
 from ti_adc.circuits import layout_cmp as LC  # noqa: E402
 from ti_adc.circuits import placement as PL  # noqa: E402
 
@@ -40,3 +41,22 @@ def test_abstract_reports_pins_of_a_pcell():
     ly.dbu = PL.DBU
     ab = PL.read_abstract(ly, PL.pcell_mos(ly, "n", 2.0, 0.15, 2))
     assert len(ab.pins["S"]) == 2 and len(ab.pins["D"]) == 1 and len(ab.pins["G"]) == 2
+
+
+def test_estimated_parasitics_symmetric_devices_asymmetric_wires():
+    est = PL.estimated_parasitics(PL.place())
+    # mirrored latch: identical diffusion and wire on the regeneration nodes
+    assert est["outp"]["area"] == pytest.approx(est["outn"]["area"])
+    assert est["outp"]["c_wire"] == pytest.approx(est["outn"]["c_wire"])
+    assert est["x"]["area"] == pytest.approx(est["y"]["area"])
+    # common-centroid input row: x (m1 outside) spans wider than y (m2 inside)
+    assert est["x"]["wire_um"] > est["y"]["wire_um"]
+
+
+def test_placement_subckt_has_all_devices_and_junctions():
+    from ti_adc.circuits import pdk as PDK
+    txt = PL.placement_subckt(PL.place(), PDK.sky130())
+    for d in C.devices(PL.FINAL):
+        line = next(ln for ln in txt.splitlines() if ln.startswith(f"x{d.name} "))
+        assert " as=" in line and " ad=" in line
+    assert any(ln.split()[1] == "outp" for ln in txt.splitlines() if ln.startswith("cw"))

@@ -22,8 +22,8 @@ from dataclasses import dataclass, field
 
 import klayout.db as db
 
-from .comparator1g import CmpSizing, Dev, devices
-from .layout_cmp import DBU, L, R
+from .comparator1g import PINS, CmpSizing, Dev, devices
+from .layout_cmp import DBU, L, PEX_COEFF, R
 
 PIN = (67, 16)        # li1 pin purpose
 PIN_LBL = (67, 5)     # li1 label purpose
@@ -494,3 +494,57 @@ def junction_area_by_net(pl: Placement) -> dict:
                 out[net] = out.get(net, 0.0) + poly_.area() * DBU * DBU
                 break
     return out
+
+
+# ============================================================================ STEP 9
+# Post-placement parasitic estimate: what the placement already fixes (diffusion
+# area/perimeter per net) plus a wire estimate from the flylines (routing not done).
+MET1_W = 0.14
+WIRE_C_PER_UM = PEX_COEFF["area"]["met1"] * MET1_W + 2 * PEX_COEFF["fringe"]["met1"]   # F/um to substrate
+
+
+def estimated_parasitics(pl: Placement, detour: float = 1.0) -> dict:
+    """net -> {area, perim, wire_um, c_wire}: S/D diffusion area [um^2] and perimeter without the
+    gate edges [um] (abutted columns counted once), MST wire length [um] and its capacitance [F]."""
+    v = flat_view(pl)
+    diff = db.Region(v.top.begin_shapes_rec(v.li["diff"])).merged()
+    poly = db.Region(v.top.begin_shapes_rec(v.li["poly"])).merged()
+    sd = (diff - poly).merged()
+    pins = net_pins(pl)
+    out = {n: {"area": 0.0, "perim": 0.0, "wire_um": 0.0, "c_wire": 0.0} for n in pins}
+    for poly_ in sd.each():
+        b = poly_.bbox()
+        for net, pts in pins.items():
+            if any(b.contains(db.Point(round(q.x / DBU), round(q.y / DBU))) for q in pts):
+                one = db.Region(poly_)
+                out[net]["area"] += poly_.area() * DBU * DBU
+                out[net]["perim"] += (one.edges() - poly.edges()).length() * DBU
+                break
+    for net, pts in pins.items():
+        wl = detour * sum(abs(a.x - b.x) + abs(a.y - b.y) for a, b in mst_edges(pts))
+        out[net]["wire_um"] = wl
+        out[net]["c_wire"] = wl * WIRE_C_PER_UM
+    return out
+
+
+def placement_subckt(pl: Placement, pdk, sz: CmpSizing = FINAL, name: str = "cmp") -> str:
+    """Schematic devices + the placement estimate: per-net diffusion shared among the devices
+    on that net (in proportion to width) and the flyline wire capacitance to vss."""
+    est = estimated_parasitics(pl)
+    devs = devices(sz)
+    w_on = {}
+    for d in devs:
+        for n in (d.s, d.d):
+            w_on[n] = w_on.get(n, 0.0) + d.w
+    lines = [f".subckt {name} " + " ".join(PINS)]
+    for d in devs:
+        def share(n, key):
+            return est.get(n, {}).get(key, 0.0) * d.w / w_on[n]
+        lines.append(pdk.mos(d.name, d.d, d.g, d.s, d.b, d.w, d.l, d.kind) +
+                     f" as={share(d.s, 'area'):.4g} ad={share(d.d, 'area'):.4g}"
+                     f" ps={share(d.s, 'perim'):.4g} pd={share(d.d, 'perim'):.4g}")
+    for k, (net, e) in enumerate(sorted(est.items())):
+        if net not in ("vss", "vdd") and e["c_wire"] > 0:
+            lines.append(f"cw{k} {net} vss {e['c_wire']:.4e}")
+    lines.append(f".ends {name}")
+    return "\n".join(lines)
