@@ -298,13 +298,109 @@ s += [P("2.7 Changes from the approved plan", h1),
       bl("<b>M8 sheet resistance:</b> the ASAP7 tech LEF has no M8 resistance, so the IR-drop analysis uses "
          "M7's value, which is pessimistic.")]
 
-s += [P("2.8 Comparison with Chapter One (flat 8×8)", h2),
-      P(f"Chapter One's flat 8×8 WS array measured 0.28 pJ/MAC and 1.03 GHz; the tiled WS array reaches "
-        f"{ws['e_mac']:.3f} pJ/MAC and {1e3 / ws['pmin']:.2f} GHz. The two are not identical designs. Chapter One "
-        "included the edge skew/de-skew registers and the controller interface inside the array, whereas here the "
-        "skewing is done by the testbench, which plays the role of the feeder block. Flat OS was 0.50 pJ/MAC; "
-        f"tiled OS is {os_['e_mac']:.3f} pJ/MAC. The tile approach pays for itself mainly in turnaround: "
-        "one 10.8 µm tile is placed and routed once, and an array of any size is assembled in minutes.")]
+# Chapter One flat 8x8 (systolic3/build/signoff8_*_TT.rpt, ORFS logs of sa_ws8 / sa_os8)
+FLAT = {"ws": dict(die=(100.295, 100.295), std=4519, fmax=1.027, setup=26.7, hold=33.4, p=17.29, clk=4.16,
+                   e=0.28, util=96.0, run=39.8, route=22.8, mem=4.42, db=54),
+        "os": dict(die=(137.946, 137.946), std=8657, fmax=1.048, setup=45.4, hold=34.1, p=30.00, clk=8.01,
+                   e=0.50, util=94.3, run=75.3, route=44.4, mem=8.28, db=105)}
+HIER_TOOL = {"ws": dict(run=(1.8, 7.7), route=(0.7, 6.9), mem=1.24, db=5),
+             "os": dict(run=(3.2, 9.4), route=(1.7, 8.5), mem=1.27, db=8)}
+
+
+def pct(a, b): return f"{(b / a - 1) * 100:+.0f}%"
+
+
+def cmp_rows():
+    r = [["", "WS/IS flat", "WS/IS tiled", "Δ", "OS flat", "OS tiled", "Δ"]]
+    def add(name, fv, hv, fmt, better=None):
+        row = [name]
+        for d in ("ws", "os"):
+            a, b = fv(d), hv(d)
+            row += [fmt(a), f"<b>{fmt(b)}</b>", pct(a, b) if isinstance(a, float) else ""]
+        r.append(row)
+    fa = lambda d: FLAT[d]["die"][0] * FLAT[d]["die"][1] / 1e6
+    ha = lambda d: S[d]["area"] / 1e6
+    add("Die area (mm²)", fa, ha, lambda v: f"{v:.4f}")
+    add("Std-cell area (µm²)", lambda d: float(FLAT[d]["std"]), lambda d: float(64 * TILE[d]["std"]), lambda v: f"{v:,.0f}")
+    add("Fmax (GHz)", lambda d: FLAT[d]["fmax"], lambda d: 1e3 / S[d]["pmin"], lambda v: f"{v:.3f}")
+    add("Setup slack @ 1 GHz (ps)", lambda d: f"{FLAT[d]['setup']:+.1f}", lambda d: f"{S[d]['setup']:+.1f}", str)
+    add("Hold slack (ps)", lambda d: f"{FLAT[d]['hold']:+.1f}", lambda d: f"{S[d]['hold']:+.1f}", str)
+    add("Power @ 1 GHz (mW)", lambda d: FLAT[d]["p"], lambda d: S[d]["power"] * 1e3, lambda v: f"{v:.1f}")
+    add("Clock power (mW)", lambda d: FLAT[d]["clk"], lambda d: S[d]["clk"] * 1e3, lambda v: f"{v:.2f}")
+    add("Energy / MAC (pJ)", lambda d: FLAT[d]["e"], lambda d: S[d]["e_mac"], lambda v: f"{v:.3f}")
+    add("TOPS/W", lambda d: 2 / FLAT[d]["e"], lambda d: S[d]["topsw"], lambda v: f"{v:.2f}")
+    add("TOPS/mm² @ 1 GHz", lambda d: 0.128 / fa(d), lambda d: 0.128 / ha(d), lambda v: f"{v:.1f}")
+    add("TOPS/mm² @ Fmax", lambda d: 0.128 * FLAT[d]["fmax"] / fa(d), lambda d: 0.128e3 / S[d]["pmin"] / ha(d),
+        lambda v: f"{v:.1f}")
+    add("Utilisation (GLS)", lambda d: f"{FLAT[d]['util']:.1f}%", lambda d: f"{S[d]['util']:.1f}%", str)
+    return r
+
+
+def tool_rows():
+    r = [["", "WS flat", "WS tiled (tile + array)", "OS flat", "OS tiled (tile + array)"]]
+    def row(name, f, h): r.append([name, f("ws"), h("ws"), f("os"), h("os")])
+    row("Full PnR wall time", lambda d: f"{FLAT[d]['run']} min",
+        lambda d: f"<b>{sum(HIER_TOOL[d]['run']):.1f} min</b> ({HIER_TOOL[d]['run'][0]} + {HIER_TOOL[d]['run'][1]})")
+    row("Detailed route", lambda d: f"{FLAT[d]['route']} min",
+        lambda d: f"{HIER_TOOL[d]['route'][0]} + {HIER_TOOL[d]['route'][1]} min")
+    row("Speed-up", lambda d: "1×", lambda d: f"<b>{FLAT[d]['run'] / sum(HIER_TOOL[d]['run']):.1f}×</b>")
+    row("Peak memory", lambda d: f"{FLAT[d]['mem']} GB",
+        lambda d: f"<b>{HIER_TOOL[d]['mem']} GB</b> ({FLAT[d]['mem'] / HIER_TOOL[d]['mem']:.1f}× less)")
+    row("Final database", lambda d: f"{FLAT[d]['db']} MB", lambda d: f"{HIER_TOOL[d]['db']} MB")
+    r.append(["Sign-off (STA + power)", "30 s", "33 s (64 tile SPEFs)", "–", "–"])
+    r.append(["Activity VCD", "96 MB", "116 MB", "–", "–"])
+    return r
+
+
+W7 = [40 * mm, 21 * mm, 23 * mm, 13 * mm, 21 * mm, 23 * mm, 13 * mm]
+s += [PageBreak(), P("2.8 Comparison with Chapter One (flat 8×8)", h1),
+      P("Both versions use ASAP7 RVT at TT 0.7 V, a 1 GHz target, and power from the same kind of gate-level "
+        "simulation activity. The flat arrays are Chapter One's ORFS runs at the default 45% core utilisation. "
+        "The comparison slightly favours the tiled arrays: the flat ones also contain the edge skew/de-skew "
+        "registers and the controller interface, which the tiled arrays leave to the testbench."),
+      P("2.8.1 Silicon", h2),
+      table(cmp_rows(), W7),
+      P("Table 3. Flat versus tiled 8×8 arrays. Δ is tiled relative to flat. Tiled std-cell area is 64 × the "
+        "tile's, excluding the 9 spine buffers and tapcells.", cap),
+      bl("<b>Area:</b> the die shrinks (−22% WS, −9% OS) even though there are more standard cells, because each "
+         "tile is packed to 66–71% while the flat runs placed at 45%."),
+      bl("<b>Speed:</b> every tile-to-tile path is short and the same in every tile, and the spine gives about "
+         "2 ps skew between tiles, so Fmax rises 15% (WS) and 7% (OS). The flat array's worst path ran through "
+         "its edge skew registers."),
+      bl("<b>WS/IS energy:</b> 6% better, almost all of it from the clock: nine large spine buffers plus a 5-buffer "
+         "tree per tile cost 43% less than the flat global tree."),
+      bl("<b>OS energy:</b> 18% worse. Each OS tile carries 98 hold buffers (6,272 across the array), about 14% more "
+         "flip-flops than a flat OS PE, and its own 17-buffer clock tree, so clock power rises from 8.0 to "
+         "11.0 mW. Timing each tile on its own forces conservative hold fixing inside every tile. Budgeting hold "
+         "with the real neighbour delays should recover most of this; it has not been tried yet."),
+      P("2.8.2 Tool time, memory and data", h2),
+      table(tool_rows(), [38 * mm, 25 * mm, 44 * mm, 25 * mm, 44 * mm]),
+      P("Table 4. Wall-clock time and peak memory of the ORFS steps on the same machine, from the step logs. "
+        "Array-level detailed route is mostly pin-access analysis of the 64 tile instances, not real routing.", cap),
+      bl("<b>4–6× faster, 3.5–6.5× less memory.</b> The gap grows with array size. Chapter One's flat 16×16 "
+         "never finished detailed routing in reasonable time and was signed off at global route only. A tiled "
+         "16×16 reuses the same tile unchanged and reruns only the array step."),
+      bl("<b>Iteration cost:</b> a PE change reruns a 2–3 min tile flow plus the array step; in the flat flow it "
+         "is another full 40–75 min run. Sign-off time is about the same for both."),
+      P("2.8.3 Engineering effort", h2),
+      table([["", "Flat", "Tiled"],
+             ["Flow scripts and config", "~125 lines (stock ORFS)",
+              "~600 lines: pin planner, array generator, placement, power grid, wire stubs, clock spine, tile "
+              "abstracts, hierarchical sign-off"],
+             ["RTL changes", "none", "first-one-wins weight/input load (10 load pins); OS drain through the tiles"],
+             ["Problems that needed a fix", "1–2",
+              "8: pins re-placed, edge rails losing vias, router could not reach tile pins, ORFS stripping the "
+              "stub wires, missing M8 resistance, TritonCTS skewing OS by 108 ps, I/O timing paying the clock "
+              "insertion delay, M7 width rule"],
+             ["Each further run", "another full run", "reuse the tiles; only the array step reruns"]],
+            [40 * mm, 40 * mm, 95 * mm]),
+      P("Table 5. Engineering effort.", cap),
+      P("2.8.4 Verdict", h2),
+      P(f"For WS/IS the tiled array is better on every count: 22% less die area, 15% higher Fmax, 6% less energy "
+        f"({ws['e_mac']:.3f} pJ/MAC, {ws['topsw']:.1f} TOPS/W), 28–47% more TOPS/mm², and about 4× less tool "
+        f"time. OS gains area, speed and tool time but loses about 18% in energy ({os_['e_mac']:.3f} pJ/MAC); "
+        "the next step for OS is tile-level hold budgeting. The cost is a one-off ~600 lines of flow code and two "
+        "small RTL changes, which pays back from the second array size onward.")]
 
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm,
                         bottomMargin=16 * mm, title="Chapter Two - PE tiles and 8x8 arrays", author="")
