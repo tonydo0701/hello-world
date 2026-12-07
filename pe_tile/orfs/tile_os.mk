@@ -1,0 +1,17 @@
+# ORFS: pe_os hard tile for abutment (approved plan). Core = die, fixed pins, M1-M6.
+TILE_HOME := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+export PLATFORM          = asap7
+export CORNER            = TC
+export DESIGN_NAME       = pe_os
+export DESIGN_NICKNAME   = tile_os
+export VERILOG_FILES     = $(TILE_HOME)/rtl/pe_os.v
+export SDC_FILE          = $(TILE_HOME)/orfs/tile.sdc
+export DIE_AREA          = 0 0 16.2 16.2
+export CORE_AREA         = 0 0 16.2 16.2
+export FOOTPRINT_TCL     = $(TILE_HOME)/orfs/pins_os.tcl
+export MAX_ROUTING_LAYER = M6
+export PLACE_DENSITY     = 0.75
+export BUFFER_PORTS_ARGS = -inputs
+export TNS_END_PERCENT   = 100
+# y=0 VSS rail is shared by abutment (vias land in the neighbour / array grid); IR check runs at array level
+export GND_NETS_VOLTAGES =

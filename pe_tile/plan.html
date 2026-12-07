@@ -1,0 +1,318 @@
+<title>INT8 PE Tile Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: physical-design plan for review by the chip lead
+   IDEA a cell datasheet: the tile drawn to scale, every pin and strap at its real coordinate
+   PICTURE the 10.8 µm PE tile with pins, straps and clock pin, to scale
+   COLOUR white ground, black ink; emerald = activations, blue = partial sums, orange = weight load, magenta = clock, red/grey = VDD/VSS
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk, JetBrains Mono for coordinates and SDC
+   LAYOUT laptop: title + key figures left, tile drawing right; phone: title, drawing, figures, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1210);--ink:light-dark(#101412,#e9eeeb);--mute:light-dark(#56605b,#9aa59f);--rule:light-dark(#d9dfdb,#2a3430);--panel:light-dark(#f4f7f5,#151c19);--pink:light-dark(#ffd6e0,#3a1f27);
+--a:light-dark(#00a86b,#2fd394);--p:light-dark(#2f5bd3,#7a9cff);--s:light-dark(#c2410c,#ff8a4c);--ck:light-dark(#c3166a,#ff6fb1);--vdd:light-dark(#d93a2b,#ff7a6b);--vss:light-dark(#5a625e,#a7b0ab);--row:light-dark(#eef1ef,#1a2320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:52ch}
+.first{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.first{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font:13px "Schibsted Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .m{font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.two{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code,pre{font-family:"JetBrains Mono",monospace;font-size:13px}
+pre{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin:0;line-height:1.5;overflow-x:auto}
+.tag{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.ask{background:var(--pink);padding:16px 18px;border-radius:4px}
+.ask ol{margin:6px 0 0;padding-left:20px}.ask li{margin-bottom:6px}
+.sec{border-top:1px solid var(--rule)}
+.note{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap first">
+  <div>
+    <h1>INT8 PE tile: abut 64 of them and the 8 × 8 array is done</h1>
+    <p class="lede">Each weight-stationary INT8 processing element (PE) is laid out once as a 10.8 µm square hard tile. The tiles abut, so every PE input lands exactly on its neighbour's output pin. Power rails and straps continue across tile edges, and the only logic outside the tiles is the clock buffers.</p>
+    <div class="figs">
+      <div><b>10.8 × 10.8 µm</b><span>200 sites × 40 rows</span></div>
+      <div><b>~62 %</b><span>estimated cell utilisation</span></div>
+      <div><b>93 pins</b><span>46 in, 46 out, clk</span></div>
+      <div><b>860 ps</b><span>input-to-flop budget</span></div>
+      <div><b>100 ps</b><span>flop-to-output budget</span></div>
+      <div><b>86.4 µm</b><span>8 × 8 array edge</span></div>
+    </div>
+    <p class="note">All at TT, 0.70 V, 1 GHz. Proposed plan for review; nothing has been run through place and route yet.</p>
+  </div>
+  <div>
+    <div class="scroll"><svg id="tile" viewBox="0 0 720 600" style="min-width:560px" role="img" aria-label="PE tile to scale with pins and power straps"></svg></div>
+    <div class="key">
+      <span><i style="background:var(--a)"></i>a, a_bank (M4)</span>
+      <span><i style="background:var(--p)"></i>partial sum p (M5)</span>
+      <span><i style="background:var(--s)"></i>weights s0, s1, ld, lb (M5)</span>
+      <span><i style="background:var(--ck)"></i>clk (M6)</span>
+      <span><i style="background:var(--vdd)"></i>VDD</span>
+      <span><i style="background:var(--vss)"></i>VSS</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div>
+    <h2>Every pin sits on the same track as its partner on the opposite edge</h2>
+    <p>Data moves in two directions. Activations enter on the west edge and leave on the east edge at the same y. Partial sums and the weight-load chain enter on the north edge and leave on the south edge at the same x. Because all 64 tiles are identical, each output pin then touches the matching input pin of the next tile. No routing is needed between tiles.</p>
+    <p>All 46 outputs come straight from a flip-flop. No input reaches an output without passing through a flop, so delays never chain across tiles.</p>
+    <h3>Pin rules</h3>
+    <p class="note">West and east pins: M4, 0.024 µm wide, 0.15 µm deep, on M4 tracks (y = 0.012 + 0.048k). North and south pins: M5, on M5 tracks (x = 0.012 + 0.048k). Pins are 5 tracks (0.24 µm) apart, and every pin stays at least 0.4 µm clear of the M5 power straps.</p>
+  </div>
+  <div class="scroll"><table id="pins"><thead><tr><th>Signal</th><th>Bits</th><th>In edge → out edge</th><th>Layer</th><th class="n">Coordinate (µm)</th><th>Feeds</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div class="scroll"><svg id="abut" viewBox="0 0 640 560" style="min-width:500px" role="img" aria-label="Two by two tiles abutted"></svg></div>
+  <div>
+    <h2>Abutment joins signals, rails and straps without extra wiring</h2>
+    <p><b>Signals.</b> An east pin of one tile and the west pin of the tile to its right share a y coordinate and touch at the shared edge. The same holds for south and north pins.</p>
+    <p><b>Rails.</b> The tile has 40 rows, an even number, so its top and bottom edges carry the same rail (VSS). The M1/M2 rails are centred on the tile edge, and each pair of stacked tiles shares one rail.</p>
+    <p><b>Straps.</b> The M5 and M6 power straps repeat every 5.4 µm, and the tile is exactly 2 × 5.4 µm. Across the array the straps therefore run as continuous lines at a uniform pitch.</p>
+    <p><b>Core equals die.</b> The tile has no core margin or halo, so rows start at x = 0 and end at x = 10.8. Every row ends in a tap cell, which costs about 1.2 µm² per tile.</p>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Each tile edge splits the 1000 ps cycle into a fixed contract</h2>
+  <p>A path that crosses a tile edge starts at a flop in one PE and ends at a flop in its neighbour. The cycle is split between them so that each tile can be timed on its own: the source tile gets 100 ps to its output pin, and the destination tile gets 860 ps from its input pin. The remaining 40 ps covers clock skew between tiles and clock uncertainty.</p>
+  <div class="scroll"><svg id="budget" viewBox="0 0 1000 250" style="min-width:720px" role="img" aria-label="Timing budget across one tile boundary"></svg></div>
+  <div class="two" style="margin-top:18px">
+    <div class="scroll"><table><thead><tr><th>Path through the tile</th><th class="n">Budget</th><th class="n">Expected</th><th>Note</th></tr></thead><tbody>
+      <tr><td><span class="tag" style="background:var(--a)"></span>a_in, a_bank → bank mux → 8 × 8 multiply → 19-bit add → p flop</td><td class="n">860 ps</td><td class="n">≈ 770 ps</td><td>Critical path. The measured INT8 PE flop-to-flop delay is 741 ps, plus about 25 ps for the bank mux.</td></tr>
+      <tr><td><span class="tag" style="background:var(--p)"></span>p_in → 19-bit add → p flop</td><td class="n">860 ps</td><td class="n">≈ 300 ps</td><td>Comfortable.</td></tr>
+      <tr><td><span class="tag" style="background:var(--s)"></span>ld_in, lb_in → load enables → 16 weight flops</td><td class="n">860 ps</td><td class="n">≈ 150 ps</td><td>Fan-out of 17; buffered inside the tile.</td></tr>
+      <tr><td><span class="tag" style="background:var(--a)"></span>a_in → m flop; s_in → s flop; ld_in → ld flop</td><td class="n">≥ 30 ps</td><td class="n">≈ 30–40 ps</td><td>Pass-through paths, checked for hold: no logic, and the neighbour drives the pin directly. Hold buffers are added only if needed.</td></tr>
+      <tr><td>Any flop → output pin</td><td class="n">≤ 100 ps</td><td class="n">≈ 50–60 ps</td><td>clk→Q plus local wire. Output flops are placed near their pins.</td></tr>
+    </tbody></table></div>
+    <div><pre id="sdc"></pre><p class="note" style="margin-top:8px">Times in ps and loads in fF, matching the ASAP7 libraries. Hold uncertainty adds to −20, so every output must hold for at least 30 ps, which is the input minimum the neighbouring tile assumes.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div>
+    <h2>The tile uses M1–M6; M7–M9 are left to the array for power and clock</h2>
+    <p>Inside the tile, the power grid follows the ASAP7 reference grid unchanged:</p>
+    <ul>
+      <li>M1/M2 rails along every row;</li>
+      <li>vertical M5 straps;</li>
+      <li>horizontal M6 straps, exported as the tile's power pins.</li>
+    </ul>
+    <p>Signals route on M2–M6. The array adds its own M7/M8 straps, which drop onto the tile's M6 straps, and routes the clock on M7/M8 down to each tile's M6 clock pin. The tile's abstract view (LEF) therefore marks M1–M6 as blocked and leaves M7 and above free.</p>
+    <div class="scroll"><table><thead><tr><th>Layer</th><th>Dir.</th><th>Pitch</th><th>Inside the tile</th><th>Array level</th></tr></thead><tbody id="stack"></tbody></table></div>
+  </div>
+  <div>
+    <div class="scroll"><table><thead><tr><th>Power element</th><th class="n">Width</th><th class="n">Pitch</th><th class="n">Positions in tile (µm)</th></tr></thead><tbody>
+      <tr><td><span class="tag" style="background:var(--vss)"></span>M1, M2 follow-pin rails</td><td class="n">0.018</td><td class="n">0.27</td><td class="n">y = 0, 0.27 … 10.8 (VSS at 0 and 10.8)</td></tr>
+      <tr><td><span class="tag" style="background:var(--vdd)"></span>M5 VDD strap</td><td class="n">0.120</td><td class="n">5.4</td><td class="n">x = 0.300, 5.700</td></tr>
+      <tr><td><span class="tag" style="background:var(--vss)"></span>M5 VSS strap</td><td class="n">0.120</td><td class="n">5.4</td><td class="n">x = 0.492, 5.892</td></tr>
+      <tr><td><span class="tag" style="background:var(--vdd)"></span>M6 VDD strap (pin)</td><td class="n">0.288</td><td class="n">5.4</td><td class="n">y = 0.513, 5.913</td></tr>
+      <tr><td><span class="tag" style="background:var(--vss)"></span>M6 VSS strap (pin)</td><td class="n">0.288</td><td class="n">5.4</td><td class="n">y = 0.897, 6.297</td></tr>
+    </tbody></table></div>
+    <p class="note" style="margin-top:10px">Positions are the lower or left edge of each strap. The straps sit well inside the tile, so none is split by a tile edge.</p>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div class="scroll"><svg id="array" viewBox="0 0 720 560" style="min-width:540px" role="img" aria-label="8 by 8 array with clock buffers on the west side"></svg></div>
+  <div>
+    <h2>Outside the tiles there are only nine clock buffers</h2>
+    <p>The clock tree has three levels:</p>
+    <ul>
+      <li>A root buffer drives eight row buffers placed in a 2.2 µm column on the west side of the array.</li>
+      <li>Each row buffer drives a horizontal M8 trunk across its row.</li>
+      <li>From the trunk, a short M7 drop reaches each tile's M6 clock pin.</li>
+    </ul>
+    <p>All 64 tiles contain the same internal clock tree, so tile-to-tile skew comes only from the trunks and row buffers. I expect under 10 ps, inside the 20 ps the timing contract allows. This is an estimate, to be confirmed by array-level timing analysis.</p>
+    <p>Array edges carry no logic either:</p>
+    <ul>
+      <li>The west tiles take the skewed activations.</li>
+      <li>The north tiles take p = 0, the weight rows, and ld/lb.</li>
+      <li>The south tiles hand partial sums to the output de-skew, which, like the input skew, belongs to the block outside the array.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div>
+    <h2>The PE changes slightly from the array version to remove every broadcast signal</h2>
+    <p>In the current <code>sa_ws</code> array, two control signals reach every PE at the same moment: the load enable and the load bank. A tile array has no room for those nets. In the tile version they travel down the column with the weights, one row per cycle, as two extra registered bits (ld, lb).</p>
+    <p>Each row still keeps the right weight, because the enable arrives one cycle later than at the row above, as the weight data does. The PE also loses its reset: the controller holds ld = 0 for 8 cycles after power-up, which clears the ld/lb chain.</p>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Item</th><th>Array PE (sa_ws)</th><th>Tile PE</th></tr></thead><tbody>
+    <tr><td>Load enable, bank</td><td>broadcast to all PEs</td><td>travels down the column, 2 flops</td></tr>
+    <tr><td>Reset</td><td>none in PE (array edge)</td><td>none; controller flushes for 8 cycles</td></tr>
+    <tr><td>Partial-sum width</td><td>19 bit (16 + log2 8)</td><td>19 bit</td></tr>
+    <tr><td>Flip-flops</td><td>44</td><td>46</td></tr>
+    <tr><td>Outputs</td><td>flops</td><td>flops, placed next to their pins</td></tr>
+    <tr><td>Input → output logic</td><td>none</td><td>none, checked as part of signoff</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div class="ask">
+    <h2 style="font-size:22px">Please confirm before I run place and route</h2>
+    <ol>
+      <li><b>Tile size 10.8 × 10.8 µm.</b> The fallback is 10.8 × 13.5 µm with a 4.5 µm M6 pitch, if routing on M2–M6 is too tight.</li>
+      <li><b>Layer split.</b> The tile uses M1–M6; M7–M9 are left to the array for power and clock.</li>
+      <li><b>Timing split per edge:</b> 100 ps out, 20 ps skew, 860 ps in, 20 ps uncertainty.</li>
+      <li><b>RTL change.</b> ld/lb travel down the column, and the PE has no reset.</li>
+      <li><b>Pin order.</b> Load signals on the left half of the north/south edges, partial sums on the right half. a_bank is the top pin on the west/east edges.</li>
+    </ol>
+  </div>
+  <div>
+    <h2 style="font-size:22px">What happens next</h2>
+    <p>Once you approve, the build runs in four steps:</p>
+    <ol>
+      <li>Write the tile RTL and its self-checking testbench.</li>
+      <li>Run OpenROAD-flow-scripts with core = die, fixed pins (<code>place_pin</code>) and the SDC above.</li>
+      <li>Check the four constraint groups, hold, and the absence of input-to-output paths.</li>
+      <li>Export the abstract view, then check abutment on a 2 × 2 array before building 8 × 8.</li>
+    </ol>
+    <p class="note">Risks:</p>
+    <ul class="note">
+      <li>Routing congestion on six layers at ~62 % utilisation.</li>
+      <li>Hold buffers on the pass-through paths.</li>
+      <li>M6/M7 track grids (0.064 µm) do not divide 10.8 µm, so clock-pin access shifts slightly from column to column. The clock pin is 0.4 µm wide, enough for six M7 tracks, to absorb this.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const T=10.8;
+// pin plan (µm, tile origin lower-left)
+const WE=["a[0]","a[1]","a[2]","a[3]","a[4]","a[5]","a[6]","a[7]","a_bank"].map((n,k)=>({n,y:+(4.332+0.24*k).toFixed(3)}));
+const L=["ld","lb"];for(let i=0;i<8;i++)L.push(`s0[${i}]`,`s1[${i}]`);
+const NSl=L.map((n,k)=>({n,x:+(1.020+0.24*k).toFixed(3)}));
+const NSp=Array.from({length:19},(_,k)=>({n:`p[${k}]`,x:+(6.252+0.24*k).toFixed(3)}));
+const M5=[[0.300,"vdd"],[0.492,"vss"],[5.700,"vdd"],[5.892,"vss"]], M6=[[0.513,"vdd"],[0.897,"vss"],[5.913,"vdd"],[6.297,"vss"]];
+const CLK={x0:4.8,x1:5.2,y:3.216};
+
+// ---- hero tile
+const S=44, ox=104, oy=58; // px per µm, origin of tile (top-left in svg)
+const X=x=>ox+x*S, Y=y=>oy+(T-y)*S;
+let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>`;
+for(let r=0;r<40;r++) if(r%2) h+=`<rect x="${X(0)}" y="${Y((r+1)*0.27)}" width="${T*S}" height="${0.27*S}" fill="var(--row)"/>`;
+for(let r=0;r<=40;r++) h+=`<line x1="${X(0)}" x2="${X(T)}" y1="${Y(r*0.27)}" y2="${Y(r*0.27)}" stroke="${r%2?'var(--vdd)':'var(--vss)'}" stroke-width=".6" opacity=".55"/>`;
+M5.forEach(([x,n])=>h+=`<rect x="${X(x)}" y="${Y(T)}" width="${0.12*S}" height="${T*S}" fill="var(--${n})" opacity=".8"/>`);
+M6.forEach(([y,n])=>h+=`<rect x="${X(0)}" y="${Y(y+0.288)}" width="${T*S}" height="${0.288*S}" fill="var(--${n})" opacity=".45"/>`);
+h+=`<rect x="${X(0)}" y="${Y(T)}" width="${T*S}" height="${T*S}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+const pl=8; // drawn pin length px
+WE.forEach(p=>{h+=`<rect x="${X(0)}" y="${Y(p.y)-1.5}" width="${pl}" height="3" fill="var(--a)"/><rect x="${X(T)-pl}" y="${Y(p.y)-1.5}" width="${pl}" height="3" fill="var(--a)"/>`});
+NSl.forEach(p=>{h+=`<rect x="${X(p.x)-1.5}" y="${Y(T)}" width="3" height="${pl}" fill="var(--s)"/><rect x="${X(p.x)-1.5}" y="${Y(0)-pl}" width="3" height="${pl}" fill="var(--s)"/>`});
+NSp.forEach(p=>{h+=`<rect x="${X(p.x)-1.5}" y="${Y(T)}" width="3" height="${pl}" fill="var(--p)"/><rect x="${X(p.x)-1.5}" y="${Y(0)-pl}" width="3" height="${pl}" fill="var(--p)"/>`});
+h+=`<rect x="${X(CLK.x0)}" y="${Y(CLK.y)-4}" width="${(CLK.x1-CLK.x0)*S}" height="8" fill="var(--ck)"/><text x="${X(CLK.x1)+8}" y="${Y(CLK.y)+4}">clk (M6)</text>`;
+// edge labels and flow arrows
+h+=`<text x="${X(0)-10}" y="${Y(5.3)-14}" text-anchor="end">a[7:0]</text><text x="${X(0)-10}" y="${Y(5.3)+2}" text-anchor="end">a_bank</text><text x="${X(0)-10}" y="${Y(5.3)+18}" text-anchor="end">in →</text>`;
+h+=`<text x="${X(T)+10}" y="${Y(5.3)-6}">→ out</text><text x="${X(T)+10}" y="${Y(5.3)+10}">to east</text>`;
+h+=`<text x="${X(3.06)}" y="${Y(T)-26}" text-anchor="middle">ld, lb, s0, s1 in</text><text x="${X(8.41)}" y="${Y(T)-26}" text-anchor="middle">p[18:0] in</text>`;
+h+=`<line x1="${X(3.06)}" x2="${X(3.06)}" y1="${Y(T)-20}" y2="${Y(T)-4}" stroke="var(--mute)" marker-end="url(#ar)"/><line x1="${X(8.41)}" x2="${X(8.41)}" y1="${Y(T)-20}" y2="${Y(T)-4}" stroke="var(--mute)" marker-end="url(#ar)"/>`;
+h+=`<text x="${X(3.06)}" y="${Y(0)+32}" text-anchor="middle">out to south</text><text x="${X(8.41)}" y="${Y(0)+32}" text-anchor="middle">p out to south</text>`;
+h+=`<text x="${X(0.396)}" y="${Y(0)+52}" text-anchor="middle" class="m">M5 0.30</text><text x="${X(5.796)}" y="${Y(0)+52}" text-anchor="middle" class="m">M5 5.70</text>`;
+h+=`<text x="${X(T)+10}" y="${Y(0.7)+4}" class="m">M6 VDD 0.51</text><text x="${X(T)+10}" y="${Y(6.1)+4}" class="m">M6 VDD 5.91</text>`;
+h+=`<text x="${X(0)}" y="${Y(0)+72}" class="m">x = 0</text><text x="${X(T)}" y="${Y(0)+72}" class="m" text-anchor="end">x = 10.8 µm</text>`;
+document.getElementById('tile').innerHTML=h;
+
+// ---- pin table
+const rows=[
+ ["a[7:0]",8,"West → east","M4",`y = ${WE[0].y} … ${WE[7].y}`,"mux, multiplier, m flop","a"],
+ ["a_bank",1,"West → east","M4",`y = ${WE[8].y}`,"bank mux select, m flop","a"],
+ ["ld, lb",2,"North → south","M5",`x = ${NSl[0].x}, ${NSl[1].x}`,"load enables, ld/lb flops","s"],
+ ["s0[7:0], s1[7:0]",16,"North → south","M5",`x = ${NSl[2].x} … ${NSl[17].x} (interleaved)`,"bank-0 / bank-1 weight flops","s"],
+ ["p[18:0]",19,"North → south","M5",`x = ${NSp[0].x} … ${NSp[18].x}`,"adder, p flop","p"],
+ ["clk",1,"Interior","M6",`x ${CLK.x0}–${CLK.x1}, y ${CLK.y}`,"tile clock tree root","ck"],
+ ["VDD, VSS","—","All edges","M6 straps",`y = 0.513 / 0.897, +5.4`,"tile power grid","vdd"]];
+document.querySelector('#pins tbody').innerHTML=rows.map(r=>`<tr><td><span class="tag" style="background:var(--${r[6]})"></span><code>${r[0]}</code></td><td class="n">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+
+// ---- 2x2 abutment
+{const s=20,o=70,t=T*s,A=(i,j,x,y)=>[o+j*t+x*s,o+i*t+(T-y)*s];let g=h0=`<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){const[x0,y0]=A(i,j,0,T);g+=`<rect x="${x0}" y="${y0}" width="${t}" height="${t}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.2"/>`;
+  WE.forEach(p=>{const[a,b]=A(i,j,0,p.y);g+=`<rect x="${a}" y="${b-1}" width="6" height="2" fill="var(--a)"/><rect x="${a+t-6}" y="${b-1}" width="6" height="2" fill="var(--a)"/>`});
+  [...NSl,...NSp].forEach((p,k)=>{const[a,b]=A(i,j,p.x,T);const c=k<18?'var(--s)':'var(--p)';g+=`<rect x="${a-1}" y="${b}" width="2" height="6" fill="${c}"/><rect x="${a-1}" y="${b+t-6}" width="2" height="6" fill="${c}"/>`});
+  const[cx,cy]=A(i,j,5,3.216);g+=`<rect x="${cx-4}" y="${cy-2.5}" width="8" height="5" fill="var(--ck)"/>`;}
+ M5.forEach(([x,n])=>{for(let j=0;j<2;j++){const[a,b]=A(0,j,x,T);g+=`<rect x="${a}" y="${b-30}" width="2.4" height="${2*t+60}" fill="var(--${n})" opacity=".75"/>`}});
+ M6.forEach(([y,n])=>{for(let i=0;i<2;i++){const[a,b]=A(i,0,0,y+0.288);g+=`<rect x="${a-30}" y="${b}" width="${2*t+60}" height="${0.288*s}" fill="var(--${n})" opacity=".4"/>`}});
+ const[ex,ey]=A(0,0,T,5.3);g+=`<circle cx="${ex}" cy="${ey}" r="22" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${ex}" y="${ey-30}" text-anchor="middle">a_out meets a_in</text>`;
+ const[sx,sy]=A(0,1,8.4,0);g+=`<circle cx="${sx}" cy="${sy}" r="22" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${sx}" y="${sy+40}" text-anchor="middle">p_out meets p_in</text>`;
+ g+=`<text x="${o}" y="${o-40}">M5 straps run unbroken down each column</text><text x="${o+2*t+48}" y="${o+t*0.35}" class="m" transform="rotate(90 ${o+2*t+48} ${o+t*0.35})">M6 straps run unbroken along each row</text>`;
+ g+=`<line x1="${o}" x2="${o+2*t}" y1="${o+2*t+34}" y2="${o+2*t+34}" stroke="var(--ink)" marker-start="url(#ar2)" marker-end="url(#ar2)"/><text x="${o+t}" y="${o+2*t+52}" text-anchor="middle" class="m">21.6 µm = 2 tiles, 4 strap pitches</text>`;
+ document.getElementById('abut').innerHTML=g;}
+
+// ---- timing budget bar
+{const W=1000,x0=40,x1=960,k=(x1-x0)/1000,P=v=>x0+v*k;let g='';
+ const seg=[[0,100,"Source tile: clk→Q + wire to pin","≤ 100","var(--s)"],[100,120,"Skew","20","var(--vss)"],[120,980,"Destination tile: pin → mux → multiply → add → flop setup","≤ 860","var(--a)"],[980,1000,"Unc.","20","var(--vss)"]];
+ seg.forEach(([a,b,l,v,c],i)=>{g+=`<rect x="${P(a)}" y="70" width="${(b-a)*k-2}" height="38" fill="${c}" opacity="${i%2?'.45':'.9'}"/>`;
+  if(i==2) g+=`<text x="${P(a)+8}" y="94" style="fill:#fff;stroke:none;font-weight:600">${l}  ${v} ps</text>`;
+  else if(i==0) g+=`<text x="${P(a)+8}" y="94" style="fill:#fff;stroke:none;font-weight:600">${v} ps</text><text x="${P(0)}" y="56">Source tile: clk→Q + wire to pin</text>`;
+  else if(i==1) g+=`<text x="${P(110)}" y="132" text-anchor="middle" class="m">skew 20</text>`;
+  else g+=`<text x="${P(1000)}" y="56" text-anchor="end">uncertainty 20 ps</text>`;});
+ [0,120,1000].forEach(v=>g+=`<line x1="${P(v)}" x2="${P(v)}" y1="62" y2="116" stroke="var(--ink)"/><text x="${P(v)}" y="${v==120?152:132}" text-anchor="${v==1000?'end':v==0?'start':'middle'}" class="m">${v} ps</text>`);
+ g+=`<text x="${P(0)}" y="30">Clock edge at the source flop</text><text x="${P(1000)}" y="30" text-anchor="end">Next edge at the destination flop</text>`;
+ g+=`<rect x="${P(120)}" y="168" width="${770*k}" height="14" fill="var(--a)" opacity=".35"/><text x="${P(120)+6}" y="204" class="m">expected critical path ≈ 770 ps → about 90 ps of slack</text>`;
+ g+=`<text x="${P(0)}" y="236" class="m">input delay: max 120 / min 30   output delay: max 880 / min −20   uncertainty: setup 20 / hold 10</text>`;
+ document.getElementById('budget').innerHTML=g;}
+
+// ---- SDC
+document.getElementById('sdc').textContent=`# PE tile: inputs come straight from a neighbour's flop,
+# outputs go straight to a neighbour's input pin.
+create_clock -name core_clock -period 1000 [get_ports clk]
+set_clock_uncertainty -setup 20 [get_clocks core_clock]
+set_clock_uncertainty -hold  10 [get_clocks core_clock]
+set_clock_transition 25 [get_clocks core_clock]
+
+set ins  [all_inputs -no_clocks]
+set outs [all_outputs]
+set_input_delay  -max 120 -clock core_clock $ins  ;# 100 + 20 skew
+set_input_delay  -min  30 -clock core_clock $ins  ;# min clk->Q
+set_driving_cell -lib_cell DFFHQNx1_ASAP7_75t_R -pin QN $ins
+
+set_output_delay -max 880 -clock core_clock $outs ;# 100 ps left
+set_output_delay -min -20 -clock core_clock $outs ;# hold >= 30
+set_load 1.0 $outs                                 ;# 1 buffer
+set_max_transition 60 [current_design]`;
+
+// ---- layer stack
+const st=[["M9","V","0.080","—","top power straps"],["M8","H","0.080","—","clock trunks, power straps"],["M7","V","0.064","—","clock drops, power straps"],["M6","H","0.064","signals, VDD/VSS straps (pins), clk pin","lands on tile straps"],["M5","V","0.048","signals, VDD/VSS straps, N/S pins","—"],["M4","H","0.048","signals, W/E pins","—"],["M3","V","0.036","signals","—"],["M2","H","0.036","signals, follow-pin rails","—"],["M1","V","0.036","cell pins, follow-pin rails","—"]];
+document.getElementById('stack').innerHTML=st.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+// ---- 8x8 array
+{const s=5.4,o=96,oy=40,t=T*s;let g=`<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ck)"/></marker></defs>`;
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++) g+=`<rect x="${o+j*t}" y="${oy+i*t}" width="${t-1}" height="${t-1}" fill="var(--panel)" stroke="var(--rule)"/><rect x="${o+j*t+4.8*s}" y="${oy+i*t+(T-3.216)*s-1.5}" width="${0.4*s+2}" height="3" fill="var(--ck)"/>`;
+ g+=`<rect x="${o-26}" y="${oy}" width="18" height="${8*t}" fill="var(--pink)" stroke="var(--ck)" stroke-dasharray="3 2"/>`;
+ for(let i=0;i<8;i++){const y=oy+i*t+(T-3.216)*s;g+=`<rect x="${o-24}" y="${y-5}" width="14" height="10" fill="var(--ck)"/><line x1="${o-10}" x2="${o+8*t-4}" y1="${y}" y2="${y}" stroke="var(--ck)" stroke-width="1.6"/>`;}
+ const ry=oy+4*t;g+=`<rect x="${o-70}" y="${ry-9}" width="18" height="18" fill="var(--ck)"/><line x1="${o-52}" x2="${o-38}" y1="${ry}" y2="${ry}" stroke="var(--ck)" stroke-width="2"/><line x1="${o-38}" x2="${o-38}" y1="${oy+(T-3.216)*s}" y2="${oy+7*t+(T-3.216)*s}" stroke="var(--ck)" stroke-width="2"/>`;
+ for(let i=0;i<8;i++){const y=oy+i*t+(T-3.216)*s;g+=`<line x1="${o-38}" x2="${o-25}" y1="${y}" y2="${y}" stroke="var(--ck)" stroke-width="1.6"/>`;}
+ g+=`<text x="${o-61}" y="${ry+30}" text-anchor="middle">root</text><text x="${o-17}" y="${oy+8*t+20}" text-anchor="middle">8 row buffers</text>`;
+ g+=`<text x="${o+4*t}" y="${oy-14}" text-anchor="middle">weights, ld/lb, p = 0 enter on the north edge</text>`;
+ g+=`<text x="${o+4*t}" y="${oy+8*t+20}" text-anchor="middle">partial sums leave south → output de-skew</text>`;
+ g+=`<text x="${o+8*t+10}" y="${oy+4*t-8}">M8 trunk per row</text><text x="${o+8*t+10}" y="${oy+4*t+10}">M7 drop to each clk pin</text>`;
+ g+=`<text x="${o+4*t}" y="${oy+8*t+44}" text-anchor="middle" class="m">8 × 10.8 = 86.4 µm square, plus a 2.2 µm buffer column</text>`;
+ document.getElementById('array').innerHTML=g;}
+}
+</script>
