@@ -12,5 +12,5 @@ SPICE subcircuits for the main analog blocks. They are written in plain SPICE
 | File | Contents |
 |---|---|
 | `tx_driver.sp` | SST slice (with ZCAL legs), pre-driver, 2:1 final mux |
-| `rx_afe.sp` | Termination + AC coupling, CTLE, VGA, AC testbench |
+| `rx_afe.sp` | Termination + AC coupling, CTLE, VGA (testbenches in `../sim/`) |
 | `clocking.sp` | CML buffer, LC-VCO core, PI core |

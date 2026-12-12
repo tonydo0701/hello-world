@@ -19,20 +19,23 @@ mt s vbn vss vss nch w=10u l=0.1u
 * Cap bank shown as one capacitor (cbank) - in silicon: 5b switched MIM.
 .subckt lc_vco vcop vcon vtune vddvco vss vbn cbank=0.55p
 lh1 vddvco vcop 0.15n
-lh2 vddvco vcon 0.15n
+lh2 vcon vddvco 0.15n
 klc lh1 lh2 0.5
 rpar vcop vcon 680
+* rpar = 2 x R_p (Q ~ 15 at 8 GHz) - lumped tank loss
 cbk vcop vcon {cbank}
-* varactor pair (accumulation-mode MOS in silicon): linear stand-in
-cv1 vcop vt 0.3p
-cv2 vcon vt 0.3p
+* varactor pair (accumulation-mode MOS in silicon): junction-varactor stand-in,
+* reverse-biased by (tank DC ~ VDDVCO) - VTUNE, so C falls as VTUNE falls.
+dv1 vt vcop dvar
+dv2 vt vcon dvar
 rvt vtune vt 10k
 m1 vcop vcon tail vss nch_lvt w=12u l=30n
 m2 vcon vcop tail vss nch_lvt w=12u l=30n
 mt tail vbn vss vss nch w=40u l=0.1u
 ctail tail vss 2p
 .ends lc_vco
-* Note: lh1+lh2 with k=0.5 gives L_diff = 2*0.15n*(1+0.5) = 0.45 nH.
+* Note: lh1 (VDD->VCOP) and lh2 (VCON->VDD) are wound so their mutual adds for the
+* differential current: L_diff = 2*0.15n*(1+0.5) = 0.45 nH.
 
 * ---- Phase interpolator core (one quadrant pair, current-summing) ----------------
 * itail_i/itail_q are the DAC currents (I0*w_I, I0*w_Q); supplied externally.

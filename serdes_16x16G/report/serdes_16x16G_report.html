@@ -1,0 +1,1581 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>16 x 16 Gb/s SerDes design report</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: #1d1d1f; }
+h1 { font-size: 19pt; margin: 0 0 8pt; color: #0f2f57; border-bottom: 2px solid #2370cd; padding-bottom: 4pt; }
+h2 { font-size: 13pt; margin: 14pt 0 5pt; color: #0f2f57; break-after: avoid; }
+h3 { font-size: 10.8pt; margin: 10pt 0 4pt; break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+section.chapter, section.toc { break-before: page; }
+figure { margin: 8pt 0 10pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 225mm; }
+figure.tall img { max-height: 200mm; }
+figcaption { font-size: 8.3pt; color: #444; margin-top: 3pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.4pt; break-inside: auto; }
+th { background: #eef3fa; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d0d7e2; padding: 3pt 5pt; vertical-align: top; }
+tr { break-inside: avoid; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.2pt; background: #f4f6f9; padding: 0 2pt; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 6.9pt; line-height: 1.25; background: #f7f9fc;
+      border: 1px solid #e1e6ee; padding: 6pt; white-space: pre; overflow: hidden; break-inside: avoid; }
+pre.net { font-size: 6.6pt; break-inside: auto; white-space: pre-wrap; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.cover .kicker { margin-top: 18mm; font-size: 10pt; letter-spacing: 2px; text-transform: uppercase; color: #2370cd; }
+.cover .title { font-size: 28pt; border: none; margin: 4pt 0; }
+.cover .subtitle { font-size: 12pt; color: #333; }
+.cover .meta { margin: 6pt 0 12pt; color: #666; }
+.status { background: #fff7ec; border-left: 4px solid #e07b1f; padding: 7pt 9pt; font-size: 8.8pt; margin-bottom: 10pt; }
+.note { background: #f3f6fb; border-left: 4px solid #2370cd; padding: 6pt 9pt; font-size: 8.8pt; }
+.badge { display: inline-block; padding: 0 5pt; border-radius: 3pt; font-weight: 600; font-size: 7.8pt; }
+.badge.ok { background: #e3f3e3; color: #1d6b1d; }
+.badge.open { background: #fde5e5; color: #a01c1c; }
+.badge.warn { background: #fff1d6; color: #8a5a00; }
+table.results td:nth-child(3) { width: 42%; }
+.cover table { font-size: 7.8pt; } .cover th, .cover td { padding: 2pt 4pt; } .cover .kicker { margin-top: 8mm !important; }
+.small { font-size: 8pt; color: #555; }
+ol.toc li { margin: 3pt 0; font-size: 10.5pt; }
+.twocol { display: flex; gap: 10pt; align-items: flex-start; }
+.twocol > div:first-child { flex: 0 0 42%; }
+</style></head><body>
+<section class="cover">
+<div class="kicker">Design report</div>
+<h1 class="title">16 × 16 Gb/s Wireline Transceiver</h1>
+<div class="subtitle">Architecture, schematics, layout and simulation, for 16 lanes of TX + RX at 16 Gb/s NRZ</div>
+<div class="meta">2026-12-12 · generic 28 nm-class CMOS · revision 1</div>
+<div class="status"><b>Status of this document.</b> The design, schematics and budgets are complete at the architecture and
+circuit level. Simulations are transistor-level (ngspice) with <b>placeholder device models</b>, plus behavioural system
+models. Layout views are floorplans and key-device placement on a generic layer set. Nothing here is foundry-verified.
+Section 7 lists exactly what remains.</div>
+<h2>Summary of results</h2>
+<table class="results"><thead><tr><th>Item</th><th>Target</th><th>Result</th><th>Method</th><th>Status</th></tr></thead><tbody><tr><td>TX swing (no FFE)</td><td>900 mVppd</td><td>≈ 900 mVppd settled (±450 mV levels); 20–80 % rise 9.0 ps</td><td>SPICE</td><td><span class="badge ok">Pass</span></td></tr><tr><td>TX output resistance</td><td>50 Ω ± 5 %</td><td>50.0 Ω / 49.9 Ω (N/P) at ZCAL codes 10 / 12; trim range 49–55 Ω</td><td>SPICE</td><td><span class="badge warn">Pass*</span></td></tr><tr><td>TX half-rate 2:1 mux</td><td>correct 16 Gb/s interleave</td><td>58 / 58 bits correct, no glitches</td><td>SPICE</td><td><span class="badge ok">Pass</span></td></tr><tr><td>RX return loss @ 8 GHz</td><td>≤ −10 dB</td><td>-18.0 dB with T-coil (-7.8 dB without)</td><td>SPICE</td><td><span class="badge ok">Pass</span></td></tr><tr><td>CTLE boost @ 8 GHz</td><td>0 … ≈ 13 dB</td><td>0.2 … 12.8 dB over R_S = 0 … 300 Ω</td><td>SPICE</td><td><span class="badge ok">Pass</span></td></tr><tr><td>Clock spine repeaters</td><td>keep swing ≥ 600 mVppd</td><td>742 mVppd after 3 stages (568 mVppd without peaking)</td><td>SPICE</td><td><span class="badge ok">Pass</span></td></tr><tr><td>LC-VCO tuning</td><td>covers 8.0 GHz</td><td>7.36 – 9.34 GHz over the 3 simulated bands</td><td>SPICE</td><td><span class="badge ok">Pass</span></td></tr><tr><td>Phase interpolator INL</td><td>≤ 1.5 ps</td><td>0.33 ps pp with pre-distorted DAC (4.7 ps linear)</td><td>SPICE</td><td><span class="badge ok">Pass</span></td></tr><tr><td>PLL loop</td><td>f_c ≈ 2 MHz, PM ≥ 50°</td><td>1.78 MHz, 56°, lock to 1 ppm in 1.7 µs</td><td>Behavioural</td><td><span class="badge ok">Pass</span></td></tr><tr><td>PLL integrated jitter</td><td>≤ 200 fs rms</td><td>409 fs (in-band −103 dBc/Hz); 198 fs needs −110 dBc/Hz</td><td>Behavioural</td><td><span class="badge open">Open</span></td></tr><tr><td>Link eye, 20 dB channel</td><td>open eye ≥ 40 mV</td><td>465 mV / 49 ps after CTLE + DFE (closed before EQ)</td><td>Behavioural</td><td><span class="badge ok">Pass</span></td></tr><tr><td>CDR frequency tracking</td><td>±300 ppm</td><td>locks in 160 ns; steady error ≤ 0.08 UI</td><td>Behavioural</td><td><span class="badge ok">Pass</span></td></tr><tr><td>CDR jitter tolerance</td><td>≥ 0.3 UIpp (high f)</td><td>0.28 UIpp @ 10 MHz, 0.38 @ 30 MHz, 0.34 @ 100 MHz</td><td>Behavioural</td><td><span class="badge warn">Marginal</span></td></tr><tr><td>ILRO quadrature (after QEC)</td><td>≤ 1°</td><td>0.84°; lock range ±680 MHz</td><td>Behavioural</td><td><span class="badge ok">Pass</span></td></tr><tr><td>DCC residual</td><td>≤ 0.5 ps</td><td>±0.15 ps (bang-bang dither)</td><td>Behavioural</td><td><span class="badge ok">Pass</span></td></tr></tbody></table>
+<p class="small">Pass* = meets target at nominal; process-spread trim still to be added (section 7.2).</p>
+</section>
+<section class="toc">
+<h1>Contents</h1>
+<ol class="toc">
+<li>Architecture: rates, floorplan, link, jitter and power budgets</li>
+<li>Transmitter and output driver (+ 2.8 simulation results)</li>
+<li>Receiver input buffer (+ 3.9 simulation results)</li>
+<li>Clock generation and distribution (+ 4.9 simulation results)</li>
+<li>Link-level simulation</li>
+<li>Layout</li>
+<li>Verification status and open issues</li>
+</ol>
+<p>Appendix A: Simulation setup · Appendix B: Netlists</p>
+<h2>Top-level block diagram</h2>
+<figure class=""><img src="../schematics/00_top_level.svg"><figcaption>Fig. 0.1: Macro (left) and one of the 16 lanes (right).</figcaption></figure>
+</section><section class="chapter"><h1>1. Architecture</h1>
+<h2>1.1 Why half-rate?</h2>
+<p>At 16 Gb/s one unit interval (UI) is 62.5 ps. A full-rate design would need a
+16 GHz clock on every lane, which costs a lot of CML power and makes it hard to
+hold the duty cycle. Half-rate clocking uses an <strong>8 GHz</strong> clock and both of its
+edges:</p>
+<ul>
+<li><strong>TX:</strong> two 8 Gb/s streams (even/odd) are combined by a 2:1 mux. The mux
+  selects EVEN while CK8 is high and ODD while CK8 is low.</li>
+<li><strong>RX:</strong> four samplers use the 4 phases of an 8 GHz clock: data at 0° and
+  180°, edges at 90° and 270°.</li>
+</ul>
+<p>The cost is that the <strong>duty cycle (TX) and the I/Q accuracy (RX) of the 8 GHz
+clock show up directly as timing error.</strong> Most of the clock tree design is about
+controlling those two errors (see 04_clock_tree.md).</p>
+<h2>1.2 One lane, data path and rates</h2>
+<pre><code>TX:  32b @ 500 MHz ─► 32:16 ─► 16:8 ─► 8:4 ─► 4:2 ─► 2:1 ─► pre-driver ─► SST driver ─► T-coil ─► TXP/N
+      (core clk)      1 GHz    2 GHz   4 GHz   8 Gb/s×2 16 Gb/s          (3-tap FFE)
+                      ◄────── clocks: CK8 ÷2 ÷2 ÷2 ÷2 (8 G / 4 G / 2 G / 1 G / 500 M) ──────►
+
+RX:  RXP/N ─► T-coil/ESD ─► 100 Ω term ─► CTLE ─► VGA ─► 4 samplers (+1-tap DFE) ─► 2:32 DES ─► 32b @ 500 MHz
+                                                            ▲  CK_D (0/180°), CK_E (90/270°)
+                                       ILRO (I/Q) ─► 2 × PI ┘      ▲ code[6:0]
+                                                                 BB-CDR (digital, 500 MHz)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Rate / frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core interface</td>
+<td>32 b × 500 MHz</td>
+</tr>
+<tr>
+<td>Last serializer stage (4:2)</td>
+<td>2 × 8 Gb/s, clocked by 4 GHz</td>
+</tr>
+<tr>
+<td>Final mux</td>
+<td>16 Gb/s, clocked by CK8 = 8 GHz</td>
+</tr>
+<tr>
+<td>RX samplers</td>
+<td>8 GHz clocks: 2 data samplers (0°/180°) at 8 Gb/s each, plus 2 edge samplers (90°/270°)</td>
+</tr>
+<tr>
+<td>Deserializer output</td>
+<td>32 b × 500 MHz (recovered clock domain)</td>
+</tr>
+</tbody>
+</table>
+<h2>1.3 Macro floorplan</h2>
+<p>Lanes sit in a row along the die edge, with a lane pitch of ≈ 200 µm (TX and RX
+bumps for one lane share a column). The common block (PLL, bias, impedance
+calibration) is in the middle, so that each clock arm only has to reach 8 lanes.</p>
+<pre><code>  ◄────────────── 1.6 mm ──────────────►◄─ 0.45 mm ─►◄────────────── 1.6 mm ──────────────►
+ ┌────┬────┬────┬────┬────┬────┬────┬────┬───────────┬────┬────┬────┬────┬────┬────┬────┬────┐
+ │ L0 │ L1 │ L2 │ L3 │ L4 │ L5 │ L6 │ L7 │  COMMON   │ L8 │ L9 │L10 │L11 │L12 │L13 │L14 │L15 │
+ │TX  │TX  │ .. │    │    │    │    │    │ LC-PLL    │    │    │    │    │    │    │    │    │
+ │RX  │RX  │ .. │    │    │    │    │    │ bias, ZCAL│    │    │    │    │    │    │    │    │
+ ├────┴────┴────┴────┴────┴────┴────┴────┴─────┬─────┴────┴────┴────┴────┴────┴────┴────┴────┤
+ │◄═══════════ clock spine (west arm) ═════════╪═════════ clock spine (east arm) ═══════════►│
+ └─────────────────────────────────────────────┴─────────────────────────────────────────────┘
+                                         die edge / bumps above
+</code></pre>
+<h2>1.4 Link budget (estimate)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TX launch (peak, transitions)</td>
+<td>900 mVppd</td>
+</tr>
+<tr>
+<td>TX FFE (typical: c₋₁ = −0.10, c₀ = 0.73, c₊₁ = −0.17)</td>
+<td>6.6 dB de-emphasis, so the steady level is 420 mVppd</td>
+</tr>
+<tr>
+<td>Channel loss @ 8 GHz</td>
+<td>20 dB (worst case)</td>
+</tr>
+<tr>
+<td>RX CTLE boost @ 8 GHz</td>
+<td>up to 13 dB (computed, see 03)</td>
+</tr>
+<tr>
+<td>RX VGA</td>
+<td>−3 … +6 dB flat</td>
+</tr>
+<tr>
+<td>DFE h1</td>
+<td>cancels up to ≈ 30 % of the cursor</td>
+</tr>
+<tr>
+<td>Required eye at sampler</td>
+<td>≥ 40 mVppd (sampler offset after cal ≤ 3 mV, noise ≈ 1 mV rms)</td>
+</tr>
+</tbody>
+</table>
+<p>Equalization split (total ≈ 22 dB): TX FFE ≈ 6 dB, CTLE ≈ 13 dB, DFE ≈ 3 dB
+equivalent.</p>
+<h2>1.5 Jitter budget (TX output, BER 1e-12, Q = 7.03)</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>RJ (rms)</th>
+<th>DJ (pk-pk)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LC-PLL (integrated 10 kHz–100 MHz)</td>
+<td>0.20 ps</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Spine + lane clock buffer</td>
+<td>0.15 ps</td>
+<td>1.0 ps (supply-induced)</td>
+</tr>
+<tr>
+<td>Final mux + pre-driver + driver</td>
+<td>0.10 ps</td>
+<td>0.5 ps (DCD after DCC)</td>
+</tr>
+<tr>
+<td>Residual ISI at pad (after FFE)</td>
+<td>—</td>
+<td>3.0 ps</td>
+</tr>
+<tr>
+<td>Crosstalk / supply</td>
+<td>—</td>
+<td>1.0 ps</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>0.27 ps → 3.8 ps pp</strong></td>
+<td><strong>5.5 ps</strong></td>
+</tr>
+<tr>
+<td><strong>TJ ≈ 9.3 ps = 0.15 UI</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>RX: the jitter tolerance target is ≥ 0.3 UIpp above the CDR corner (≈ 8 MHz).
+The RX budget includes PI INL (≤ 1.5 ps), I/Q error after QEC (≤ 1°, about
+0.35 ps), and sampler aperture.</p>
+<h2>1.6 Power estimate (per lane, TX + RX)</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>mW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TX serializer + divider chain</td>
+<td>4</td>
+</tr>
+<tr>
+<td>TX final muxes (3 taps × 2) + pre-drivers</td>
+<td>7</td>
+</tr>
+<tr>
+<td>TX SST driver (static current, 4.5 mA from 0.9 V)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>TX lane clock buffer + DCC</td>
+<td>3</td>
+</tr>
+<tr>
+<td>RX termination + CTLE</td>
+<td>6</td>
+</tr>
+<tr>
+<td>RX VGA + offset DACs</td>
+<td>4</td>
+</tr>
+<tr>
+<td>RX samplers + DFE</td>
+<td>6</td>
+</tr>
+<tr>
+<td>RX deserializer</td>
+<td>3</td>
+</tr>
+<tr>
+<td>RX ILRO</td>
+<td>4</td>
+</tr>
+<tr>
+<td>RX phase interpolators (2)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>CDR digital</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Shared PLL + spine (45 mW / 16)</td>
+<td>2.8</td>
+</tr>
+<tr>
+<td>Bias, calibration, misc.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>≈ 55 mW → 3.4 pJ/bit; macro ≈ 0.9 W</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>1.7 Calibration / start-up sequence</h2>
+<ol>
+<li>Bandgap and bias come up. The PLL locks (VCO cap-bank band select, then the analog loop).</li>
+<li><strong>Impedance calibration (ZCAL):</strong> the TX pull-up/pull-down codes and the RX
+   termination code are found against the external RCAL = 249 Ω (1 %). The codes
+   are broadcast to all 16 lanes.</li>
+<li>Per lane: DCC calibration (TX and RX clocks), ILRO frequency trim (QEC), and
+   CTLE/VGA/sampler offset calibration with the inputs shorted.</li>
+<li>Link training: the TX FFE is set (preset or back-channel), the RX adapts the
+   CTLE/VGA/DFE (sign-sign LMS using an error sampler), and the CDR locks.</li>
+<li>Mission mode: the CDR tracks continuously. Background offset and DCC
+   calibration loops run slowly (≈ kHz).</li>
+</ol></section><section class="chapter"><h1>2. Transmitter and output driver</h1>
+<p>The TX turns 32 parallel bits at 500 MHz into a 16 Gb/s NRZ signal, adds 3-tap
+feed-forward equalization (FFE), and drives a 50 Ω/side channel. It uses a
+<strong>source-series-terminated (SST) voltage-mode driver</strong>. For the same swing, this
+takes about 4× less current than a CML current-mode driver. That is because the
+driver's own output resistance is the source termination, so the current does
+not have to be split between an on-chip load and the channel.</p>
+<pre><code>32b@500M ─► SER 32:2 ─► FFE tap gen ─► 3 × (2:1 mux) ─► 3 × pre-driver ─► 30 SST slices/side ─► T-coil ─► pad
+                          (PRE/MAIN/POST)  @ CK8          (per slice)         (tap-mapped)
+</code></pre>
+<hr />
+<h2>2.1 Serializer and TX clocking</h2>
+<p>The serializer is a tree of 2:1 stages. Each stage doubles the rate and is
+clocked by a divided copy of the lane's CK8:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Inputs → outputs</th>
+<th>Clock</th>
+<th>Logic style</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32:16</td>
+<td>32 × 0.5 Gb/s → 16 × 1 Gb/s</td>
+<td>500 MHz</td>
+<td>static CMOS</td>
+</tr>
+<tr>
+<td>16:8</td>
+<td>→ 8 × 2 Gb/s</td>
+<td>1 GHz</td>
+<td>static CMOS</td>
+</tr>
+<tr>
+<td>8:4</td>
+<td>→ 4 × 4 Gb/s</td>
+<td>2 GHz</td>
+<td>static CMOS (TSPC latches)</td>
+</tr>
+<tr>
+<td>4:2</td>
+<td>→ 2 × 8 Gb/s (D_EVEN, D_ODD)</td>
+<td>4 GHz</td>
+<td>CMOS, retimed by CK8</td>
+</tr>
+<tr>
+<td>2:1 (final)</td>
+<td>→ 16 Gb/s</td>
+<td><strong>8 GHz (CK8)</strong></td>
+<td>clock-gated NAND mux</td>
+</tr>
+</tbody>
+</table>
+<p>The ÷2 dividers are CMOS (TSPC) from 4 GHz downward. The first ÷2 (8 → 4 GHz)
+is a CML latch pair followed by CML-to-CMOS conversion. Each stage's data is
+launched on the opposite clock edge from the edge that samples it in the next
+stage, which gives half a period of setup/hold margin at every step.
+A 4-entry FIFO at the 500 MHz boundary absorbs the unknown phase between the
+core clock and the divided lane clock.</p>
+<hr />
+<h2>2.2 Half-rate final 2:1 mux</h2>
+<figure><img src="../schematics/03_tx_final_mux.svg"><figcaption>final mux</figcaption></figure>
+<p><strong>Operating principle</strong></p>
+<pre><code>OUT = D_EVEN · CK8  +  D_ODD · CK8B          (NAND–NAND = AND–OR)
+
+CK8      ┌───┐   ┌───┐   ┌───┐
+         ┘   └───┘   └───┘   └──
+OUT      │ E0│ O0│ E1│ O1│ E2│ ...    each half period = 1 UI = 62.5 ps
+</code></pre>
+<ul>
+<li>While CK8 = 1, the upper NAND passes D_EVEN. While CK8 = 0, the lower NAND
+  passes D_ODD.</li>
+<li>For the output to be glitch-free, each input must be <strong>stable for its whole
+  select window</strong>. D_EVEN is launched by the 4:2 stage on the falling edge of
+  CK8, so it changes only while CK8 = 0, when it is not selected. D_ODD goes
+  through a latch that is transparent while CK8 = 1 and holds while CK8 = 0.
+  So the mux input for D_ODD also changes only while it is not selected.</li>
+<li><strong>Timing accuracy depends on the clock, not the data.</strong> The output edges are
+  set by CK8 edges, so the UI widths are set by the CK8 duty cycle:
+  UI_even = T·D, UI_odd = T·(1−D). A 1 % duty-cycle error (1.25 ps) becomes
+  2.5 ps of even/odd UI difference. This is why every lane has a DCC that keeps
+  |DCD| ≤ 0.5 ps (see 04_clock_tree.md).</li>
+<li>There is one mux per FFE tap (PRE, MAIN, POST) for each of P and N. All six
+  share one local CK8/CK8B buffer, so the taps stay aligned to within a few ps.</li>
+</ul>
+<p><strong>FFE tap streams in the half-rate domain</strong></p>
+<p>With MAIN even = d[2k] and MAIN odd = d[2k+1]:</p>
+<table>
+<thead>
+<tr>
+<th>Tap</th>
+<th>Needs</th>
+<th>Even input</th>
+<th>Odd input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRE (c₋₁)</td>
+<td>d[n+1]</td>
+<td>d[2k+1] = MAIN odd</td>
+<td>d[2k+2] = next MAIN even</td>
+</tr>
+<tr>
+<td>MAIN (c₀)</td>
+<td>d[n]</td>
+<td>d[2k]</td>
+<td>d[2k+1]</td>
+</tr>
+<tr>
+<td>POST (c₊₁)</td>
+<td>d[n−1]</td>
+<td>d[2k−1] = previous MAIN odd</td>
+<td>d[2k] = MAIN even</td>
+</tr>
+</tbody>
+</table>
+<p>So the taps are just the even/odd streams <strong>swapped and shifted by one 8 GHz
+period</strong>. In practice, MAIN is delayed by one flip-flop stage relative to the
+"PRE" source, so no look-ahead is needed.</p>
+<hr />
+<h2>2.3 SST driver slice</h2>
+<figure><img src="../schematics/01_tx_sst_slice.svg"><figcaption>SST slice</figcaption></figure>
+<p><strong>Circuit:</strong> each slice is a CMOS inverter-like output stage. MP pulls up to
+VDDTX and MN pulls down to ground, and each has a series poly resistor
+(R_P, R_N ≈ 1.38 kΩ) going to the common output node.</p>
+<p><strong>Operating principle</strong></p>
+<ul>
+<li>When the slice's data is 1, MP is on and MN is off (the pre-driver chain is
+  non-inverting overall), so the slice is a Thevenin source of VDDTX with
+  R_slice = R_on,P + R_P. When the data is 0, it is 0 V with R_on,N + R_N.</li>
+<li><strong>30 identical slices are connected in parallel to each pad</strong>, so
+  R_out = 1.5 kΩ / 30 = <strong>50 Ω</strong>. Every slice is always driving either high or
+  low, so R_out does not depend on the data or the FFE setting. This is what
+  makes the SST driver a good source termination.</li>
+<li>About 92 % of R_slice is the poly resistor (1.38 kΩ) and only ≈ 8 % is the
+  transistor (R_on ≈ 120 Ω at mid code). R_on varies with V_DS (it is
+  non-linear) and with PVT. Keeping it a small part of R_slice keeps R_out
+  linear across the swing. The 4-bit leg trim (ZCAL) moves R_on enough to cover
+  <strong>49–55 Ω</strong>, which is −2/+10 % of R_out (simulated, see the PDF report).
+  A real process would also need trim for poly-resistor spread
+  (typically ±15 %), for example by segmenting R_P/R_N. This is an open item.</li>
+<li>Open-circuit voltage of one pad: V_oc = VDDTX · (number of slices high)/30.
+  Into a 100 Ω differential load:</li>
+</ul>
+<p><code>V_diff = (V_oc,P − V_oc,N) · 100 / (50 + 100 + 50) = (V_oc,P − V_oc,N) / 2
+  all P high, all N low  →  V_diff = ±0.45 V  →  900 mVppd max</code>
+* Static current at full swing: VDDTX / (50 + 100 + 50 Ω) = 4.5 mA, which is
+  <strong>4.05 mW</strong>. A CML driver would need 18 mA for the same 900 mVppd into a
+  double-terminated load.</p>
+<p><strong>Pre-driver:</strong> a fan-out-of-3 tapered chain (INV1 1× → INV2 3× → INV3 9×). The
+unit inverter is Wn/Wp = 0.4/0.6 µm. INV3 is split into a P-gate driver and an
+N-gate driver with slightly skewed sizing. The P-gate driver has a fast rise
+(it turns MP off quickly) and the N-gate driver has a fast fall (it turns MN off
+quickly), so MP and MN are never both strongly on. This limits crowbar current
+and the supply noise it injects. The skew is kept below about 2 ps so that it
+does not add DCD. Target edge rate at the pad is 20–80 % in ≤ 18 ps (≈ 0.3 UI).</p>
+<table>
+<thead>
+<tr>
+<th>Device (per slice)</th>
+<th>Size</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MP</td>
+<td>2.4 µm + trim 0.4·{1,2,4,8} µm, L = 30 nm</td>
+<td>R_on ≈ 120 Ω at mid code</td>
+</tr>
+<tr>
+<td>MN</td>
+<td>1.2 µm + trim 0.2·{1,2,4,8} µm, L = 30 nm</td>
+<td>R_on ≈ 120 Ω at mid code</td>
+</tr>
+<tr>
+<td>R_P, R_N</td>
+<td>1.38 kΩ, unsilicided poly, W = 0.4 µm</td>
+<td>sized for EM: ≤ 0.3 mA per slice</td>
+</tr>
+<tr>
+<td>INV3P / INV3N</td>
+<td>9× unit</td>
+<td>drives ≈ 15 fF (gate + wire)</td>
+</tr>
+<tr>
+<td>Total per side</td>
+<td>30 slices</td>
+<td>pad + driver C ≈ 250 fF incl. ESD</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2.4 Segmentation and 3-tap FFE</h2>
+<figure><img src="../schematics/02_tx_driver_array.svg"><figcaption>driver array</figcaption></figure>
+<p>The FFE is implemented by <strong>assigning slices to taps</strong>. A slice assigned to the
+PRE or POST tap is driven by the <em>inverted</em> delayed or advanced data, which
+gives negative tap weights. Since every slice is always connected, the output
+impedance stays at 50 Ω.</p>
+<pre><code>c₋₁ = −N_pre/30 ,   c₀ = N_main/30 ,   c₊₁ = −N_post/30 ,   N_pre + N_main + N_post = 30
+N_pre ∈ 0..6,  N_post ∈ 0..9,  N_main = 30 − N_pre − N_post  (18..30)
+
+Normalized output:  y[n] = c₋₁·d[n+1] + c₀·d[n] + c₊₁·d[n−1]      (d = ±1)
+Transition level   = |c₋₁| + c₀ + |c₊₁| = 1            → full 900 mVppd
+Steady (DC) level  = c₀ − |c₋₁| − |c₊₁|                 → de-emphasized
+De-emphasis [dB]   = 20·log10( 1 / (c₀ − |c₋₁| − |c₊₁|) )
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>N_pre / N_main / N_post</th>
+<th>c₋₁ / c₀ / c₊₁</th>
+<th>DC level</th>
+<th>De-emph.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 (short channel)</td>
+<td>0 / 30 / 0</td>
+<td>0 / 1 / 0</td>
+<td>900 mVppd</td>
+<td>0 dB</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>0 / 26 / 4</td>
+<td>0 / 0.87 / −0.13</td>
+<td>660 mVppd</td>
+<td>2.7 dB</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>2 / 24 / 4</td>
+<td>−0.07 / 0.80 / −0.13</td>
+<td>540 mVppd</td>
+<td>4.4 dB</td>
+</tr>
+<tr>
+<td><strong>P3 (typical, 20 dB ch.)</strong></td>
+<td>3 / 22 / 5</td>
+<td>−0.10 / 0.73 / −0.17</td>
+<td>420 mVppd</td>
+<td><strong>6.6 dB</strong></td>
+</tr>
+<tr>
+<td>P4</td>
+<td>3 / 20 / 7</td>
+<td>−0.10 / 0.67 / −0.23</td>
+<td>300 mVppd</td>
+<td>9.5 dB</td>
+</tr>
+</tbody>
+</table>
+<p>The resolution is 1/30 (3.3 %) per step. A finer version would split each slice
+into 2 half-slices (60 segments). Swing reduction without FFE (for short
+channels or to save power) uses the same mechanism: a pair of slices is driven
+in opposite directions, which shorts their current to the other rail through
+3 kΩ while keeping R_out = 50 Ω.</p>
+<hr />
+<h2>2.5 Impedance calibration (ZCAL)</h2>
+<pre><code>              VDDTX                                  VDDTX
+                │                                      │
+              RCAL 249 Ω (external, 1 %)        ┌──[pull-up replica, 6 slices, ZCAL_P]
+                │                               │      │
+                ├──────► (+) CMP ─► SAR ─► ZCAL_N      ├──────► (+) CMP ─► SAR ─► ZCAL_P
+     VDDTX/2 ──────────► (−)          │          VDDTX/2 ─────► (−)
+                │                     │                │
+  [pull-down replica, 6 slices]◄──────┘    [pull-down replica, 6 slices, ZCAL_N fixed]
+                │                                      │
+               GND                                    GND
+        step 1: N-side                           step 2: P-side
+</code></pre>
+<ul>
+<li>6 slices in parallel target 1.5 kΩ / 6 = 250 Ω, which is matched against
+  RCAL = 249 Ω. Step 1 runs a 4-bit SAR on the pull-down legs until the midpoint
+  crosses VDDTX/2. Step 2 uses the now-calibrated pull-down as the reference
+  for the pull-up.</li>
+<li>Resolution: 1 LSB of leg trim ≈ 1.3 % of R_out. Accuracy after cal is
+  ±5 % (comparator offset ≤ 2 mV, RCAL 1 %, replica mismatch).</li>
+<li>The codes are broadcast to all 16 TX lanes. The same reference trims the RX
+  termination (see 03). Re-calibration can run in the
+  background, with code changes applied only during idle/training.</li>
+</ul>
+<hr />
+<h2>2.6 Output network: T-coil and ESD</h2>
+<p>The pad, ESD diodes and driver drains add ≈ 250 fF per side. On its own, this
+capacitance forms a pole at 1/(2π·25 Ω·250 fF) ≈ 25 GHz with the parallel
+50 Ω + 50 Ω. The bigger problem is return loss:
+|Γ| = ωRC/√(4 + (ωRC)²) reaches −10 dB at about 8.5 GHz. That leaves no margin
+for the package and bump. A <strong>bridged T-coil</strong> cancels the capacitance:</p>
+<pre><code> driver bus ──L2──┬──L1── pad          Constant-resistance T-coil design (load C at the centre tap):
+                  │                    L1 = L2 = R²C/3 = (50 Ω)²·250 fF / 3 ≈ 0.21 nH
+                 ESD                   k  = 0.5     (max-flat group delay, ζ = √3/2)
+                (≈250 fF)              C_B = C/12 ≈ 21 fF  (bridging cap L1 ↔ L2 ends)
+                  │
+                 GND
+</code></pre>
+<p>With the T-coil, the pad sees ≈ 50 Ω across the band (|S22| ≤ −10 dB to beyond
+12 GHz), and the ESD capacitance is "hidden" between the two inductors. ESD
+protection: dual diodes to VDDTX/VSS on the centre tap, a rail clamp, and
+HBM 1 kV / CDM 250 V targets.</p>
+<hr />
+<h2>2.7 Things to verify in simulation</h2>
+<ol>
+<li>R_out vs. output voltage (0.1–0.8 V) at every corner, after ZCAL: 50 Ω ± 5 %.</li>
+<li>Eye at the pad with a 20 dB channel model, presets P0–P4. Check TJ ≤ 0.15 UI
+   (see 01).</li>
+<li>DCD vs. CK8 duty-cycle error. Confirm the DCC range covers ±5 %.</li>
+<li>Crowbar current and supply bounce, using the package RLC model.</li>
+<li>S22 with T-coil, ESD and package. Check ≤ −10 dB to 8 GHz.</li>
+<li>EM on R_P/R_N and the output bus at 125 °C.</li>
+</ol>
+<h2>2.8 Simulation results (transistor level)</h2>
+<p>All runs use ngspice-42 with the placeholder level-3 models in <code>netlists/models_placeholder.inc</code>.
+These models include velocity saturation and mobility degradation, and were fitted so a 2.4 µm NMOS has
+R<sub>on</sub> ≈ 140 Ω. They are <b>not</b> foundry models. Decks are in <code>sim/decks/</code>.</p>
+<h3>Impedance calibration</h3>
+<p>One side of the driver (30 slices with pre-drivers) is held at a DC output level of 0.225 V (pull-down) or
+0.675 V (pull-up), and R<sub>out</sub> is computed from the current. The 4-bit trim covers 49–55 Ω. Codes
+10 (N) and 12 (P) give 50.0 Ω and
+49.9 Ω, and those codes are used for the transient runs below.
+<i>Design iteration:</i> with the first sizing (R<sub>on</sub> = 300 Ω intended, 1.2 kΩ poly), the
+velocity-saturated model gave R<sub>on</sub> ≈ 50 Ω and R<sub>out</sub> stuck at 41.5 Ω for every code. The slice was
+resized to MN 1.2 µm / MP 2.4 µm base plus larger legs, with 1.38 kΩ poly.</p>
+<figure class=""><img src="../sim/out/tx_zcal.svg"><figcaption>Fig. 2.4: R_out per side vs ZCAL code (SPICE).</figcaption></figure>
+<h3>Half-rate final multiplexer</h3>
+<figure class=""><img src="../sim/out/tx_mux.svg"><figcaption>Fig. 2.5: NAND-NAND 2:1 mux with an 8 GHz clock; D_EVEN/D_ODD change only while not selected. All 58 checked bits are correct.</figcaption></figure>
+<h3>Driver transient, PRBS7 at 16 Gb/s</h3>
+<p>The full differential driver (2 × 30 slices, pre-drivers, bridged T-coil, 250 fF ESD) drives an ideal 100 Ω
+termination. Without FFE (P0), the settled levels are ±450 mV (900 mVppd) and the 20–80 % edge is
+9.0 ps. Average VDDTX current is 5.3 mA (P0) and
+7.1 mA (P3), against 4.5 mA for the output network alone; the rest is pre-driver
+current. P3 shows the expected four FFE levels. The narrow ≈ 150 mV spikes just before each edge are gate–drain
+feedthrough in the output devices (the pre-driver edge arrives before the channel switches). In silicon, the
+T-coil bridge capacitor and the pre-driver skew would be tuned to reduce them.</p>
+<figure class=""><img src="../sim/out/tx_wave.svg"><figcaption>Fig. 2.6: TX differential output, PRBS7 segment, presets P0 and P3.</figcaption></figure>
+<figure class=""><img src="../sim/out/tx_eye.svg"><figcaption>Fig. 2.7: TX eye diagrams at an ideal load (2-UI window).</figcaption></figure>
+</section><section class="chapter"><h1>3. Receiver input buffer (AFE)</h1>
+<p>The RX analog front end (AFE) takes the attenuated, ISI-smeared signal from
+the pad and does four things:</p>
+<ol>
+<li>presents a clean 100 Ω differential termination,</li>
+<li>undoes most of the channel's high-frequency loss (CTLE),</li>
+<li>sets the amplitude for the samplers (VGA), and</li>
+<li>removes DC offsets.</li>
+</ol>
+<pre><code>RXP/N ─► L1 ─┬─ L2 ─► 2×50 Ω term ─► C_AC ─► CTLE ─► VGA ─► 4 samplers + DFE
+             ESD          (VCM AC-gnd)   R_B to VCM_RX   ▲ offset DAC ▲ offset DAC
+</code></pre>
+<hr />
+<h2>3.1 Pad, ESD and T-coil</h2>
+<figure><img src="../schematics/04_rx_input_network.svg"><figcaption>RX input network</figcaption></figure>
+<ul>
+<li><strong>ESD:</strong> dual diodes (to VDDA and VSS) plus a rail clamp. With the pad, they
+  add ≈ 250 fF, which is the dominant parasitic.</li>
+<li><strong>Bridged T-coil:</strong> the ESD diodes sit on the centre tap between L1 (pad side)
+  and L2 (termination side). When it is designed as a constant-resistance
+  network (L1 = L2 = R²C/3 ≈ 0.21 nH, k ≈ 0.5, C_B ≈ C/12 ≈ 21 fF), the pad
+  sees a purely resistive 50 Ω. The ESD capacitance gets charged through L1 and
+  "hidden" from the line. The result is S11 ≤ −10 dB to well beyond 8 GHz, and
+  roughly 2× more bandwidth at the termination node than a plain shunt C.</li>
+<li><strong>Why it matters:</strong> a reflection at the RX travels back to the TX, reflects
+  again, and returns one round-trip later as ISI that an FFE/DFE with few taps
+  cannot cancel. Return loss is an eye-opening requirement, not only a spec
+  checkbox.</li>
+</ul>
+<hr />
+<h2>3.2 Termination</h2>
+<ul>
+<li><strong>2 × 50 Ω unsilicided poly</strong>, each with a 4-bit parallel trim (±12 % range,
+  ≈ 1.5 % steps). The code comes from the shared ZCAL block: a replica of the
+  termination is compared against RCAL = 249 Ω.</li>
+<li><strong>Centre tap AC-grounded through C_CM = 2 pF:</strong> differential signals see
+  100 Ω. Common-mode noise and crosstalk see 25 Ω to AC ground above
+  ≈ 3 GHz (1/(2π·25 Ω·2 pF)), so they are absorbed instead of reflected. This
+  helps a lot with mode conversion in the package.</li>
+<li>The centre tap is <strong>not</strong> DC-driven, so the DC common mode can be set by the
+  link partner (DC-coupled mode) or by R_B (AC-coupled mode).</li>
+</ul>
+<hr />
+<h2>3.3 AC coupling and input common mode</h2>
+<ul>
+<li><strong>On-die C_AC = 1 pF (MOM) per side</strong>, biased through R_B = 20 kΩ to
+  VCM_RX = 0.65 V. High-pass corner: f_HP = 1/(2π·20 kΩ·1 pF) ≈ <strong>8 MHz</strong>.
+  That is low enough for scrambled or 64b/66b data. Run lengths up to ≈ 70 UI
+  cause less than 2 % baseline wander.</li>
+<li>The bottom-plate parasitic of C_AC (≈ 8 %) is placed on the termination side,
+  where the 50 Ω swamps it, and not on the CTLE gate side.</li>
+<li><strong>Bypass switches</strong> short C_AC when an external AC cap is used or the link is
+  DC-coupled. In that case, the input CM range is 0.5–0.8 V.</li>
+<li><strong>Why 0.65 V:</strong> with LVT input devices, V_GS ≈ 0.40 V at 3 mA, so the source
+  nodes sit at ≈ 0.25 V. That leaves 0.25 V for the tail current sources and
+  ≈ 0.30 V of V_DS for M1/M2 at an output CM of 1.0 V − 3 mA·150 Ω = 0.55 V.</li>
+</ul>
+<hr />
+<h2>3.4 CTLE (continuous-time linear equalizer)</h2>
+<figure><img src="../schematics/05_rx_ctle.svg"><figcaption>CTLE</figcaption></figure>
+<h3>Circuit</h3>
+<p>A differential pair M1/M2 with <strong>split tail sources</strong> (2 × 3 mA). Between the
+two source nodes there is a tunable degeneration network R_S ∥ C_S. The loads
+are R_D = 150 Ω in series with a shunt-peaking inductor L_sh = 1.1 nH.</p>
+<h3>Operating principle</h3>
+<p>At low frequency, C_S is open. The pair is resistively degenerated, so its
+transconductance is reduced to G_m = gm/(1 + gm·R_S/2), and the DC gain is low.
+As frequency rises, C_S progressively shorts out R_S, and the degeneration
+disappears. The gain then rises toward the undegenerated value gm·R_D. This
+<strong>high-pass "boost"</strong> is the inverse of the channel's low-pass loss. It is what
+re-opens the eye at Nyquist.</p>
+<pre><code>             gm·R_D          1 + s·R_S·C_S                         1
+H(s) = ───────────────── · ─────────────────────────── · ─────────────────────────
+        1 + gm·R_S/2       1 + s·R_S·C_S/(1+gm·R_S/2)     load: Z_L(s)/R_D (shunt-peaked)
+
+zero:   f_z  = 1 / (2π·R_S·C_S)
+pole:   f_p1 = (1 + gm·R_S/2) · f_z            (boost = f_p1/f_z = 1 + gm·R_S/2)
+pole:   f_p2 ≈ 1.6 / (2π·R_D·C_L)  ≈ 14 GHz    (shunt peaking, m = R_D²·C_L/L ≈ 2.4)
+</code></pre>
+<ul>
+<li><strong>Why split tails:</strong> with a single tail current, R_S would have to carry the
+  DC current and would drop voltage. With two sources, R_S and C_S carry only
+  signal current, so they can be tuned freely without moving bias points.</li>
+<li><strong>Why the inductor:</strong> the output pole R_D·C_L (C_L ≈ 120 fF: sampler/VGA input</li>
+<li>wiring) would be at ≈ 8.8 GHz, right at Nyquist. Shunt peaking pushes it
+  out by ≈ 1.6×, so the zero/pole pair can be placed where the channel needs it.</li>
+<li><strong>Tuning:</strong> R_S is 5-bit (0–300 Ω, sets the boost) and C_S is 4-bit
+  (0.1–0.8 pF, sets the zero, 0.66–5.3 GHz). Both are adapted during link
+  training.</li>
+</ul>
+<h3>Computed response</h3>
+<figure><img src="../docs/img/ctle_response.svg"><figcaption>CTLE response</figcaption></figure>
+<p>Small-signal model with gm = 40 mS, R_D = 150 Ω, L_sh = 1.1 nH, C_L = 120 fF,
+C_S = 0.4 pF (from <code>tools/ctle_response.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th>R_S</th>
+<th>DC gain</th>
+<th>Gain @ 8 GHz</th>
+<th><strong>Boost @ 8 GHz</strong></th>
+<th>Peak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Ω</td>
+<td>15.6 dB</td>
+<td>15.1 dB</td>
+<td>−0.5 dB</td>
+<td>flat; −3 dB at ≈ 15 GHz</td>
+</tr>
+<tr>
+<td>75 Ω</td>
+<td>7.6 dB</td>
+<td>11.0 dB</td>
+<td>3.3 dB</td>
+<td>11.3 dB @ 10.7 GHz</td>
+</tr>
+<tr>
+<td>150 Ω</td>
+<td>3.5 dB</td>
+<td>11.2 dB</td>
+<td>7.6 dB</td>
+<td>11.7 dB @ 11.0 GHz</td>
+</tr>
+<tr>
+<td>225 Ω</td>
+<td>0.8 dB</td>
+<td>11.4 dB</td>
+<td>10.6 dB</td>
+<td>11.9 dB @ 10.9 GHz</td>
+</tr>
+<tr>
+<td>300 Ω</td>
+<td>−1.3 dB</td>
+<td>11.5 dB</td>
+<td><strong>12.9 dB</strong></td>
+<td>12.0 dB @ 10.7 GHz</td>
+</tr>
+</tbody>
+</table>
+<h3>Sizing</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1, M2</td>
+<td>LVT NMOS, 64 µm / 30 nm (32 fingers × 2 µm, common-centroid), gm ≈ 39 mS at 3 mA (velocity-saturated, simulated)</td>
+</tr>
+<tr>
+<td>Tail sources</td>
+<td>2 × 3 mA, NMOS 60 µm / 0.1 µm (long L for r_o), V_DS ≈ 0.30 V</td>
+</tr>
+<tr>
+<td>R_D</td>
+<td>150 Ω poly</td>
+</tr>
+<tr>
+<td>L_sh</td>
+<td>1.1 nH, 3-turn top-metal spiral, 84 × 84 µm, w = 4 µm, s = 2 µm</td>
+</tr>
+<tr>
+<td>R_S / C_S</td>
+<td>5-bit binary poly switch bank / 4-bit MOM switch bank</td>
+</tr>
+<tr>
+<td>Supply / power</td>
+<td>VDDA 1.0 V, 6 mA → 6 mW</td>
+</tr>
+<tr>
+<td>Input-referred noise</td>
+<td>≈ 0.6 mV rms (integrated to 12 GHz, max-boost setting)</td>
+</tr>
+<tr>
+<td>Linear input range</td>
+<td>≈ 600 mVppd at max R_S (degeneration linearizes)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3.5 VGA (second stage)</h2>
+<pre><code>          VDDA                                  VDDA
+           │                                      │
+          R_L (3b)                               R_L (3b)
+           ├──── OUTN                    OUTP ────┤
+          M3 ◄── CTLE_OUTP      CTLE_OUTN ──► M4
+           │                                      │
+           ├──────────[ R_deg 4b, 0–400 Ω ]───────┤
+           │                                      │
+         I_T/2                                  I_T/2      + offset DAC (6b, ±40 mV) at OUTP/OUTN
+</code></pre>
+<ul>
+<li>Gain = gm·R_L/(1 + gm·R_deg/2). It is adjusted from −3 to +6 dB in 1 dB steps
+  by R_deg (4 b) and R_L (3 b). Bandwidth ≥ 16 GHz (small C_L, inductor-less).</li>
+<li>The VGA isolates the CTLE from the sampler kickback and sampler load
+  capacitance. It also sets the amplitude so the DFE taps and the error sampler
+  work in the range they were designed for.</li>
+<li>Its output drives 7 comparators (4 data, 2 edge, 1 error/eye monitor) through
+  a short, matched H-shaped route.</li>
+</ul>
+<hr />
+<h2>3.6 Offset cancellation</h2>
+<ul>
+<li>At start-up, the input is shorted (bypass switches plus differential
+  short at the term node). A 6-bit current DAC at the VGA output is trimmed
+  until a dedicated sampler reads 50 % ones. Each data/edge comparator also has
+  its own offset trim (±30 mV, 1 mV LSB).</li>
+<li>In mission mode, a slow background loop uses the error sampler statistics to
+  remove drift.</li>
+</ul>
+<hr />
+<h2>3.7 Samplers and 1-tap speculative DFE</h2>
+<ul>
+<li><strong>Comparators:</strong> StrongARM latches with a cross-coupled set/reset latch
+  after them. Each is clocked by one 8 GHz phase, so it has 62.5 ps to
+  regenerate. Sensitivity is ≤ 5 mV after offset cal, and aperture is ≈ 5 ps.</li>
+<li><strong>Half-rate:</strong> the data samplers are on CK_D (0°/180°) and the edge samplers
+  are on CK_E (90°/270°). The edge samples feed the bang-bang phase detector
+  (see 04).</li>
+<li><strong>Speculative (loop-unrolled) DFE tap h1:</strong> feeding back the previous
+  decision directly would have to complete in 1 UI = 62.5 ps (clk-to-Q,
+  summer settling, setup), which is too tight. Instead, each data phase uses
+  <strong>two</strong> comparators with thresholds +h1 and −h1. The previous bit, which
+  comes from the <em>other</em> phase, selects which result to keep. The remaining
+  critical loop is mux → mux (≈ 25 ps), which fits within 1 UI.</li>
+<li><strong>Adaptation:</strong> sign-sign LMS on h1, CTLE (R_S, C_S) and VGA gain, using an
+  error sampler at the target data level.</li>
+</ul>
+<hr />
+<h2>3.8 Things to verify in simulation</h2>
+<ol>
+<li>S11 (with package and bump) ≤ −10 dB to 8 GHz across termination codes.</li>
+<li>CTLE + VGA AC response across PVT for all R_S/C_S codes. Check that the
+   boost at 8 GHz covers 0–12 dB at every corner.</li>
+<li>Transient eye at the sampler input with the 20 dB channel and TX preset P3.
+   Eye ≥ 40 mVppd and ≥ 0.35 UI wide (before DFE).</li>
+<li>Noise (integrated) and offset (Monte Carlo, 3σ) for the trim ranges.</li>
+<li>Large-signal linearity with a short channel (1 Vppd input): THD and
+   compression of the CTLE at R_S = 0.</li>
+<li>Sampler kickback at the VGA output; metastability rate at 62.5 ps.</li>
+</ol>
+<h2>3.9 Simulation results (transistor level)</h2>
+<h3>Input return loss</h3>
+<p>Differential S11 of the full input network: pad + bump (130 fF per side), T-coil, ESD diodes, 2 × 50 Ω termination,
+AC coupling, loaded by one CTLE. The same network with the T-coil removed is shown for comparison.</p>
+<figure class=""><img src="../sim/out/rx_s11.svg"><figcaption>Fig. 3.3: S11 (SPICE). At 8 GHz: -18.0 dB with the T-coil, -7.8 dB without.</figcaption></figure>
+<h3>CTLE AC response</h3>
+<p>Operating point (R<sub>S</sub> = 150 Ω): I<sub>D</sub> = 3.0 mA per side, source node 0.30 V, output CM 0.55 V.
+<i>Design iteration:</i> with the original 16 µm input pair, the velocity-saturated model gave gm ≈ 11 mS and pushed
+the tail into triode (source node at 0.11 V), so boost fell to ≈ 5 dB. Widening the pair to 64 µm restored
+gm ≈ 39 mS. The transistor-level result now agrees with the hand model (12.9 dB) to within 0.1 dB.</p>
+<table class=""><thead><tr><th>R_S</th><th>DC gain</th><th>Gain @ 8 GHz</th><th>Boost @ 8 GHz</th></tr></thead><tbody><tr><td>0 Ω</td><td>15.4 dB</td><td>15.6 dB</td><td><b>0.2 dB</b></td></tr><tr><td>75 Ω</td><td>7.5 dB</td><td>11.2 dB</td><td><b>3.7 dB</b></td></tr><tr><td>150 Ω</td><td>3.5 dB</td><td>11.3 dB</td><td><b>7.8 dB</b></td></tr><tr><td>225 Ω</td><td>0.7 dB</td><td>11.5 dB</td><td><b>10.8 dB</b></td></tr><tr><td>300 Ω</td><td>-1.3 dB</td><td>11.5 dB</td><td><b>12.8 dB</b></td></tr></tbody></table>
+<figure class=""><img src="../sim/out/rx_ctle_ac.svg"><figcaption>Fig. 3.4: CTLE gain for five R_S codes and CTLE(300 Ω) + VGA (SPICE). CTLE + VGA boost: 11.8 dB.</figcaption></figure>
+</section><section class="chapter"><h1>4. Clock generation and distribution (clock tree)</h1>
+<p>One central LC-PLL makes a low-jitter 8 GHz clock. A center-fed CML spine
+carries it to all 16 lanes. Each lane then builds the clocks it needs locally:</p>
+<pre><code>                         ┌───────────────────── per lane (×16) ─────────────────────────────┐
+REFCLK ─► LC-PLL ─► splitter ─► CML spine ─► tap buffer ─┬─► CML2CMOS ─► DCC ─► CK8/CK8B ─► TX final mux
+100 MHz   8 GHz      (centre)   (2 arms × 8 lanes)        │                       └─► ÷2÷2÷2÷2 ─► serializer
+                                                         └─► ILRO (I/Q) ─┬─► PI_D ─► CML2CMOS+DCC ─► CK_D 0°/180°
+                                                                         └─► PI_E ─► CML2CMOS+DCC ─► CK_E 90°/270°
+                                                                               ▲ code (BB-CDR)
+</code></pre>
+<p>Design rules for the tree:</p>
+<ul>
+<li><strong>Distribute one differential 8 GHz phase only.</strong> The 4 phases the RX needs
+  are made locally, so no I/Q skew can build up along a 1.6 mm wire.</li>
+<li><strong>Use CML on the long wires and CMOS only at the last ≈ 100 µm.</strong> CML has
+  constant supply current and a small swing, which gives ≈ 5–10× lower
+  supply-induced jitter than CMOS inverter chains.</li>
+<li><strong>Fix the duty cycle (TX) and quadrature (RX) locally with calibration
+  loops,</strong> because half-rate turns both directly into UI error.</li>
+</ul>
+<hr />
+<h2>4.1 LC-PLL</h2>
+<pre><code>REFCLK ─► PFD ─► CP (400 µA) ─┬─► VCO (LC, 8 GHz) ─┬─► to splitter
+100 MHz    ▲                  R=5k                 │
+           │                  C1=64p   C2=6.4p     │
+           │                  │        │           │
+           │                 GND      GND          │
+           └──── ÷20 (CMOS) ◄── ÷2 (CML) ◄── ÷2 (CML) ◄┘      N = 2·2·20 = 80
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Integer-N, type-II, 3rd-order charge-pump PLL</td>
+</tr>
+<tr>
+<td>f_ref / N / f_out</td>
+<td>100 MHz / 80 / 8.000 GHz</td>
+</tr>
+<tr>
+<td>VCO</td>
+<td>NMOS cross-coupled LC, L = 0.45 nH (Q ≈ 15), C_tot ≈ 0.88 pF</td>
+</tr>
+<tr>
+<td>Tuning</td>
+<td>5-bit switched-MIM bank (7.2–8.8 GHz, band select at start-up) + varactor, K_VCO ≈ −500 MHz/V (simulated; sign handled by the PFD polarity)</td>
+</tr>
+<tr>
+<td>Loop</td>
+<td>I_CP = 400 µA, R = 5 kΩ, C1 = 64 pF, C2 = 6.4 pF → f_c ≈ 1.8 MHz, PM ≈ 56°</td>
+</tr>
+<tr>
+<td>Phase noise (VCO)</td>
+<td>≤ −112 dBc/Hz @ 1 MHz offset</td>
+</tr>
+<tr>
+<td>Integrated jitter</td>
+<td>target ≤ 200 fs rms (10 kHz–100 MHz). The model gives 409 fs with a −103 dBc/Hz in-band floor; meeting 200 fs needs ≈ −110 dBc/Hz (open item, see the PDF report)</td>
+</tr>
+<tr>
+<td>Supply</td>
+<td>VDDVCO 0.9 V from a dedicated low-noise LDO (PSRR ≥ 40 dB @ 1 MHz)</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>≈ 15 mW (VCO 5.4 mW, dividers, CP, LDO overhead)</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../schematics/10_lc_vco.svg"><figcaption>LC VCO</figcaption></figure>
+<p><strong>Operating principle (VCO):</strong> the LC tank resonates at f0 = 1/(2π√(LC)). Its
+loss is an equivalent parallel resistance R_p = Q·ω·L ≈ 340 Ω. The
+cross-coupled pair M1/M2 is a negative resistance of −2/gm. When
+gm/2 &gt; 1/R_p (designed with 3× margin), the loss is cancelled and the tank
+oscillates. The tail current then limits the amplitude. A current-limited
+LC-VCO has much better phase noise than a ring because the tank's Q filters
+the device noise: L(Δf) ∝ (f0 / (2Q·Δf))².</p>
+<p><strong>Loop:</strong> ω_c ≈ I_CP·R·K_VCO/N (K_VCO in Hz/V) gives ≈ 1.8 MHz, which is ≈ f_ref/50. That is
+low enough to stay continuous-time stable and to filter reference/CP noise, and
+high enough to suppress VCO noise below ≈ 2 MHz. The zero (1/RC1 ≈ ω_c/4) gives
+phase margin. C2 adds a pole at ≈ 2.7·ω_c to attenuate reference spurs.</p>
+<hr />
+<h2>4.2 Distribution spine</h2>
+<figure><img src="../schematics/06_clock_tree_spine.svg"><figcaption>Clock spine</figcaption></figure>
+<ul>
+<li><strong>Topology:</strong> the PLL drives a splitter in the middle of the macro. Two
+  arms, west (lanes 7…0) and east (lanes 8…15), each run 1.6 mm. A center feed
+  halves the worst-case wire length compared with an end feed, and it makes the
+  two halves symmetric.</li>
+<li><strong>Line:</strong> a differential pair in thick top metal, shielded
+  GND–CLKP–CLKN–GND, Z_diff ≈ 100 Ω. Loss ≈ 1.2 dB/mm at 8 GHz. Delay
+  ≈ 7 ps/mm.</li>
+<li><strong>Repeaters:</strong> a shunt-peaked CML buffer (below) every 2 lanes (≈ 400 µm). It
+  restores ≈ 400 mV single-ended swing after the ≈ 0.5 dB of wire loss and the
+  two tap loads.</li>
+<li><strong>Lane taps:</strong> each lane taps the spine with an identical small CML buffer,
+  so each segment carries the same load. A dummy load ends each arm so that the
+  last lane sees the same impedance as the others.</li>
+<li><strong>Skew:</strong> the end-to-end arm delay is ≈ 55 ps (wire + 4 repeaters). This does
+  not matter to the RX, because each lane's CDR picks its own phase. For the
+  TX, lane-to-lane skew is ≤ 55 ps (&lt; 1 UI), and the link partner deskews it.
+  If a tighter TX skew spec is ever needed, a per-lane TX PI can be added
+  (same cell as §4.5).</li>
+<li><strong>Jitter added:</strong> ≈ 30 fs rms per CML stage, so ≤ 150 fs rms total including
+  the lane buffer.</li>
+</ul>
+<h3>CML repeater / tap buffer</h3>
+<figure><img src="../schematics/07_cml_clock_buffer.svg"><figcaption>CML buffer</figcaption></figure>
+<p><strong>Operating principle:</strong> a differential pair steers a constant tail current
+(2 mA) between two loads, so the supply current is (ideally) constant. That
+makes the buffer insensitive to, and quiet on, the supply. The output swing is
+I_T·R_L = 400 mV. A series inductor in the load (shunt peaking, m = R²C/L ≈ 2.4)
+makes the load impedance rise with frequency to cancel the output capacitance.
+That gives ≈ 1.7× bandwidth for no extra power, which keeps the 8 GHz edges
+sharp. Sharp edges matter because the jitter added by noise is
+σ_t = σ_v / slew-rate.</p>
+<hr />
+<h2>4.3 Lane clock buffer, CML→CMOS and duty-cycle correction (DCC)</h2>
+<pre><code> spine ─► tap CML buf ─► AC-coupled CML2CMOS ─► DCC stage 1 ─► DCC stage 2 ─► CK8 / CK8B (to TX muxes)
+                          (Rf self-biased inv)       ▲ P/N strength trim  ▲
+                                                     └──── 6-bit counter ◄── CMP ◄── [RC LPF(CK8) − RC LPF(CK8B)]
+</code></pre>
+<ul>
+<li><strong>CML2CMOS:</strong> the input is AC-coupled (200 fF) into an inverter that a
+  feedback resistor (20 kΩ) self-biases at its switching threshold. That makes
+  it largely PVT-independent. A second inverter then gives full rail swing.</li>
+<li><strong>DCC actuator:</strong> two inverter stages. Each has 6 binary-weighted extra NMOS
+  (or PMOS) fingers that can be switched in. A stronger pull-down speeds up the
+  falling edge relative to the rising edge, which shifts the duty cycle.
+  Range ±6 ps (±5 %), step 0.2 ps.</li>
+<li><strong>Duty-cycle detector:</strong> CK8 and CK8B each go through an RC low-pass (≈ 1 MHz
+  corner). The DC difference is proportional to (D − 50 %). A chopped
+  comparator compares them and steps the counter.</li>
+<li><strong>Result:</strong> |DCD| ≤ 0.5 ps, which is ≤ 1 ps even/odd UI mismatch at the TX.
+  The detector sits at the last clock buffer before the muxes, so it corrects
+  everything upstream.</li>
+</ul>
+<hr />
+<h2>4.4 RX quadrature generation: injection-locked ring oscillator (ILRO)</h2>
+<figure><img src="../schematics/08_ilro_quadrature.svg"><figcaption>ILRO</figcaption></figure>
+<p><strong>Operating principle</strong></p>
+<ul>
+<li>A 2-stage differential ring with a swap in the feedback (the 180° inversion).
+  Each stage gives 90°, so stage outputs are 0°/180° (I) and 90°/270° (Q). A
+  2-stage ring of plain single-pole stages could not reach 180°. Each delay
+  cell therefore has a cross-coupled NMOS pair (negative-resistance load),
+  which adds the extra phase and makes 2 stages oscillate reliably at
+  f0 ≈ 8 GHz.</li>
+<li>The 8 GHz clock from the lane buffer is injected as a current (I_inj) into
+  stage 1 through a small differential pair. When |f_inj − f0| is inside the
+  lock range, the ring runs at exactly f_inj. Adler's relation gives:</li>
+</ul>
+<p><code>lock range   Δf_L ≈ (f0 / 2Q) · (I_inj / I_osc)        Q_ring ≈ 1.2, I_inj/I_osc ≈ 0.2 → ±600 MHz
+  phase offset sin(Δφ) = (f_inj − f0) / Δf_L</code>
+* <strong>Jitter behaviour:</strong> inside the injection bandwidth (≈ Δf_L), the ring
+  follows the input phase, so PLL noise passes through. Outside it, the ring's
+  own noise dominates, and high-frequency noise picked up on the spine is
+  filtered. The ring is small, so its own noise is low. Jitter added ≈ 100 fs rms.
+* <strong>Quadrature error correction (QEC):</strong> if f0 ≠ f_inj, stage 1 and stage 2 see
+  different phase shifts, and I/Q is no longer at exactly 90°. An XOR-based
+  quadrature detector (average of I ⊕ Q = 50 % exactly at 90°, through an RC
+  low-pass and comparator) trims the ring's stage current (5 bit). This
+  centres f0 on f_inj, and a 3-bit differential load-cap trim fixes the
+  residual. Target: I/Q error ≤ 1° (≈ 0.35 ps).</p>
+<p>Why not a polyphase filter? An RC polyphase filter is only accurate near one
+frequency, and it loses 3–6 dB per stage, which then needs gain to recover. A
+÷2 from 16 GHz gives perfect quadrature, but it would need a 16 GHz spine.
+The ILRO gives accurate I/Q at about 4 mW with no extra distribution.</p>
+<hr />
+<h2>4.5 Phase interpolator (PI)</h2>
+<figure><img src="../schematics/09_phase_interpolator.svg"><figcaption>Phase interpolator</figcaption></figure>
+<p><strong>Operating principle</strong></p>
+<ul>
+<li>Two differential pairs, one driven by I and one by Q, share the same load
+  resistors. Their tail currents are I₀·w_I and I₀·w_Q, with w_I + w_Q = 1. The
+  output is a weighted sum of the two input clocks:
+  <code>out(t) ≈ w_I·sin(ωt) + w_Q·sin(ωt + 90°)</code>, whose phase is
+  θ = atan(w_Q/w_I). Moving the weights moves the phase continuously from I
+  to Q. The total current is constant, so the amplitude and common mode are
+  nearly constant.</li>
+<li><strong>Quadrants:</strong> swapping the I and/or Q polarity (CK_I+ ↔ CK_I−, etc.) covers
+  0–360°. Each quadrant has 32 steps, giving 128 codes per 125 ps clock period:
+  <strong>0.98 ps/step = 1/64 UI</strong>.</li>
+<li><strong>Linearity:</strong> the interpolation is linear only if the input edges are slow
+  compared with the spacing between them (31 ps). C_L at the PI output and
+  limited input swing make the waveforms close to sinusoidal. The DAC has
+  128 unit cells per pair, and a pre-distortion table maps each of the 33 codes
+  in a quadrant to a unit count (more units per step near the quadrant edges).
+  Target: DNL ≤ 0.5 LSB, INL ≤ 1.5 ps. Simulated: 0.33 ps pp INL with
+  pre-distortion, versus 4.7 ps with linear weights (see the PDF report).</li>
+<li><strong>Two PIs per lane:</strong> PI_D makes the data clock (0°/180° pair) and PI_E makes
+  the edge clock. Nominally, code_E = code_D + 32 (= +90° = +½ UI).
+  Separate codes allow eye-scan and edge-offset calibration.</li>
+<li>The PI outputs go through CML2CMOS + DCC (as in §4.3) and then local
+  buffers to the samplers.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>PI item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I₀ (total tail)</td>
+<td>1.5 mA per PI</td>
+</tr>
+<tr>
+<td>R_L / C_L</td>
+<td>250 Ω / ≈ 60 fF</td>
+</tr>
+<tr>
+<td>DAC</td>
+<td>128 unit cells per pair, thermometer-coded through a pre-distortion table, glitch-free (make-before-break)</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>7 bits: [6:5] quadrant, [4:0] step</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4.6 TX vs. RX clock paths, summary</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TX</th>
+<th>RX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phases needed</td>
+<td>CK8, CK8B (0/180°)</td>
+<td>0/90/180/270° (data + edge)</td>
+</tr>
+<tr>
+<td>Generated by</td>
+<td>spine tap → CML2CMOS → DCC</td>
+<td>spine tap → ILRO (I/Q) → 2 PIs → CML2CMOS → DCC</td>
+</tr>
+<tr>
+<td>Critical error</td>
+<td>duty cycle → even/odd UI width</td>
+<td>I/Q and PI INL → sampling position</td>
+</tr>
+<tr>
+<td>Correction</td>
+<td>DCC loop (±0.5 ps)</td>
+<td>QEC (≤ 1°), DCC, PI INL by design</td>
+</tr>
+<tr>
+<td>Adjustable phase</td>
+<td>no (fixed, optional TX PI)</td>
+<td>yes, CDR-controlled, 1/64 UI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4.7 CDR loop</h2>
+<p><strong>Bang-bang (Alexander) phase detector</strong>, using consecutive data samples D[n],
+D[n+1] and the edge sample E[n] between them:</p>
+<table>
+<thead>
+<tr>
+<th>D[n]</th>
+<th>E[n]</th>
+<th>D[n+1]</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>a</td>
+<td>a</td>
+<td>no transition: no info</td>
+</tr>
+<tr>
+<td>a</td>
+<td>a</td>
+<td>ā</td>
+<td>edge sample equals the <em>previous</em> bit: clock <strong>early</strong> → move later (DN)</td>
+</tr>
+<tr>
+<td>a</td>
+<td>ā</td>
+<td>ā</td>
+<td>edge sample equals the <em>next</em> bit: clock <strong>late</strong> → move earlier (UP)</td>
+</tr>
+<tr>
+<td>a</td>
+<td>ā</td>
+<td>a</td>
+<td>invalid (glitch): ignored</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Digital loop filter</strong> (runs on 32 deserialized samples at 500 MHz, updates
+the PI at 250 MHz):</p>
+<pre><code>vote   = Σ(UP) − Σ(DN)   over 32 bits                 → sign → ±1
+integ  = integ + Ki·vote                               (frequency offset path)
+code   = code + Kp·vote + integ  (mod 128)             (phase path, wraps through 4 quadrants)
+</code></pre>
+<ul>
+<li><strong>Proportional gain</strong> Kp = 1 step. This sets the jitter-tracking bandwidth at
+  ≈ 4–8 MHz (it depends on the input jitter, as for any BB loop). Above that,
+  JTOL ≥ 0.3 UIpp.</li>
+<li><strong>Integral gain</strong> Ki = 1/256 step per update, with an integrator wide enough
+  to hold the frequency offset.</li>
+<li><strong>Frequency tracking:</strong> ±300 ppm at 16 Gb/s = 4.8 M UI/s = 3.1 × 10⁸ PI
+  steps/s. The loop can move up to 2 steps per update × 250 MHz = 5 × 10⁸
+  steps/s, so it tracks ±300 ppm with 1.6× margin. The PI code wraps
+  continuously through 360°.</li>
+<li><strong>Latency:</strong> ≈ 12 UI-domain cycles (≈ 24 ns). This is small relative to the
+  loop time constant, so dither is ≈ ±2 steps (±2 ps).</li>
+</ul>
+<hr />
+<h2>4.8 Things to verify in simulation</h2>
+<ol>
+<li>PLL: phase noise and integrated jitter with VCO + CP + reference noise
+   models. Check lock time and band-select across PVT for 7.2–8.8 GHz.</li>
+<li>Spine: full extracted (EM) model of both arms. Check amplitude at every
+   tap ≥ 300 mV, arm skew, and jitter with supply noise (50 mVpp, 1–500 MHz).</li>
+<li>DCC: range covers ±5 % worst-case DCD. Residual ≤ 0.5 ps.</li>
+<li>ILRO: lock range and I/Q error vs. PVT and QEC code. Phase noise transfer.</li>
+<li>PI: DNL/INL across all 128 codes and PVT. Check glitches during code steps.</li>
+<li>CDR: behavioural model (jitter tolerance mask, ±300 ppm, SSC if needed)
+   before RTL.</li>
+</ol>
+<h2>4.9 Simulation results</h2>
+<h3>PLL loop and phase noise (behavioural)</h3>
+<p>Linear model of the CP-PLL: I<sub>CP</sub> = 400 µA, K<sub>VCO</sub> = 500 MHz/V (from the VCO simulation below),
+R = 5 kΩ, C1 = 64 pF, C2 = 6.4 pF, N = 80. VCO noise: −112 dBc/Hz at 1 MHz, 1/f³ corner 200 kHz, −155 dBc/Hz floor.
+Reference/PFD/CP/divider noise is modelled as a flat in-band floor referred to the 8 GHz output.</p>
+<figure class=""><img src="../sim/out/pll_pn.svg"><figcaption>Fig. 4.1: Loop gain and output phase noise. Baseline (−103 dBc/Hz in-band): 409 fs rms; −110 dBc/Hz in-band: 198 fs.</figcaption></figure>
+<figure class=""><img src="../sim/out/pll_lock.svg"><figcaption>Fig. 4.2: Lock transient after band select (averaged CP-PLL model).</figcaption></figure>
+<h3>LC-VCO (transistor level)</h3>
+<p>Cross-coupled NMOS VCO with a 0.45 nH centre-tapped tank (two coupled halves, k = 0.5), lumped Q ≈ 15, junction
+varactors, and three cap-bank settings. The VCO starts up in ≈ 4 ns and settles at ≈ 3.0 Vppd
+differential. K<sub>VCO</sub> is negative (C rises with VTUNE) and ≈ −500 MHz/V, twice the first estimate. The PLL loop filter
+was re-scaled for it.</p>
+<figure class=""><img src="../sim/out/vco.svg"><figcaption>Fig. 4.3: VCO start-up and tuning curves (SPICE).</figcaption></figure>
+<h3>Clock spine repeaters (transistor level)</h3>
+<figure class=""><img src="../sim/out/cml_chain.svg"><figcaption>Fig. 4.4: 8 GHz through three CML repeaters and 400 µm wire segments (RC π-model). Shunt peaking keeps 742 mVppd, against 568 mVppd with plain RC loads.</figcaption></figure>
+<h3>Phase interpolator (transistor level)</h3>
+<p>33 PI cores (one per code in quadrant 0) are driven in parallel by I/Q clocks with 31 ps or 8 ps edges. Slow edges halve
+the INL. Inverting the measured phase(weight) curve gives a pre-distortion table for a 128-unit DAC, which reduces INL to
+0.33 ps pp (DNL 0.29 LSB).</p>
+<figure class=""><img src="../sim/out/pi.svg"><figcaption>Fig. 4.5: PI output delay and INL vs code (SPICE).</figcaption></figure>
+<h3>CDR (behavioural)</h3>
+<p>Bang-bang CDR model: per-update majority vote over 64 UI, K<sub>p</sub> = 1 step, K<sub>i</sub> = 1/256, 3-update
+latency, 1/64-UI PI steps, edge noise 0.03 UI rms, +300 ppm offset.</p>
+<figure class=""><img src="../sim/out/cdr_acq.svg"><figcaption>Fig. 4.6: Acquisition with +300 ppm. The PI code ramps and wraps continuously; lock in 160 ns.</figcaption></figure>
+<figure class=""><img src="../sim/out/cdr_jtol.svg"><figcaption>Fig. 4.7: Jitter tolerance (max SJ with |phase error| < 0.25 UI). 0.28 UIpp at 10 MHz is just below the 0.3 UIpp target.</figcaption></figure>
+<h3>ILRO and DCC calibration loops (behavioural)</h3>
+<figure class=""><img src="../sim/out/ilro_dcc.svg"><figcaption>Fig. 4.8: Left: Adler lock range and static phase. Right: QEC and DCC convergence; residual 0.84° and ±0.15 ps.</figcaption></figure>
+</section>
+<section class="chapter">
+<h1>5. Link-level simulation</h1>
+<p>A behavioural end-to-end model (<code>sim/behavioral_sims.py</code>). It runs PRBS9 at 16 Gb/s with 64 samples per UI,
+circular convolution and these stages:</p>
+<ul>
+<li><b>TX:</b> 3-tap FFE quantised to 1/30, 12 ps 20–80 % edges, 0.27 ps rms RJ, ±0.25 ps DCD.</li>
+<li><b>Channel:</b> 20.9 dB at 8 GHz (35 % skin-effect, 65 % dielectric loss, minimum phase, plus pad poles at 25 GHz).
+It has no reflections or crosstalk.</li>
+<li><b>RX:</b> the CTLE transfer function verified in Fig. 3.4, and a 1-tap DFE. Noise is 1 mV rms input-referred.</li>
+</ul>
+<figure class=""><img src="../sim/out/link_pulse.svg"><figcaption>Fig. 5.1: Single-bit pulse responses. The CTLE removes most post-cursor ISI; h1 is left for the DFE.</figcaption></figure>
+<figure class=""><img src="../sim/out/link_eyes.svg"><figcaption>Fig. 5.2: Eye diagrams through the link. After CTLE: 348 mV / 51 ps. After DFE (h1 = 117 mV): 465 mV / 49 ps (width at > 20 mV).</figcaption></figure>
+<h3>Equalizer search</h3>
+<p>All 5 FFE presets × 4 R<sub>S</sub> × 3 C<sub>S</sub> settings were swept. They are ranked by eye height after the DFE divided by the
+CTLE-output noise, which models what an adaptive RX optimises. <b>Finding:</b> for this smooth (reflection-free) channel, the best
+setting uses <b>no TX de-emphasis</b>. The CTLE + DFE equalise it alone, and FFE only costs low-frequency amplitude. TX FFE is
+still needed for channels with more loss, reflections, or a weaker CTLE corner. With the CTLE off, the best FFE + DFE result
+leaves a 226 mV eye at 3× lower SNR.</p>
+<table class=""><thead><tr><th>FFE</th><th>R_S</th><th>C_S</th><th>Eye height (DFE)</th><th>Eye width</th><th>SNR</th></tr></thead><tbody><tr><td>P0</td><td>225 Ω</td><td>0.6 pF</td><td>476 mV</td><td>49 ps</td><td>131</td></tr><tr><td>P0</td><td>300 Ω</td><td>0.4 pF</td><td>388 mV</td><td>51 ps</td><td>127</td></tr><tr><td>P1</td><td>150 Ω</td><td>0.6 pF</td><td>428 mV</td><td>50 ps</td><td>119</td></tr><tr><td>P2</td><td>150 Ω</td><td>0.6 pF</td><td>417 mV</td><td>51 ps</td><td>116</td></tr><tr><td>P1</td><td>225 Ω</td><td>0.4 pF</td><td>344 mV</td><td>51 ps</td><td>114</td></tr><tr><td>P0</td><td>225 Ω</td><td>0.4 pF</td><td>344 mV</td><td>47 ps</td><td>114</td></tr><tr><td>P4</td><td>0 Ω (CTLE off)</td><td>—</td><td>226 mV</td><td>38 ps</td><td>40</td></tr></tbody></table>
+<figure class=""><img src="../sim/out/link_eh_phase.svg"><figcaption>Fig. 5.3: Eye height vs sampling phase after the DFE (no noise), referred to the CTLE input.</figcaption></figure>
+</section>
+<section class="chapter">
+<h1>6. Layout</h1>
+<p class="note">The views below are generated as GDSII with gdstk (<code>layout/gen_layout.py</code>, output
+<code>layout/serdes_16x16G.gds</code>) on a <b>generic layer set</b>. They are floorplans and device-placement views that
+fix area, adjacency and the inductor geometry. They are not DRC/LVS-clean mask layout, which requires the foundry PDK
+and its rule deck.</p>
+<h2>6.1 Macro floorplan</h2>
+<figure class=""><img src="../layout/img/L1_macro_floorplan.svg"><figcaption>Fig. 6.1: 3.65 mm macro: 16 lanes at 200 µm pitch, centre common block (PLL, bias, ZCAL), clock spine, and four C4 bumps per lane.</figcaption></figure>
+<p>Rules applied: the PLL inductor gets a keep-out with guard ring and sits away from the TX drivers (the main aggressors).
+The spine runs on the thickest metal, shielded on both sides. Each lane is a mirrored copy, so TX/RX bump routing is
+identical across lanes.</p>
+<h2>6.2 Lane floorplan</h2>
+<div class="twocol"><div><figure class="tall"><img src="../layout/img/L2_lane_floorplan.svg"><figcaption>Fig. 6.2: One lane (196 × 1000 µm).</figcaption></figure></div>
+<div><p>The order along the lane follows the signal flow and keeps the two noisiest circuits (TX driver and lane digital)
+away from the RX front end:</p>
+<ul><li>TX T-coil and driver sit under the TX bumps, so the 50 Ω path is as short as possible.</li>
+<li>The clock tap enters at the TX clock buffer. The RX clock blocks (ILRO, PIs) sit next to the samplers.</li>
+<li>The RX T-coil, termination and CTLE sit at the RX bumps. The two CTLE peaking inductors take the largest area.</li>
+<li>The lane digital block (FIFO, CDR loop filter, control) is in the middle as a buffer zone, on a separate supply.</li>
+<li>Decap fills the gaps (target ≥ 200 pF per supply per lane).</li></ul></div></div>
+<h2>6.3 Inductors</h2>
+<figure class=""><img src="../layout/img/L3_inductors.svg"><figcaption>Fig. 6.3: Top-metal inductors. The values come from the modified Wheeler formula for the drawn geometry.</figcaption></figure>
+<p>CTLE L<sub>sh</sub>: 3 turns, 84 µm, giving 1.09 nH (target 1.1 nH). T-coil: 2 turns with centre tap, giving 0.59 nH end to end
+(target L1 + L2 + 2M = 0.63 nH). VCO: 1 turn, 200 µm, 15 µm wide, centre-tapped, giving 0.44 nH (target 0.45 nH). Final values
+need an EM solver run and include the patterned ground shield.</p>
+<h2>6.4 Device placement</h2>
+<figure class=""><img src="../layout/img/L4_sst_slice.svg"><figcaption>Fig. 6.4: One SST slice: multi-finger PMOS (N-well) and NMOS with ZCAL legs, two folded 1.38 kΩ unsilicided poly resistors (RPO), output strap to the pad bus. 60 of these tile under the TX bumps.</figcaption></figure>
+<figure class=""><img src="../layout/img/L5_ctle_pair.svg"><figcaption>Fig. 6.5: CTLE input pair, two-row common centroid with end dummies (cancels linear gradients in V_th and current factor).</figcaption></figure>
+</section>
+<section class="chapter">
+<h1>7. Verification status and open issues</h1>
+<h2>7.1 What has and has not been verified</h2>
+<table><thead><tr><th>Level</th><th>Done</th><th>Not done (needs a PDK / tools)</th></tr></thead><tbody>
+<tr><td>Circuit</td><td>Transistor-level DC/AC/transient for the driver, mux, RX AFE, CML repeaters, VCO and PI, with placeholder models</td>
+<td>Foundry models, PVT corners, Monte Carlo, noise analysis, samplers/DFE, dividers and serializer at transistor level</td></tr>
+<tr><td>System</td><td>Behavioural link (FFE/CTLE/DFE), PLL noise and lock, CDR acquisition and JTOL, ILRO and DCC loops</td>
+<td>Channel S-parameters with reflections/crosstalk, IBIS-AMI model, statistical BER contours</td></tr>
+<tr><td>Layout</td><td>Floorplans, inductor geometry, key device placement (GDS)</td>
+<td>Full layout, DRC/LVS, parasitic extraction, EM/IR, inductor EM simulation, ESD sign-off</td></tr>
+</tbody></table>
+<h2>7.2 Findings from this simulation pass</h2>
+<ol>
+<li><b>PLL jitter (open).</b> With a realistic −103 dBc/Hz in-band floor, the PLL gives ≈ 409 fs rms, against a 200 fs target.
+Options: a 200 MHz reference (N = 40, −6 dB in-band), a sub-sampling phase detector, or a lower-noise CP. Any one of these
+reaches about −110 dBc/Hz and ≈ 200 fs. Until then, the TX jitter budget (chapter 1.5) is optimistic by ≈ 0.2 ps rms.</li>
+<li><b>ZCAL range (open).</b> The leg trim covers only 49–55 Ω, because R<sub>on</sub> is ≈ 8 % of the slice resistance.
+Poly sheet resistance spreads ±15 % in a real process, so R<sub>P</sub>/R<sub>N</sub> need their own segmented trim.</li>
+<li><b>JTOL (marginal).</b> 0.28 UIpp at 10 MHz with a 0.25 UI error criterion. Mitigations: a slightly higher K<sub>p</sub>
+during tracking, lower loop latency (3 → 2 updates), or 32-UI updates.</li>
+<li><b>TX feedthrough spikes.</b> ≈ 150 mV spikes before edges from output-device C<sub>gd</sub>. To check with real models; tune
+the pre-driver P/N skew and the T-coil bridge capacitor.</li>
+<li><b>Fixed during this pass:</b>
+  <ul>
+  <li>TX slice sizing (R<sub>out</sub> was 41.5 Ω);</li>
+  <li>CTLE input pair 16 → 64 µm (boost had dropped to 5 dB);</li>
+  <li>VCO inductor polarity in the netlist (VCO ran at 15 GHz);</li>
+  <li>PI DAC resolution 32 → 128 units (needed for the pre-distortion);</li>
+  <li>loop filter re-scaled for the measured K<sub>VCO</sub>.</li>
+  </ul></li>
+</ol>
+<h2>7.3 Next steps</h2>
+<ol><li>Port the netlists to the target PDK, then re-run the decks in <code>sim/decks/</code> across corners and Monte Carlo.</li>
+<li>Add transistor-level StrongARM samplers, the DFE summer and CML/TSPC dividers. Simulate the full RX slice with the CTLE.</li>
+<li>Use channel S-parameters (with package) for the link model, and build an IBIS-AMI model for system teams.</li>
+<li>Run EM simulation on the inductors and T-coils. Then do full layout with extraction, post-layout sims and DRC/LVS/ERC.</li></ol>
+</section>
+<section class="chapter">
+<h1>Appendix A: Simulation setup</h1>
+<table><thead><tr><th>Run</th><th>Tool</th><th>File</th><th>Notes</th></tr></thead><tbody>
+<tr><td>RX S11, CTLE/VGA AC</td><td>ngspice-42</td><td>sim/decks/rx_ac.sp</td><td>.op + .ac 100 MHz–40 GHz</td></tr>
+<tr><td>TX ZCAL sweep</td><td>ngspice-42</td><td>sim/decks/tx_zcal.sp</td><td>16 codes × pull-up/down, .op</td></tr>
+<tr><td>TX transient P0/P3</td><td>ngspice-42</td><td>sim/decks/tx_P0.sp, tx_P3.sp</td><td>PRBS7 × 2, 0.5 ps step</td></tr>
+<tr><td>Final mux</td><td>ngspice-42</td><td>sim/decks/tx_mux.sp</td><td>8 GHz clock, automatic bit check</td></tr>
+<tr><td>CML chain</td><td>ngspice-42</td><td>sim/decks/cml.sp</td><td>peaked vs plain, RC wire model</td></tr>
+<tr><td>LC-VCO</td><td>ngspice-42</td><td>sim/decks/vco.sp</td><td>12 instances (3 bands × 4 VTUNE)</td></tr>
+<tr><td>Phase interpolator</td><td>ngspice-42</td><td>sim/decks/pi_*.sp</td><td>33 codes in parallel, 3 cases</td></tr>
+<tr><td>Link, PLL, CDR, ILRO, DCC</td><td>Python/NumPy</td><td>sim/behavioral_sims.py</td><td>behavioural models, seed = 1</td></tr>
+<tr><td>Layout views</td><td>gdstk</td><td>layout/gen_layout.py</td><td>generic layers, GDS output</td></tr>
+</tbody></table>
+<p>Regenerate everything with: <code>python3 sim/spice_sims.py; python3 sim/behavioral_sims.py; python3 layout/gen_layout.py;
+python3 tools/gen_schematics.py; python3 report/build_report.py; node report/print_pdf.js</code></p>
+</section>
+<section class="chapter">
+<h1>Appendix B: Netlists</h1>
+<h3>models_placeholder.inc</h3><pre class="net">* Placeholder models: replace with PDK models.
+* Level-3 (velocity saturation + mobility degradation) stand-ins, fitted so that:
+*   NMOS 2.4u/30n  R_on(Vgs=0.9 V, small Vds) ~ 140 ohm   (~340 ohm.um, 28 nm-class)
+*   PMOS 4.8u/30n  R_on ~ 150 ohm
+* They do NOT model short-channel V_th roll-off, gate leakage, layout effects or realistic
+* junction capacitance; testbenches add explicit parasitic capacitors.
+.model nch_lvt nmos level=3 vto=0.25  uo=250 theta=4.0 vmax=1e5 tox=1.5n cgso=0.3n cgdo=0.3n
+.model pch_lvt pmos level=3 vto=-0.25 uo=112 theta=4.0 vmax=8e4 tox=1.5n cgso=0.3n cgdo=0.3n
+.model nch     nmos level=3 vto=0.35  uo=250 theta=1.0 vmax=1e5 tox=1.5n
+.model dio_esd d  is=1e-15 cjo=60f
+.model dvar    d  is=1e-16 cjo=0.55p vj=0.7 m=0.5
+</pre><h3>tx_driver.sp</h3><pre class="net">* ============================================================================
+* 16 Gb/s SST TX driver: building blocks
+* ============================================================================
+.include models_placeholder.inc
+
+* ---- Unit inverter (Wn/Wp = 0.4u/0.6u) scaled by S -------------------------
+.subckt inv in out vdd vss S=1 mult=1
+mp out in vdd vdd pch_lvt w={0.6u*S} l=30n m={mult}
+mn out in vss vss nch_lvt w={0.4u*S} l=30n m={mult}
+.ends inv
+
+* ---- Pre-driver: 1x -&gt; 3x -&gt; split 9x (P-gate / N-gate drivers) --------------
+* gp drives MP gate, gn drives MN gate. INV3P is P-heavy (fast rise -&gt; turns MP off
+* quickly); INV3N is N-heavy (fast fall -&gt; turns MN off quickly): no crowbar overlap.
+.subckt predrv in gp gn vdd vss mult=1
+x1 in  n1 vdd vss inv S=1 mult={mult}
+x2 n1  n2 vdd vss inv S=3 mult={mult}
+mp3p gp n2 vdd vdd pch_lvt w=6.3u l=30n m={mult}
+mn3p gp n2 vss vss nch_lvt w=3.0u l=30n m={mult}
+mp3n gn n2 vdd vdd pch_lvt w=4.5u l=30n m={mult}
+mn3n gn n2 vss vss nch_lvt w=4.2u l=30n m={mult}
+.ends predrv
+
+* ---- One SST slice: base devices + 4 binary ZCAL legs per side ----------------
+* zp&lt;3:0&gt; active-low enables for P legs, zn&lt;3:0&gt; active-high enables for N legs.
+* Leg gating: each leg transistor has a series enable switch (sized 2x the leg).
+.subckt sst_slice gp gn out vddtx vss zp0 zp1 zp2 zp3 zn0 zn1 zn2 zn3 mult=1
+* pull-up
+mpb  dp  gp vddtx vddtx pch_lvt w=2.4u l=30n m={mult}
+mp0  dp  gp sp0   vddtx pch_lvt w=0.4u l=30n m={mult}
+mp0e sp0 zp0 vddtx vddtx pch_lvt w=0.8u l=30n m={mult}
+mp1  dp  gp sp1   vddtx pch_lvt w=0.8u l=30n m={mult}
+mp1e sp1 zp1 vddtx vddtx pch_lvt w=1.6u l=30n m={mult}
+mp2  dp  gp sp2   vddtx pch_lvt w=1.6u l=30n m={mult}
+mp2e sp2 zp2 vddtx vddtx pch_lvt w=3.2u l=30n m={mult}
+mp3  dp  gp sp3   vddtx pch_lvt w=3.2u l=30n m={mult}
+mp3e sp3 zp3 vddtx vddtx pch_lvt w=6.4u l=30n m={mult}
+rp   dp  out 1.38k m={mult}
+* pull-down
+mnb  dn  gn vss vss nch_lvt w=1.2u l=30n m={mult}
+mn0  dn  gn sn0 vss nch_lvt w=0.2u l=30n m={mult}
+mn0e sn0 zn0 vss vss nch_lvt w=0.4u l=30n m={mult}
+mn1  dn  gn sn1 vss nch_lvt w=0.4u l=30n m={mult}
+mn1e sn1 zn1 vss vss nch_lvt w=0.8u l=30n m={mult}
+mn2  dn  gn sn2 vss nch_lvt w=0.8u l=30n m={mult}
+mn2e sn2 zn2 vss vss nch_lvt w=1.6u l=30n m={mult}
+mn3  dn  gn sn3 vss nch_lvt w=1.6u l=30n m={mult}
+mn3e sn3 zn3 vss vss nch_lvt w=3.2u l=30n m={mult}
+rn   dn  out 1.38k m={mult}
+.ends sst_slice
+
+* ---- Slice with its own pre-driver (the unit that is replicated 30x per side) --
+.subckt sst_unit din out vddtx vdd vss zp0 zp1 zp2 zp3 zn0 zn1 zn2 zn3 mult=1
+xpd din gp gn vdd vss predrv mult={mult}
+xsl gp gn out vddtx vss zp0 zp1 zp2 zp3 zn0 zn1 zn2 zn3 sst_slice mult={mult}
+.ends sst_unit
+
+* ---- Half-rate 2:1 final mux: OUT = EVEN*CK + ODD*CKB --------------------------
+.subckt nand2 a b y vdd vss
+mpa y a vdd vdd pch_lvt w=1.2u l=30n
+mpb y b vdd vdd pch_lvt w=1.2u l=30n
+mna y a x   vss nch_lvt w=1.6u l=30n
+mnb x b vss vss nch_lvt w=1.6u l=30n
+.ends nand2
+.subckt mux21 even odd_l ck ckb out vdd vss
+* odd_l = D_ODD after the CK-transparent latch (latch not shown)
+xn1 even  ck  y1 vdd vss nand2
+xn2 odd_l ckb y2 vdd vss nand2
+xn3 y1 y2 out vdd vss nand2
+.ends mux21
+
+* Note: &#x27;mult&#x27; = parallel multiplicity (ngspice does not accept m= on nested subcircuits).
+* ---- Driver, one side, example tap map (preset P3: 3 / 22 / 5 slices) ----------
+* dpre = inverted d[n+1], dmain = d[n], dpost = inverted d[n-1] (all at 16 Gb/s)
+.subckt tx_side dpre dmain dpost pad vddtx vdd vss zp0 zp1 zp2 zp3 zn0 zn1 zn2 zn3
+xpre  dpre  bus vddtx vdd vss zp0 zp1 zp2 zp3 zn0 zn1 zn2 zn3 sst_unit mult=3
+xmain dmain bus vddtx vdd vss zp0 zp1 zp2 zp3 zn0 zn1 zn2 zn3 sst_unit mult=22
+xpost dpost bus vddtx vdd vss zp0 zp1 zp2 zp3 zn0 zn1 zn2 zn3 sst_unit mult=5
+* bridged T-coil: bus -L2- ctap -L1- pad, ESD on ctap (coupling k=0.5, C_B=21f)
+l2 bus ctap 0.21n
+l1 ctap pad 0.21n
+k12 l1 l2 0.5
+cb bus pad 21f
+cesd ctap vss 250f
+.ends tx_side
+</pre><h3>rx_afe.sp</h3><pre class="net">* ============================================================================
+* 16 Gb/s RX analog front end: termination, CTLE, VGA (+ AC testbench)
+* ============================================================================
+.include models_placeholder.inc
+
+* ---- Input network: T-coil + ESD + 2x50 ohm termination + AC coupling ---------
+.subckt rx_input padp padn vinp vinn vcm vdda vss lt=0.21n cb=21f
+l1p padp ep {lt}
+l2p ep tp {lt}
+kp l1p l2p 0.5
+cbp padp tp {cb}
+d1p ep vdda dio_esd
+d2p vss ep dio_esd
+l1n padn en {lt}
+l2n en tn {lt}
+kn l1n l2n 0.5
+cbn padn tn {cb}
+d1n en vdda dio_esd
+d2n vss en dio_esd
+rtp tp ct 50
+rtn tn ct 50
+ccm ct vss 2p
+cacp tp vinp 1p
+cacn tn vinn 1p
+rbp vinp vcm 20k
+rbn vinn vcm 20k
+.ends rx_input
+
+* ---- CTLE: split-tail degenerated pair, R_D + shunt-peaking inductor ------------
+* rs/cs are parameters here; in silicon they are 5b / 4b switch banks.
+.subckt ctle inp inn outp outn vdda vss vbn rs=150 cs=0.4p
+m1 outn inp s1 vss nch_lvt w=64u l=30n
+m2 outp inn s2 vss nch_lvt w=64u l=30n
+rd1 vdda x1 150
+ld1 x1 outn 1.1n
+rd2 vdda x2 150
+ld2 x2 outp 1.1n
+rsd s1 s2 {rs}
+csd s1 s2 {cs}
+mt1 s1 vbn vss vss nch w=60u l=0.1u
+mt2 s2 vbn vss vss nch w=60u l=0.1u
+.ends ctle
+
+* ---- VGA: degenerated pair, programmable R_deg / R_L ---------------------------
+.subckt vga inp inn outp outn vdda vss vbnv rdeg=100 rl=200
+m3 outn inp s3 vss nch_lvt w=40u l=30n
+m4 outp inn s4 vss nch_lvt w=40u l=30n
+rl1 vdda outn {rl}
+rl2 vdda outp {rl}
+rdg s3 s4 {rdeg}
+mt3 s3 vbnv vss vss nch w=40u l=0.1u
+mt4 s4 vbnv vss vss nch w=40u l=0.1u
+.ends vga
+</pre><h3>clocking.sp</h3><pre class="net">* ============================================================================
+* Clocking cells: CML repeater, LC-VCO core, phase interpolator core
+* ============================================================================
+.include models_placeholder.inc
+
+* ---- Shunt-peaked CML clock buffer (spine repeater / lane tap) ------------------
+.subckt cml_buf inp inn outp outn vdd vss vbn
+m1 outn inp s vss nch_lvt w=8u l=30n
+m2 outp inn s vss nch_lvt w=8u l=30n
+rl1 vdd a1 200
+ll1 a1 outn 0.8n
+rl2 vdd a2 200
+ll2 a2 outp 0.8n
+mt s vbn vss vss nch w=10u l=0.1u
+.ends cml_buf
+
+* ---- LC-VCO core (8 GHz) ---------------------------------------------------------
+* Centre-tapped inductor modelled as two coupled halves; tank Q set by rp.
+* Cap bank shown as one capacitor (cbank) - in silicon: 5b switched MIM.
+.subckt lc_vco vcop vcon vtune vddvco vss vbn cbank=0.55p
+lh1 vddvco vcop 0.15n
+lh2 vcon vddvco 0.15n
+klc lh1 lh2 0.5
+rpar vcop vcon 680
+* rpar = 2 x R_p (Q ~ 15 at 8 GHz) - lumped tank loss
+cbk vcop vcon {cbank}
+* varactor pair (accumulation-mode MOS in silicon): junction-varactor stand-in,
+* reverse-biased by (tank DC ~ VDDVCO) - VTUNE, so C falls as VTUNE falls.
+dv1 vt vcop dvar
+dv2 vt vcon dvar
+rvt vtune vt 10k
+m1 vcop vcon tail vss nch_lvt w=12u l=30n
+m2 vcon vcop tail vss nch_lvt w=12u l=30n
+mt tail vbn vss vss nch w=40u l=0.1u
+ctail tail vss 2p
+.ends lc_vco
+* Note: lh1 (VDD-&gt;VCOP) and lh2 (VCON-&gt;VDD) are wound so their mutual adds for the
+* differential current: L_diff = 2*0.15n*(1+0.5) = 0.45 nH.
+
+* ---- Phase interpolator core (one quadrant pair, current-summing) ----------------
+* itail_i/itail_q are the DAC currents (I0*w_I, I0*w_Q); supplied externally.
+.subckt pi_core ip in qp qn outp outn vdd vss si sq
+mai outn ip si vss nch_lvt w=4u l=30n
+mbi outp in si vss nch_lvt w=4u l=30n
+maq outn qp sq vss nch_lvt w=4u l=30n
+mbq outp qn sq vss nch_lvt w=4u l=30n
+rl1 vdd outn 250
+rl2 vdd outp 250
+cl1 outn vss 60f
+cl2 outp vss 60f
+.ends pi_core
+* Example: code k in 0..31 within quadrant 0, I0 = 1.5 mA
+* ii si 0 dc {1.5m*(1-k/32)}
+* iq sq 0 dc {1.5m*k/32}
+</pre></section></body></html>

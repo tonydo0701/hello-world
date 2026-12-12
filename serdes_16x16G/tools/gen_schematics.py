@@ -97,23 +97,23 @@ def sst_slice():
         elm.Line().at(split).down(2.5)
         bn = logic.Not().right().label('INV3N 9×\n(fast fall)', loc='bottom', fontsize=9)
         xo = bp.out[0] + 2.0
-        mp = pfet(True, bulk=True).anchor('gate').at((xo, bp.out[1])).label('MP  4.8 µm + trim 0.2·(1,2,4,8) µm\nL = 30 nm', loc='right', fontsize=9)
+        mp = pfet(True, bulk=True).anchor('gate').at((xo, bp.out[1])).label('MP  2.4 µm + trim 0.4·(1,2,4,8) µm\nL = 30 nm', loc='right', fontsize=9)
         elm.Line().at(bp.out).to(mp.gate)
         elm.Line().at(mp.source).up(0.4)
         elm.Vdd().label('VDDTX 0.9 V')
-        mn = nfet(True, bulk=True).anchor('gate').at((xo, bn.out[1])).label('MN  2.4 µm + trim 0.1·(1,2,4,8) µm\nL = 30 nm', loc='right', fontsize=9)
+        mn = nfet(True, bulk=True).anchor('gate').at((xo, bn.out[1])).label('MN  1.2 µm + trim 0.2·(1,2,4,8) µm\nL = 30 nm', loc='right', fontsize=9)
         elm.Line().at(bn.out).to(mn.gate)
         elm.Line().at(mn.source).down(0.4)
         elm.Ground()
-        rp = elm.Resistor().at(mp.drain).down(1.6).label('R_P 1.2 kΩ\n(poly)', loc='bottom', fontsize=9)
+        rp = elm.Resistor().at(mp.drain).down(1.6).label('R_P 1.38 kΩ\n(poly)', loc='bottom', fontsize=9)
         mid = rp.end
-        elm.Resistor().at(mn.drain).up(mn.drain[1] - mid[1] if False else (mid[1] - mn.drain[1])).label('R_N 1.2 kΩ\n(poly)', loc='bottom', fontsize=9)
+        elm.Resistor().at(mn.drain).up(mn.drain[1] - mid[1] if False else (mid[1] - mn.drain[1])).label('R_N 1.38 kΩ\n(poly)', loc='bottom', fontsize=9)
         elm.Dot().at(mid)
         elm.Line().at(mid).right(3.0)
         elm.Dot(open=True).label('OUT (one of 30\nslices on TXP)', loc='right', fontsize=10)
         elm.Label().at((xo + 6.2, bp.out[1] + 2.2)).label(
             'Slice output resistance:\n'
-            '  R_slice = R_on + R_poly ≈ 300 + 1200 = 1.5 kΩ\n'
+            '  R_slice = R_on + R_poly ≈ 120 + 1380 = 1.5 kΩ\n'
             '  30 slices in parallel → 50 Ω\n'
             'R_on trimmed by ZCAL_P[3:0] / ZCAL_N[3:0]\n'
             '(shared code from replica calibration)\n'
@@ -502,7 +502,7 @@ def lc_vco():
         elm.SourceI().at((3, s1[1])).down(1.6).reverse().label('I_VCO 6 mA\n(+ RC noise filter)', loc='bottom', fontsize=8)
         elm.Ground()
         elm.Label().at((-2, -5.2)).label(
-            'f0 = 1/(2π·√(L·C_tot)),  C_tot ≈ 0.88 pF → 8.0 GHz.  Tuning: cap bank 7.2–8.8 GHz coarse, varactor ±3 % fine (K_VCO ≈ 250 MHz/V).\n'
+            'f0 = 1/(2π·√(L·C_tot)),  C_tot ≈ 0.88 pF → 8.0 GHz.  Tuning: cap bank 7.2–8.8 GHz coarse, varactor ≈ −500 MHz/V fine (simulated).\n'
             'Start-up: gm(M1,M2)/2 > 1/R_p (R_p = Q·ω·L ≈ 340 Ω) — designed with 3× margin.  Phase noise target: ≤ −112 dBc/Hz @ 1 MHz.',
             halign='left', fontsize=9)
     save(d, '10_lc_vco')

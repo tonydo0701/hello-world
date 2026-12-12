@@ -87,21 +87,24 @@ period**. In practice, MAIN is delayed by one flip-flop stage relative to the
 
 **Circuit:** each slice is a CMOS inverter-like output stage. MP pulls up to
 VDDTX and MN pulls down to ground, and each has a series poly resistor
-(R_P, R_N ≈ 1.2 kΩ) going to the common output node.
+(R_P, R_N ≈ 1.38 kΩ) going to the common output node.
 
 **Operating principle**
 
-* When the input is high, MN is on and MP is off, so the slice is a Thevenin
-  source of 0 V with R_slice = R_on,N + R_N. When the input is low, it is VDDTX
-  with R_on,P + R_P.
+* When the slice's data is 1, MP is on and MN is off (the pre-driver chain is
+  non-inverting overall), so the slice is a Thevenin source of VDDTX with
+  R_slice = R_on,P + R_P. When the data is 0, it is 0 V with R_on,N + R_N.
 * **30 identical slices are connected in parallel to each pad**, so
   R_out = 1.5 kΩ / 30 = **50 Ω**. Every slice is always driving either high or
   low, so R_out does not depend on the data or the FFE setting. This is what
   makes the SST driver a good source termination.
-* About 80 % of R_slice is the poly resistor and only 20 % is the transistor.
-  R_on varies with V_DS (it is non-linear) and with PVT. Keeping it a small part
-  of R_slice keeps R_out linear across the swing. It also leaves the 4-bit leg
-  trim (ZCAL) only ±20 % of R_on to correct, which is ±4 % of R_out.
+* About 92 % of R_slice is the poly resistor (1.38 kΩ) and only ≈ 8 % is the
+  transistor (R_on ≈ 120 Ω at mid code). R_on varies with V_DS (it is
+  non-linear) and with PVT. Keeping it a small part of R_slice keeps R_out
+  linear across the swing. The 4-bit leg trim (ZCAL) moves R_on enough to cover
+  **49–55 Ω**, which is −2/+10 % of R_out (simulated, see the PDF report).
+  A real process would also need trim for poly-resistor spread
+  (typically ±15 %), for example by segmenting R_P/R_N. This is an open item.
 * Open-circuit voltage of one pad: V_oc = VDDTX · (number of slices high)/30.
   Into a 100 Ω differential load:
 
@@ -123,9 +126,9 @@ does not add DCD. Target edge rate at the pad is 20–80 % in ≤ 18 ps (≈ 0.3
 
 | Device (per slice) | Size | Note |
 |---|---|---|
-| MP | 4.8 µm + trim 0.2·{1,2,4,8} µm, L = 30 nm | R_on ≈ 300 Ω at mid code |
-| MN | 2.4 µm + trim 0.1·{1,2,4,8} µm, L = 30 nm | R_on ≈ 300 Ω at mid code |
-| R_P, R_N | 1.2 kΩ, unsilicided poly, W = 0.4 µm | sized for EM: ≤ 0.3 mA per slice |
+| MP | 2.4 µm + trim 0.4·{1,2,4,8} µm, L = 30 nm | R_on ≈ 120 Ω at mid code |
+| MN | 1.2 µm + trim 0.2·{1,2,4,8} µm, L = 30 nm | R_on ≈ 120 Ω at mid code |
+| R_P, R_N | 1.38 kΩ, unsilicided poly, W = 0.4 µm | sized for EM: ≤ 0.3 mA per slice |
 | INV3P / INV3N | 9× unit | drives ≈ 15 fF (gate + wire) |
 | Total per side | 30 slices | pad + driver C ≈ 250 fF incl. ESD |
 

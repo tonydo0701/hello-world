@@ -58,10 +58,28 @@ transmitter and one receiver; all 32 of them share one central LC-PLL.
 
 Netlists (SPICE subcircuits with placeholder models) are in [`netlists/`](netlists/).
 
+| Folder | Contents |
+|---|---|
+| [`report/serdes_16x16G_report.pdf`](report/serdes_16x16G_report.pdf) | **Full design report (PDF)**: architecture, schematics, simulation waveforms, layout, open issues, netlists |
+| [`sim/`](sim/) | `spice_sims.py` (ngspice: TX ZCAL/transient/mux, RX S11 + CTLE AC, CML spine, VCO, PI) and `behavioral_sims.py` (link eye, PLL, CDR, ILRO/DCC); plots in `sim/out/` |
+| [`layout/`](layout/) | `gen_layout.py` → `serdes_16x16G.gds` plus views in `layout/img/` (floorplans, inductors, key devices; generic layers, not DRC/LVS-clean) |
+
+Simulation status: the transistor-level runs use **placeholder level-3 models**, not a foundry PDK.
+Every block meets its target at nominal, with three exceptions:
+- PLL jitter is 409 fs against the 200 fs target (open item).
+- CDR jitter tolerance is 0.28 UIpp at 10 MHz (marginal).
+- ZCAL does not yet cover poly-resistor spread.
+
+See section 7 of the report.
+
 ## Regenerating the figures
 
 ```bash
 pip install schemdraw matplotlib numpy
 python3 tools/gen_schematics.py      # -> schematics/*.svg
 python3 tools/ctle_response.py       # -> docs/img/ctle_response.svg (+ prints the boost table)
+# simulations, layout and report (needs ngspice, gdstk, scipy, markdown, playwright)
+python3 sim/spice_sims.py && python3 sim/behavioral_sims.py
+python3 layout/gen_layout.py
+python3 report/build_report.py && node report/print_pdf.js
 ```

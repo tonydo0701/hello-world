@@ -1,0 +1,3 @@
+out/*.dat
+decks/*.log
+__pycache__/

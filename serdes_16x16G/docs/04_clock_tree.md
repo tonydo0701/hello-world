@@ -28,8 +28,8 @@ Design rules for the tree:
 
 ```
 REFCLK ─► PFD ─► CP (400 µA) ─┬─► VCO (LC, 8 GHz) ─┬─► to splitter
-100 MHz    ▲                  R=10k                │
-           │                  C1=32p   C2=3.2p     │
+100 MHz    ▲                  R=5k                 │
+           │                  C1=64p   C2=6.4p     │
            │                  │        │           │
            │                 GND      GND          │
            └──── ÷20 (CMOS) ◄── ÷2 (CML) ◄── ÷2 (CML) ◄┘      N = 2·2·20 = 80
@@ -40,10 +40,10 @@ REFCLK ─► PFD ─► CP (400 µA) ─┬─► VCO (LC, 8 GHz) ─┬─► 
 | Type | Integer-N, type-II, 3rd-order charge-pump PLL |
 | f_ref / N / f_out | 100 MHz / 80 / 8.000 GHz |
 | VCO | NMOS cross-coupled LC, L = 0.45 nH (Q ≈ 15), C_tot ≈ 0.88 pF |
-| Tuning | 5-bit switched-MIM bank (7.2–8.8 GHz, band select at start-up) + varactor, K_VCO ≈ 250 MHz/V |
-| Loop | I_CP = 400 µA, R = 10 kΩ, C1 = 32 pF, C2 = 3.2 pF → f_c ≈ 2 MHz, PM ≈ 56° |
+| Tuning | 5-bit switched-MIM bank (7.2–8.8 GHz, band select at start-up) + varactor, K_VCO ≈ −500 MHz/V (simulated; sign handled by the PFD polarity) |
+| Loop | I_CP = 400 µA, R = 5 kΩ, C1 = 64 pF, C2 = 6.4 pF → f_c ≈ 1.8 MHz, PM ≈ 56° |
 | Phase noise (VCO) | ≤ −112 dBc/Hz @ 1 MHz offset |
-| Integrated jitter | ≤ 200 fs rms (10 kHz–100 MHz) |
+| Integrated jitter | target ≤ 200 fs rms (10 kHz–100 MHz). The model gives 409 fs with a −103 dBc/Hz in-band floor; meeting 200 fs needs ≈ −110 dBc/Hz (open item, see the PDF report) |
 | Supply | VDDVCO 0.9 V from a dedicated low-noise LDO (PSRR ≥ 40 dB @ 1 MHz) |
 | Power | ≈ 15 mW (VCO 5.4 mW, dividers, CP, LDO overhead) |
 
@@ -57,7 +57,7 @@ oscillates. The tail current then limits the amplitude. A current-limited
 LC-VCO has much better phase noise than a ring because the tank's Q filters
 the device noise: L(Δf) ∝ (f0 / (2Q·Δf))².
 
-**Loop:** ω_c ≈ I_CP·R·K_VCO/(2π·N) gives ≈ 2 MHz, which is ≈ f_ref/50. That is
+**Loop:** ω_c ≈ I_CP·R·K_VCO/N (K_VCO in Hz/V) gives ≈ 1.8 MHz, which is ≈ f_ref/50. That is
 low enough to stay continuous-time stable and to filter reference/CP noise, and
 high enough to suppress VCO noise below ≈ 2 MHz. The zero (1/RC1 ≈ ω_c/4) gives
 phase margin. C2 adds a pole at ≈ 2.7·ω_c to attenuate reference spurs.
@@ -184,9 +184,11 @@ The ILRO gives accurate I/Q at about 4 mW with no extra distribution.
   **0.98 ps/step = 1/64 UI**.
 * **Linearity:** the interpolation is linear only if the input edges are slow
   compared with the spacing between them (31 ps). C_L at the PI output and
-  limited input swing make the waveforms close to sinusoidal. The 32-unit
-  thermometer DAC uses arctan-pre-distorted weights (more units near the
-  quadrant edges). Target: DNL ≤ 0.5 LSB, INL ≤ 1.5 ps.
+  limited input swing make the waveforms close to sinusoidal. The DAC has
+  128 unit cells per pair, and a pre-distortion table maps each of the 33 codes
+  in a quadrant to a unit count (more units per step near the quadrant edges).
+  Target: DNL ≤ 0.5 LSB, INL ≤ 1.5 ps. Simulated: 0.33 ps pp INL with
+  pre-distortion, versus 4.7 ps with linear weights (see the PDF report).
 * **Two PIs per lane:** PI_D makes the data clock (0°/180° pair) and PI_E makes
   the edge clock. Nominally, code_E = code_D + 32 (= +90° = +½ UI).
   Separate codes allow eye-scan and edge-offset calibration.
@@ -197,7 +199,7 @@ The ILRO gives accurate I/Q at about 4 mW with no extra distribution.
 |---|---|
 | I₀ (total tail) | 1.5 mA per PI |
 | R_L / C_L | 250 Ω / ≈ 60 fF |
-| DAC | 32 unit cells per pair, thermometer-coded, glitch-free (make-before-break) |
+| DAC | 128 unit cells per pair, thermometer-coded through a pre-distortion table, glitch-free (make-before-break) |
 | Code | 7 bits: [6:5] quadrant, [4:0] step |
 
 ---

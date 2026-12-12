@@ -122,10 +122,10 @@ C_S = 0.4 pF (from [`tools/ctle_response.py`](../tools/ctle_response.py)):
 
 | Item | Value |
 |---|---|
-| M1, M2 | LVT NMOS, 16 µm / 30 nm (8 fingers × 2 µm), gm ≈ 40 mS at 3 mA |
-| Tail sources | 2 × 3 mA, NMOS 20 µm / 0.1 µm (long L for r_o) |
+| M1, M2 | LVT NMOS, 64 µm / 30 nm (32 fingers × 2 µm, common-centroid), gm ≈ 39 mS at 3 mA (velocity-saturated, simulated) |
+| Tail sources | 2 × 3 mA, NMOS 60 µm / 0.1 µm (long L for r_o), V_DS ≈ 0.30 V |
 | R_D | 150 Ω poly |
-| L_sh | 1.1 nH, stacked 2-layer spiral, ≈ 45 × 45 µm |
+| L_sh | 1.1 nH, 3-turn top-metal spiral, 84 × 84 µm, w = 4 µm, s = 2 µm |
 | R_S / C_S | 5-bit binary poly switch bank / 4-bit MOM switch bank |
 | Supply / power | VDDA 1.0 V, 6 mA → 6 mW |
 | Input-referred noise | ≈ 0.6 mV rms (integrated to 12 GHz, max-boost setting) |
